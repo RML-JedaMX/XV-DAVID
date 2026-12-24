@@ -675,6 +675,11 @@
       color: var(--crimson);
       margin: 0.4rem 0;
       line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+
+    .parchment-crimson.is-long {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
     }
 
     .parchment-body {
@@ -1346,6 +1351,21 @@
       border-radius: 10px;
       padding: 1rem;
       margin-bottom: 0.9rem;
+    }
+
+    .rsvp-active-guest {
+      background: rgba(20, 11, 7, 0.55);
+      border: 1px solid rgba(229, 193, 104, 0.38);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #f6e7b8;
+    }
+
+    .rsvp-active-guest strong {
+      color: #ffffff;
     }
 
     .rsvp-label {
@@ -2334,10 +2354,10 @@
               <text x="60" y="74" text-anchor="middle" fill="#FAF6EE" font-family="Rye, serif" font-size="23" letter-spacing="1.5">XV</text>
             </svg>
           </div>
-          <p style="margin:0;font-family:var(--font-serif);font-size:1.25rem;color:#2b1a10;">Pase para</p>
-          <h3 class="parchment-crimson">Familia<br />Hidalgo Escamilla</h3>
-          <p style="margin:0.35rem 0 0;font-family:var(--font-western);font-size:1.2rem;color:var(--crimson);">3 Personas</p>
-          <p style="margin:0.75rem 0 0;font-size:0.88rem;font-style:italic;color:#5a4332;">Pase único e intransferible</p>
+          <p id="pass-kicker" style="margin:0;font-family:var(--font-serif);font-size:1.25rem;color:#2b1a10;">Pase para</p>
+          <h3 id="pass-guest-name" class="parchment-crimson">Invitado Especial</h3>
+          <p id="pass-guest-count" style="margin:0.35rem 0 0;font-family:var(--font-western);font-size:1.2rem;color:var(--crimson);">¡Te esperamos!</p>
+          <p id="pass-guest-note" style="margin:0.75rem 0 0;font-size:0.88rem;font-style:italic;color:#5a4332;">Pase único e intransferible</p>
         </article>
       </div>
     </section>
@@ -2356,6 +2376,7 @@
         </div>
 
         <form id="whatsapp-rsvp-form" novalidate>
+          <div id="rsvp-active-guest" class="rsvp-active-guest" hidden></div>
           <div>
             <label class="rsvp-label" for="dedicatoria-whatsapp">Escribe una dedicatoria para Jesús David:</label>
             <textarea id="dedicatoria-whatsapp" class="rsvp-textarea" placeholder="¡Muchas felicidades en tus XV años! Nos vemos en la celebración..."></textarea>
@@ -2471,6 +2492,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="invitados.js"></script>
   <script>
     (function () {
       'use strict';
@@ -3306,8 +3328,50 @@
       });
 
       /* ========================
-         9. WHATSAPP RSVP CONFIRMATION
+         9. PERSONALIZED PASS & WHATSAPP RSVP CONFIRMATION
          ======================== */
+      function resolveActiveGuest() {
+        if (typeof window.buscarInvitadoXV !== 'function') return null;
+        const params = new URLSearchParams(window.location.search || '');
+        let code = params.get('p') || params.get('inv') || params.get('id') || '';
+        if (!code && window.location.hash) {
+          const hashStr = window.location.hash.replace(/^#/, '');
+          const hashParams = new URLSearchParams(hashStr);
+          code = hashParams.get('p') || hashParams.get('inv') || hashParams.get('id') || '';
+        }
+        return window.buscarInvitadoXV(code);
+      }
+
+      const activeGuest = resolveActiveGuest();
+      const passNameEl = document.getElementById('pass-guest-name');
+      const passCountEl = document.getElementById('pass-guest-count');
+      const rsvpActiveGuestEl = document.getElementById('rsvp-active-guest');
+
+      if (activeGuest) {
+        if (passNameEl) {
+          passNameEl.textContent = '';
+          activeGuest.lineas.forEach((line, idx) => {
+            if (idx > 0) passNameEl.appendChild(document.createElement('br'));
+            passNameEl.appendChild(document.createTextNode(line));
+          });
+          const hasLongLine = activeGuest.lineas.some((l) => l.length > 18) || activeGuest.titulo.length > 24;
+          passNameEl.classList.toggle('is-long', hasLongLine);
+        }
+        if (passCountEl) {
+          passCountEl.textContent = activeGuest.etiquetaPases;
+        }
+        if (rsvpActiveGuestEl) {
+          rsvpActiveGuestEl.hidden = false;
+          rsvpActiveGuestEl.textContent = '';
+          rsvpActiveGuestEl.appendChild(document.createTextNode('Pase asignado para '));
+          const strongName = document.createElement('strong');
+          strongName.textContent = activeGuest.titulo;
+          rsvpActiveGuestEl.appendChild(strongName);
+          rsvpActiveGuestEl.appendChild(document.createTextNode(' · ' + activeGuest.etiquetaPases));
+        }
+        document.title = `Pase para ${activeGuest.titulo} — Mis XV Años Jesús David`;
+      }
+
       const whatsappForm = document.getElementById('whatsapp-rsvp-form');
       const whatsappFeedback = document.getElementById('whatsapp-rsvp-feedback');
 
@@ -3316,9 +3380,17 @@
           e.preventDefault();
           const noteInput = document.getElementById('dedicatoria-whatsapp');
           const note = noteInput ? noteInput.value.trim() : '';
+          let introMessage = '¡Hola! Confirmo mi asistencia a los XV años de Jesús David.';
+          if (activeGuest) {
+            if (activeGuest.pases === 1 && activeGuest.tipo === 'PERSONAL') {
+              introMessage = `¡Hola! Soy *${activeGuest.titulo}* (${activeGuest.etiquetaPases} · Pase #${activeGuest.id}) y confirmo mi asistencia a los XV años de Jesús David.`;
+            } else {
+              introMessage = `¡Hola! Confirmamos nuestra asistencia a los XV años de Jesús David.\nInvitado: *${activeGuest.titulo}* (${activeGuest.etiquetaPases} · Pase #${activeGuest.id}).`;
+            }
+          }
           const message = note
-            ? `¡Hola! Confirmo mi asistencia a los XV años de Jesús David.\n\nDedicatoria: ${note}`
-            : '¡Hola! Confirmo mi asistencia a los XV años de Jesús David. ¡Nos vemos en la celebración!';
+            ? `${introMessage}\n\nDedicatoria: ${note}`
+            : `${introMessage}\n\n¡Nos vemos en la celebración!`;
           const waUrl = `https://wa.me/527751632554?text=${encodeURIComponent(message)}`;
 
           const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');

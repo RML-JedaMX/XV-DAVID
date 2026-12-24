@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Enlaces para WhatsApp — XV Años Jesús David</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #16110e;
+      --bg-card: #221914;
+      --bg-panel: #2b2019;
+      --gold: #d8b362;
+      --gold-light: #fbd67f;
+      --crimson: #b53726;
+      --parchment: #f3e8d6;
+      --ink: #faf6ee;
+      --muted: #cbbba8;
+      --border: rgba(216, 179, 98, 0.28);
+      --ok: #3c8c57;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Rye', Georgia, serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      margin: 0.45rem auto 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .notice-box {
+      background: rgba(216, 179, 98, 0.09);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: #efe3d2;
+    }
+
+    .notice-box code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      color: var(--gold-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Rye', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .url-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    @media (max-width: 720px) {
+      .url-row { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 179, 98, 0.35);
+      background: #140f0c;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-btn, .btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-panel);
+      color: var(--ink);
+      padding: 0.52rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .pill-btn:hover, .btn:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: var(--gold);
+      color: #1a110b;
+      border-color: var(--gold-light);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-light), #be922c);
+      color: #1a110b;
+      border-color: rgba(255, 240, 196, 0.6);
+    }
+
+    .btn-wa {
+      background: #1f6d3d;
+      border-color: #36a05e;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.65rem;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+    }
+
+    th, td {
+      padding: 0.78rem 0.85rem;
+      border-bottom: 1px solid rgba(216, 179, 98, 0.14);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    tr.is-sent {
+      background: rgba(60, 140, 87, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-familia {
+      background: rgba(216, 179, 98, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(216, 179, 98, 0.35);
+    }
+
+    .badge-personal {
+      background: rgba(181, 55, 38, 0.24);
+      color: #ffd3cb;
+      border: 1px solid rgba(220, 107, 61, 0.45);
+    }
+
+    .guest-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .guest-raw {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .passes-badge {
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .link-code {
+      display: block;
+      max-width: 290px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.76rem;
+      color: #e8dac6;
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .actions-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .sent-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sent-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--gold-light);
+      color: #1a110b;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lista de Invitados y Enlaces · XV Jesús David</h1>
+      <p class="subtitle">
+        Panel privado para copiar enlaces personalizados, enviar invitaciones por WhatsApp y llevar el control de envíos.
+      </p>
+    </header>
+
+    <div class="notice-box">
+      <strong>Nota importante:</strong> Esta Paagina es solo para uso del organizador.
+      Para publicar la invitación web. Cuando ya tengas tu enlace publicado pégalo abajo y todos los enlaces se actualizarán al instante.
+    </div>
+
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <section class="controls-panel" aria-label="Configuración y filtros">
+      <div class="url-row">
+        <div>
+          <label for="base-url-input">URL base donde publicaste la invitación</label>
+          <input
+            type="url"
+            id="base-url-input"
+            placeholder="https://rml-jedamx.github.io/XV-DAVID/"
+          />
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-download-csv" class="btn btn-gold">Descargar CSV (Excel)</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="wa-template-input">Plantilla de mensaje para WhatsApp (variables: {NOMBRE}, {PASES}, {LINK})</label>
+        <textarea id="wa-template-input"></textarea>
+      </div>
+
+      <div class="filter-row">
+        <div class="search-wrap">
+          <input type="text" id="search-input" placeholder="Buscar por ID, apellidos o nombre..." aria-label="Buscar invitado" />
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filtros de invitados">
+          <button type="button" class="pill-btn active" data-filter="ALL">Todos</button>
+          <button type="button" class="pill-btn" data-filter="FAMILIA">Familia</button>
+          <button type="button" class="pill-btn" data-filter="PERSONAL">Personal</button>
+          <button type="button" class="pill-btn" data-filter="PENDING">Pendientes</button>
+          <button type="button" class="pill-btn" data-filter="SENT">Enviados</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Invitado en el Pase</th>
+            <th>Pases</th>
+            <th>Enlace Personalizado</th>
+            <th>Acciones para WhatsApp</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="guests-tbody"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" hidden>No se encontraron invitados con ese filtro.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="invitados.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_BASE_URL = 'xv_jd_base_url';
+      const STORAGE_TEMPLATE = 'xv_jd_wa_template';
+      const STORAGE_SENT_MAP = 'xv_jd_sent_map';
+
+      const DEFAULT_TEMPLATE =
+        '¡Hola *{NOMBRE}*! 🤠🐎\n' +
+        'Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.\n\n' +
+        '🎟️ *Pase asignado:* {PASES}\n' +
+        'Aquí puedes ver tu invitación digital y pase personalizado:\n' +
+        '{LINK}\n\n' +
+        '¡Esperamos contar con tu presencia!';
+
+      const rawList = Array.isArray(window.INVITADOS_XV) ? window.INVITADOS_XV : [];
+      const guests = rawList.map((g) => window.formatInvitadoXV(g)).filter(Boolean);
+
+      const baseUrlInput = document.getElementById('base-url-input');
+      const templateInput = document.getElementById('wa-template-input');
+      const searchInput = document.getElementById('search-input');
+      const tbody = document.getElementById('guests-tbody');
+      const emptyState = document.getElementById('empty-state');
+      const statsGrid = document.getElementById('stats-grid');
+      const toastEl = document.getElementById('toast');
+      const filterBtns = Array.from(document.querySelectorAll('.pill-btn[data-filter]'));
+
+      let activeFilter = 'ALL';
+      let toastTimer = null;
+
+      function defaultBaseUrl() {
+        const saved = localStorage.getItem(STORAGE_BASE_URL);
+        if (saved) return saved;
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          return window.location.href.replace(/[^/]*$/, '');
+        }
+        return 'https://TU-SITIO-AQUI.com/';
+      }
+
+      function loadSentMap() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_SENT_MAP) || '{}') || {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      let sentMap = loadSentMap();
+
+      baseUrlInput.value = defaultBaseUrl();
+      templateInput.value = localStorage.getItem(STORAGE_TEMPLATE) || DEFAULT_TEMPLATE;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function cleanBaseUrl(url) {
+        const raw = String(url || '').trim() || 'https://TU-SITIO-AQUI.com/';
+        const withoutQuery = raw.split('?')[0].split('#')[0];
+        if (/\.html?$/i.test(withoutQuery)) return withoutQuery;
+        return withoutQuery.endsWith('/') ? withoutQuery : withoutQuery + '/';
+      }
+
+      function buildInviteLink(guest) {
+        return cleanBaseUrl(baseUrlInput.value) + '?p=' + encodeURIComponent(guest.codigo);
+      }
+
+      function buildWhatsAppMessage(guest) {
+        const tpl = templateInput.value || DEFAULT_TEMPLATE;
+        return tpl
+          .replace(/\{NOMBRE\}/g, guest.titulo)
+          .replace(/\{PASES\}/g, guest.etiquetaPases)
+          .replace(/\{LINK\}/g, buildInviteLink(guest))
+          .replace(/\{ID\}/g, String(guest.id));
+      }
+
+      async function copyToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(successMsg);
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente');
+        }
+      }
+
+      function renderStats() {
+        const totalInv = guests.length;
+        const totalPases = guests.reduce((acc, g) => acc + g.pases, 0);
+        const totalFamilias = guests.filter((g) => g.tipo === 'FAMILIA').length;
+        const totalPersonal = guests.filter((g) => g.tipo === 'PERSONAL').length;
+        const totalEnviados = guests.filter((g) => Boolean(sentMap[g.codigo])).length;
+
+        statsGrid.innerHTML = '';
+        const cards = [
+          { value: totalInv, label: 'Invitaciones' },
+          { value: totalPases, label: 'Pases Totales' },
+          { value: totalFamilias, label: 'Familias' },
+          { value: totalPersonal, label: 'Personales' },
+          { value: totalEnviados + ' / ' + totalInv, label: 'Enviados' }
+        ];
+        cards.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'stat-card';
+          const val = document.createElement('div');
+          val.className = 'stat-value';
+          val.textContent = String(c.value);
+          const lbl = document.createElement('div');
+          lbl.className = 'stat-label';
+          lbl.textContent = c.label;
+          card.appendChild(val);
+          card.appendChild(lbl);
+          statsGrid.appendChild(card);
+        });
+      }
+
+      function renderTable() {
+        const query = searchInput.value.trim().toLowerCase();
+        const filtered = guests.filter((g) => {
+          const isSent = Boolean(sentMap[g.codigo]);
+          if (activeFilter === 'FAMILIA' && g.tipo !== 'FAMILIA') return false;
+          if (activeFilter === 'PERSONAL' && g.tipo !== 'PERSONAL') return false;
+          if (activeFilter === 'SENT' && !isSent) return false;
+          if (activeFilter === 'PENDING' && isSent) return false;
+          if (!query) return true;
+          return (
+            String(g.id) === query ||
+            g.titulo.toLowerCase().includes(query) ||
+            g.nombreOriginal.toLowerCase().includes(query) ||
+            g.codigo.toLowerCase().includes(query)
+          );
+        });
+
+        tbody.innerHTML = '';
+        emptyState.hidden = filtered.length > 0;
+
+        filtered.forEach((g) => {
+          const isSent = Boolean(sentMap[g.codigo]);
+          const inviteUrl = buildInviteLink(g);
+          const waMessage = buildWhatsAppMessage(g);
+
+          const tr = document.createElement('tr');
+          if (isSent) tr.classList.add('is-sent');
+
+          // ID
+          const tdId = document.createElement('td');
+          tdId.textContent = '#' + g.id;
+          tdId.style.fontWeight = '700';
+
+          // Tipo
+          const tdType = document.createElement('td');
+          const badge = document.createElement('span');
+          badge.className = 'badge ' + (g.tipo === 'FAMILIA' ? 'badge-familia' : 'badge-personal');
+          badge.textContent = g.tipo;
+          tdType.appendChild(badge);
+
+          // Invitado
+          const tdName = document.createElement('td');
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'guest-title';
+          titleDiv.textContent = g.titulo;
+          const rawDiv = document.createElement('div');
+          rawDiv.className = 'guest-raw';
+          rawDiv.textContent = g.nombreOriginal;
+          tdName.appendChild(titleDiv);
+          tdName.appendChild(rawDiv);
+
+          // Pases
+          const tdPasses = document.createElement('td');
+          const passesSpan = document.createElement('span');
+          passesSpan.className = 'passes-badge';
+          passesSpan.textContent = g.etiquetaPases;
+          tdPasses.appendChild(passesSpan);
+
+          // Link
+          const tdLink = document.createElement('td');
+          const codeEl = document.createElement('code');
+          codeEl.className = 'link-code';
+          codeEl.textContent = inviteUrl;
+          tdLink.appendChild(codeEl);
+
+          // Actions
+          const tdActions = document.createElement('td');
+          const actionsWrap = document.createElement('div');
+          actionsWrap.className = 'actions-cell';
+
+          const btnCopyLink = document.createElement('button');
+          btnCopyLink.type = 'button';
+          btnCopyLink.className = 'btn btn-sm';
+          btnCopyLink.textContent = 'Copiar enlace';
+          btnCopyLink.addEventListener('click', () => copyToClipboard(inviteUrl, 'Enlace copiado (' + g.titulo + ')'));
+
+          const btnCopyMsg = document.createElement('button');
+          btnCopyMsg.type = 'button';
+          btnCopyMsg.className = 'btn btn-sm btn-gold';
+          btnCopyMsg.textContent = 'Copiar mensaje';
+          btnCopyMsg.addEventListener('click', () => copyToClipboard(waMessage, 'Mensaje WhatsApp copiado (' + g.titulo + ')'));
+
+          const btnWa = document.createElement('a');
+          btnWa.className = 'btn btn-sm btn-wa';
+          btnWa.href = 'https://wa.me/?text=' + encodeURIComponent(waMessage);
+          btnWa.target = '_blank';
+          btnWa.rel = 'noopener noreferrer';
+          btnWa.textContent = 'WhatsApp';
+
+          const btnPreview = document.createElement('a');
+          btnPreview.className = 'btn btn-sm';
+          btnPreview.href = 'index.html?p=' + encodeURIComponent(g.codigo) + '#rsvp';
+          btnPreview.target = '_blank';
+          btnPreview.rel = 'noopener noreferrer';
+          btnPreview.textContent = 'Probar pase';
+
+          actionsWrap.appendChild(btnCopyLink);
+          actionsWrap.appendChild(btnCopyMsg);
+          actionsWrap.appendChild(btnWa);
+          actionsWrap.appendChild(btnPreview);
+          tdActions.appendChild(actionsWrap);
+
+          // Sent checkbox
+          const tdSent = document.createElement('td');
+          const sentLabel = document.createElement('label');
+          sentLabel.className = 'sent-toggle';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.checked = isSent;
+          chk.addEventListener('change', () => {
+            sentMap[g.codigo] = chk.checked;
+            localStorage.setItem(STORAGE_SENT_MAP, JSON.stringify(sentMap));
+            renderStats();
+            renderTable();
+          });
+          const txt = document.createElement('span');
+          txt.textContent = isSent ? 'Enviado' : 'Pendiente';
+          sentLabel.appendChild(chk);
+          sentLabel.appendChild(txt);
+          tdSent.appendChild(sentLabel);
+
+          tr.appendChild(tdId);
+          tr.appendChild(tdType);
+          tr.appendChild(tdName);
+          tr.appendChild(tdPasses);
+          tr.appendChild(tdLink);
+          tr.appendChild(tdActions);
+          tr.appendChild(tdSent);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function escapeCsv(val) {
+        const s = String(val == null ? '' : val);
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
+      document.getElementById('btn-download-csv').addEventListener('click', () => {
+        const headers = [
+          'ID',
+          'Tipo',
+          'Apellidos / Nombre (Lista)',
+          'Texto en Pase',
+          'Pases',
+          'Codigo',
+          'Enlace Personalizado',
+          'Mensaje listo para WhatsApp'
+        ];
+        const rows = [headers.map(escapeCsv).join(',')];
+        guests.forEach((g) => {
+          rows.push([
+            g.id,
+            g.tipo,
+            g.nombreOriginal,
+            g.titulo,
+            g.pases,
+            g.codigo,
+            buildInviteLink(g),
+            buildWhatsAppMessage(g)
+          ].map(escapeCsv).join(','));
+        });
+        const csvContent = '\ufeff' + rows.join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'lista_invitados_enlaces.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('CSV descargado con tu URL actual');
+      });
+
+      baseUrlInput.addEventListener('input', () => {
+        localStorage.setItem(STORAGE_BASE_URL, baseUrlInput.value);
+        renderTable();
+      });
+
+      templateInput.addEventListener('input', () => {
+        localStorage.setItem(STORAGE_TEMPLATE, templateInput.value);
+        renderTable();
+      });
+
+      searchInput.addEventListener('input', renderTable);
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          renderTable();
+        });
+      });
+
+      renderStats();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

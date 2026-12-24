@@ -1,0 +1,3496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mis XV Años — Jesús David | Estilo Vaquero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playball&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light only;
+      --bg-espresso: #16110e;
+      --bg-espresso-deep: #100c09;
+      --bg-espresso-warm: #231914;
+      --gold: #d8b362;
+      --gold-light: #fbd67f;
+      --gold-dark: #be922c;
+      --crimson: #b53726;
+      --coral-western: #dc6b3d;
+      --terracotta: #8b3a22;
+      --parchment: #f3e8d6;
+      --parchment-edge: #dfccb0;
+      --ink-dark: #1c120c;
+      --ink-light: #faf6ee;
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(229, 193, 104, 0.35);
+      --font-western: 'Rye', 'Cinzel', Georgia, serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-script: 'Playball', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-espresso);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-espresso);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ========================
+       POPUP INTRO FULLSCREEN
+       ======================== */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background-color: var(--bg-espresso-deep);
+      background-image: linear-gradient(180deg, rgba(16, 9, 5, 0.62) 0%, rgba(16, 9, 5, 0.78) 100%), url("IMG/P1.jpg");
+      background-size: cover;
+      background-position: center 22%;
+      transition: opacity 3.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 3.1s ease, transform 3.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #intro-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .intro-blur-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      background: rgba(16, 9, 5, 0.25);
+      pointer-events: none;
+    }
+
+    .intro-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .intro-badge {
+      width: 132px;
+      height: 132px;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.65));
+      animation: animFadeInDown 1.1s ease both, floatGentle 4s ease-in-out 1.1s infinite;
+    }
+
+    .intro-kicker {
+      font-family: var(--font-western);
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin: 0 0 0.35rem;
+      animation: animFadeIn 1.1s ease 0.15s both;
+    }
+
+    .intro-name {
+      font-family: var(--font-western);
+      font-size: clamp(2.6rem, 9vw, 4.4rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f6e7b8;
+      line-height: 1.05;
+      margin: 0 0 0.75rem;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+      animation: animFadeIn 1.2s ease 0.28s both;
+    }
+
+    .intro-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      letter-spacing: 0.04em;
+      color: #ebd494;
+      margin: 0 0 2rem;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      animation: animFadeInUp 1.2s ease 0.42s both;
+    }
+
+    .btn-intro-enter {
+      border: 1px solid rgba(255, 240, 196, 0.55);
+      border-radius: 10px;
+      padding: 15px 46px;
+      font-family: var(--font-western);
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      color: #fffdf7;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-dark) 100%);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      min-height: 48px;
+      animation: animFadeInUp 1.1s ease 0.58s both;
+    }
+
+    .btn-intro-enter:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+    }
+
+    .btn-intro-enter:active {
+      transform: scale(0.98);
+    }
+
+    /* ========================
+       SCROLL PROGRESS & FLOATING GLASS AUDIO PLAYER
+       ======================== */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      z-index: 95;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--coral-western));
+      box-shadow: 0 0 10px rgba(251, 214, 127, 0.65);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .audio-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0) 100%);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    #play-music {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 26px;
+      min-height: 46px;
+      min-width: 192px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 2px solid rgba(229, 193, 104, 0.42);
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    #play-music:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+      border-color: var(--gold);
+    }
+
+    #play-music:active {
+      transform: scale(0.98);
+    }
+
+    #play-music.playing {
+      background-color: rgba(181, 55, 38, 0.35);
+      border-color: rgba(229, 193, 104, 0.85);
+    }
+
+    #visualizer {
+      display: none;
+      align-items: flex-end;
+      gap: 4px;
+      height: 20px;
+    }
+
+    #play-music.playing #visualizer {
+      display: flex;
+    }
+
+    .bar {
+      width: 4px;
+      height: 14px;
+      background: var(--gold-light);
+      border-radius: 3px;
+      transform-origin: bottom;
+      animation: wave 1.5s infinite ease-in-out;
+    }
+
+    .bar:nth-child(1) { animation-delay: 0s; }
+    .bar:nth-child(2) { animation-delay: 0.1s; }
+    .bar:nth-child(3) { animation-delay: 0.2s; }
+    .bar:nth-child(4) { animation-delay: 0.3s; }
+    .bar:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.65); }
+      50% { transform: scaleY(1.75); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ========================
+       HERO SLIDESHOW (SLIDE_RIGHT) + TEXT PATH
+       ======================== */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      overflow: hidden;
+      padding: 6rem 1rem 3.25rem;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-slide,
+    .slide-item {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 20%;
+      transform: translate3d(-100%, 0, 0);
+      z-index: 0;
+      transition: transform 1.5s cubic-bezier(0.42, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .hero-slide.is-active,
+    .hero-slide.active,
+    .slide-item.is-active {
+      transform: translate3d(0, 0, 0);
+      z-index: 2;
+    }
+
+    .hero-slide.is-leaving,
+    .slide-item.is-leaving {
+      transform: translate3d(100%, 0, 0);
+      z-index: 1;
+    }
+
+    .hero-slide.no-transition,
+    .slide-item.no-transition {
+      transition: none !important;
+    }
+
+    .slideshow-dots {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      z-index: 4;
+      display: flex;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .slideshow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(229, 193, 104, 0.55);
+      transition: transform 0.35s ease, background-color 0.35s ease;
+    }
+
+    .slideshow-dot.active {
+      background: var(--gold-light);
+      transform: scale(1.25);
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(16, 9, 5, 0.22) 0%, rgba(16, 9, 5, 0.08) 45%, var(--bg-espresso-deep) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 620px;
+      text-align: center;
+    }
+
+    .hero-wave-svg {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      margin: 0 auto;
+      overflow: visible;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.8));
+    }
+
+    .hero-wave-text {
+      font-family: 'Cinzel', var(--font-serif);
+      font-weight: 700;
+      font-size: 22px;
+      fill: #faf6ee;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .closing-wave-svg .hero-wave-text {
+      font-size: 16.5px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-scroll-cue {
+      margin-top: 0.6rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      animation: floatGentle 2.4s ease-in-out infinite;
+    }
+
+    /* ========================
+       MAIN CONTINUOUS CANVAS
+       ======================== */
+    .canvas-body {
+      position: relative;
+      background-color: var(--bg-espresso);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(229, 193, 104, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 80% 45%, rgba(139, 58, 34, 0.09) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(229, 193, 104, 0.018) 0px, rgba(229, 193, 104, 0.018) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(229, 193, 104, 0.018) 0px, rgba(229, 193, 104, 0.018) 1px, transparent 1px, transparent 18px);
+    }
+
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.75rem 1.25rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: var(--font-western);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      color: var(--gold);
+      text-align: center;
+      margin: 0 0 1.25rem;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .rope-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 2rem;
+      max-width: 280px;
+      opacity: 0.85;
+    }
+
+    .rope-divider::before,
+    .rope-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ========================
+       SCROLL REVEAL & ANIMATE.CSS SUITE
+       ======================== */
+    @keyframes animFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes animFadeInUp {
+      from { opacity: 0; transform: translate3d(0, 36px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes animFadeInDown {
+      from { opacity: 0; transform: translate3d(0, -32px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes animSlideInDown {
+      from { opacity: 0; transform: translate3d(0, -50px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes animBounce {
+      0%, 20%, 53%, 80%, 100% { transform: translate3d(0, 0, 0); }
+      40%, 43% { transform: translate3d(0, -22px, 0); }
+      70% { transform: translate3d(0, -11px, 0); }
+      90% { transform: translate3d(0, -4px, 0); }
+    }
+
+    .reveal,
+    .reveal-down,
+    .reveal-fade,
+    .reveal-slide-down,
+    .bounce-on-visible {
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      animation: animFadeInUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal-down.is-visible {
+      animation: animFadeInDown 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal-fade.is-visible {
+      animation: animFadeIn 1.6s ease both;
+    }
+
+    .reveal-slide-down.is-visible {
+      animation: animSlideInDown 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .bounce-on-visible.is-visible {
+      opacity: 1;
+      animation: animBounce 1.15s ease both;
+    }
+
+    .delay-1 { animation-delay: 0.4s !important; }
+    .delay-2 { animation-delay: 0.65s !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-down, .reveal-fade, .reveal-slide-down, .bounce-on-visible {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .hero-slide, .slide-item, .cover-cta-bg, .cover-cta-content > * {
+        transition: none !important;
+      }
+    }
+
+    .countdown-section {
+      background: linear-gradient(180deg, var(--bg-espresso-deep) 0%, transparent 100%);
+      max-width: 100%;
+    }
+
+    .countdown-section > * {
+      max-width: 1080px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ========================
+       COUNTDOWN (MOTION FX TRANSLATEY)
+       ======================== */
+    .countdown-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      will-change: transform;
+    }
+
+    .countdown-item {
+      padding: 1rem 0.5rem;
+      border-radius: 10px;
+      border: 1px solid rgba(229, 193, 104, 0.3);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(16, 12, 9, 0.45) 100%);
+      box-shadow: inset 0 0 0 3px rgba(22, 17, 14, 0.7), inset 0 0 0 4px rgba(229, 193, 104, 0.14);
+    }
+
+    .countdown-digits {
+      display: block;
+      font-family: var(--font-western);
+      font-size: clamp(1.85rem, 5.5vw, 3.3rem);
+      color: var(--gold);
+      line-height: 1.05;
+    }
+
+    .countdown-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+      color: #f3dfaa;
+      margin-top: 0.3rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ========================
+       MONOGRAM + QUOTE
+       ======================== */
+    .monogram-block {
+      text-align: center;
+      padding-top: 2rem;
+    }
+
+    .monogram-emblem {
+      width: min(240px, 60vw);
+      margin: 0 auto 1.5rem;
+      will-change: transform;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .quote-lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+      color: var(--ink-light);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ========================
+       50/50 SPLIT & PARCHMENT CARD
+       ======================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    .tilted-photo-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .overlap-emblem {
+      width: 150px;
+      margin-bottom: -44px;
+      z-index: 2;
+      transform: rotate(5deg);
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+      will-change: opacity;
+    }
+
+    .framed-photo {
+      width: 84%;
+      max-width: 390px;
+      border-radius: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      border: 3px solid rgba(229, 193, 104, 0.35);
+      object-fit: cover;
+    }
+
+    .parchment-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 252, 245, 0.7), transparent 60%),
+        radial-gradient(circle at 85% 85%, rgba(196, 164, 120, 0.38), transparent 55%),
+        var(--parchment);
+      color: var(--ink-dark);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .parchment-card::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1.5px dashed rgba(139, 58, 34, 0.45);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .parchment-crimson {
+      font-family: var(--font-western);
+      font-size: clamp(1.55rem, 3.8vw, 2.25rem);
+      color: var(--crimson);
+      margin: 0.4rem 0;
+      line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+
+    .parchment-crimson.is-long {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    .parchment-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+      color: #261810;
+      line-height: 1.55;
+      margin: 0.9rem auto 0;
+      max-width: 340px;
+    }
+
+    .masked-medallion {
+      width: 170px;
+      height: 115px;
+      margin: 0.85rem auto;
+      border-radius: 50% / 44%;
+      overflow: hidden;
+      border: 2px solid var(--gold-dark);
+      box-shadow: 0 6px 18px rgba(42, 24, 16, 0.25);
+    }
+
+    .masked-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* ========================
+       PARENTS & 3D TILT PORTRAIT
+       ======================== */
+    .family-block {
+      text-align: center;
+    }
+
+    .family-heading {
+      font-family: var(--font-western);
+      font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+      color: var(--coral-western);
+      margin: 1.4rem 0 0.4rem;
+    }
+
+    .family-names {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .tilt-stage {
+      perspective: 950px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tilt-card {
+      position: relative;
+      width: 86%;
+      max-width: 390px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(229, 193, 104, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+    }
+
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(251, 214, 127, 0.28) 0%, transparent 58%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* ========================
+       VENUE BANNERS (SLIDE_RIGHT) + DETAILS
+       ======================== */
+    .venue-banner {
+      position: relative;
+      width: 100%;
+      max-width: 1020px;
+      height: clamp(240px, 44vw, 480px);
+      margin: 2rem auto 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(229, 193, 104, 0.25);
+    }
+
+    .venue-banner > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 6s ease;
+    }
+
+    .venue-slideshow > img.sr-base-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .venue-banner:hover > img {
+      transform: scale(1.04);
+    }
+
+    .venue-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 55%, rgba(30, 18, 12, 0.72) 100%);
+    }
+
+    .venue-card {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 1rem;
+      text-align: center;
+    }
+
+    .venue-kicker {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #ffffff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.35rem;
+    }
+
+    .venue-name {
+      font-family: var(--font-western);
+      font-size: clamp(1.35rem, 3.6vw, 2rem);
+      color: var(--coral-western);
+      margin: 0 0 1rem;
+      line-height: 1.25;
+    }
+
+    .venue-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--ink-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .venue-meta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-gold-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 12px 30px;
+      min-height: 46px;
+      font-family: var(--font-western);
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-gold-outline:hover {
+      background-color: var(--gold);
+      color: var(--bg-espresso-deep);
+      transform: translateY(-2px);
+    }
+
+    /* ========================
+       TIMELINE (ITINERARIO)
+       ======================== */
+    .timeline-shell {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1.25rem 0;
+    }
+
+    .timeline-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.08;
+      will-change: opacity;
+    }
+
+    .timeline-list {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 27px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(216, 179, 98, 0.28), transparent);
+    }
+
+    .timeline-progress-line {
+      position: absolute;
+      left: 27px;
+      top: 12px;
+      width: 2px;
+      height: 0%;
+      max-height: calc(100% - 24px);
+      background: linear-gradient(180deg, var(--gold-light), var(--coral-western));
+      box-shadow: 0 0 10px rgba(216, 179, 98, 0.7);
+      z-index: 0;
+      transition: height 0.12s linear;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.15rem 0;
+    }
+
+    .timeline-node {
+      flex: 0 0 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg-espresso-warm);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      z-index: 1;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+
+    .timeline-item.is-passed .timeline-node {
+      background: rgba(139, 58, 34, 0.65);
+      box-shadow: 0 0 18px rgba(216, 179, 98, 0.65);
+      transform: scale(1.06);
+    }
+
+    .timeline-copy h3 {
+      font-family: var(--font-western);
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin: 0 0 0.2rem;
+    }
+
+    .timeline-time {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--coral-western);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .timeline-copy p {
+      margin: 0.25rem 0 0;
+      font-size: 0.96rem;
+      color: #e7ddd0;
+    }
+
+    /* ========================
+       SCROLL-BLUR INTERLUDE + DRESS CODE
+       ======================== */
+    .blur-interlude {
+      max-width: 920px;
+      margin: 0 auto 2.5rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(229, 193, 104, 0.25);
+    }
+
+    .blur-interlude img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      will-change: filter;
+      transition: filter 0.1s linear;
+    }
+
+    .dress-code-card {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(229, 193, 104, 0.35);
+    }
+
+    .dress-label {
+      font-family: var(--font-western);
+      font-size: 1.5rem;
+      color: #ffffff;
+      margin: 0 0 0.5rem;
+    }
+
+    .dress-note {
+      color: #dfd3c3;
+      font-size: 0.98rem;
+      margin: 0.75rem auto 0;
+      max-width: 380px;
+    }
+
+    /* ========================
+       GIFT REGISTRY (MESA DE REGALOS)
+       ======================== */
+    .gifts-scroll-emblem {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: opacity;
+      opacity: 0.15;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 680px) {
+      .gifts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gift-chest-img {
+      width: 210px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+    }
+
+    .gift-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(229, 193, 104, 0.24);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .gift-badge-parchment {
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
+      background: var(--parchment);
+      color: #7c2418;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-western);
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      border: 2px dashed rgba(139, 58, 34, 0.55);
+    }
+
+    /* ========================
+       COVER CTA CARDS (SEQUENCED ZOOM-IN) & MASONRY GALLERY
+       ======================== */
+    .cover-cta-card {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(229, 193, 104, 0.3);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 2.25rem 1.75rem;
+    }
+
+    .cover-cta-tall { min-height: 460px; }
+    .cover-cta-medium { min-height: 300px; }
+
+    .cover-cta-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 22%;
+      transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-cta-card:hover .cover-cta-bg {
+      transform: scale(1.12);
+    }
+
+    .cover-cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 9, 5, 0.08) 25%, rgba(16, 9, 5, 0.84) 100%);
+      transition: background-color 1.5s ease, opacity 1.5s ease;
+    }
+
+    .cover-cta-card:hover .cover-cta-overlay {
+      background: linear-gradient(180deg, rgba(16, 9, 5, 0.24) 15%, rgba(16, 9, 5, 0.92) 100%);
+    }
+
+    .cover-cta-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      text-align: center;
+    }
+
+    .cover-cta-kicker {
+      font-family: var(--font-western);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.85;
+      transform: translateY(6px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: 0ms;
+    }
+
+    .cover-cta-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: #f3e8d6;
+      margin: 0 0 0.55rem;
+      opacity: 0.82;
+      transform: translateY(8px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: 333ms;
+    }
+
+    .cover-cta-btn {
+      position: relative;
+      z-index: 2;
+      background: rgba(30, 18, 12, 0.72);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      padding: 13px 32px;
+      min-height: 46px;
+      font-family: var(--font-western);
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      backdrop-filter: blur(6px);
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, color 0.35s ease;
+      transition-delay: 667ms;
+    }
+
+    .cover-cta-card:hover .cover-cta-kicker,
+    .cover-cta-card:hover .cover-cta-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cover-cta-card:hover .cover-cta-btn {
+      transform: scale(1.07);
+      background: var(--gold);
+      color: var(--bg-espresso-deep);
+    }
+
+    /* 2-Column Masonry Gallery (Desktop, Tablet & Mobile) */
+    .masonry-gallery {
+      column-count: 2;
+      column-gap: 10px;
+      max-width: 780px;
+      margin: 1.75rem auto 0;
+    }
+
+    .masonry-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid rgba(229, 193, 104, 0.28);
+      background: var(--bg-espresso-warm);
+      border-radius: 8px;
+      overflow: hidden;
+      break-inside: avoid;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      text-align: left;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .masonry-tile:hover {
+      border-color: rgba(229, 193, 104, 0.72);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
+    }
+
+    .masonry-tile img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .masonry-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(16, 9, 5, 0.56);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem;
+      text-align: center;
+      color: #fffdf7;
+      transition: opacity 0.4s ease;
+    }
+
+    .masonry-overlay-title {
+      font-family: var(--font-serif);
+      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+      color: var(--gold-light);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .masonry-tile:hover .masonry-overlay,
+    .masonry-tile:focus-visible .masonry-overlay {
+      opacity: 1;
+    }
+
+    .masonry-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ========================
+       PERSONALIZED PASS + RSVP
+       ======================== */
+    .pass-photo {
+      width: 78%;
+      max-width: 310px;
+      margin: 0 auto;
+      border-radius: 6px;
+      transform: rotate(-4deg);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border: 5px solid #fffaf0;
+    }
+
+    .pass-monogram {
+      width: 112px;
+      margin: -48px auto 0.4rem;
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+    }
+
+    .pass-guest-list {
+      list-style: none;
+      margin: 0.65rem 0 1rem;
+      padding: 0;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--ink-dark);
+      line-height: 1.55;
+    }
+
+    .rsvp-glass-panel {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 193, 104, 0.35);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .animated-headline-wrap {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .animated-headline {
+      position: relative;
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      padding-bottom: 14px;
+    }
+
+    .double-underline-svg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 16px;
+      overflow: visible;
+    }
+
+    .double-underline-svg path {
+      fill: none;
+      stroke: var(--crimson);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawUnderline 3.5s ease-in-out infinite;
+    }
+
+    .double-underline-svg path:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+
+    @keyframes drawUnderline {
+      0% { stroke-dashoffset: 420; opacity: 0.2; }
+      42%, 88% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -420; opacity: 0.15; }
+    }
+
+    .rsvp-guest-row {
+      background: rgba(20, 11, 7, 0.45);
+      border: 1px solid rgba(229, 193, 104, 0.22);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .rsvp-active-guest {
+      background: rgba(20, 11, 7, 0.55);
+      border: 1px solid rgba(229, 193, 104, 0.38);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #f6e7b8;
+    }
+
+    .rsvp-active-guest strong {
+      color: #ffffff;
+    }
+
+    .rsvp-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .rsvp-readonly-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.92);
+      color: #1c120c;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+      cursor: not-allowed;
+    }
+
+    .rsvp-radios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .rsvp-radio-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rsvp-radio-pill:has(input:checked) {
+      background: var(--gold);
+      color: var(--bg-espresso-deep);
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .rsvp-radio-pill input {
+      accent-color: var(--terracotta);
+      margin: 0;
+    }
+
+    .rsvp-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(229, 193, 104, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .btn-rsvp-submit {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 15px 24px;
+      min-height: 50px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-dark) 100%);
+      color: #1c120c;
+      font-family: var(--font-western);
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-rsvp-submit:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .rsvp-feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    .rsvp-feedback.success {
+      display: block;
+      background: rgba(45, 118, 72, 0.28);
+      border: 1px solid #63d48c;
+      color: #e7ffef;
+    }
+
+    .rsvp-feedback.error {
+      display: block;
+      background: rgba(201, 42, 42, 0.28);
+      border: 1px solid #ff8787;
+      color: #ffe3e3;
+    }
+
+    /* ========================
+       CLOSING FOOTER & SCROLL TOP
+       ======================== */
+    .closing-banner {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: 5rem 1.5rem 3.5rem;
+      background-image: linear-gradient(180deg, var(--bg-espresso) 0%, rgba(30, 18, 12, 0.25) 35%, var(--bg-espresso-deep) 100%), url("IMG/PF.jpg");
+      background-size: cover;
+      background-position: center 22%;
+    }
+
+    .closing-wave-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 0 auto 0.65rem;
+      overflow: visible;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .closing-poem {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      max-width: 500px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      margin: 0 0 1.25rem;
+    }
+
+    .closing-footer-card {
+      background: rgba(16, 11, 8, 0.78);
+      border: 1px solid rgba(229, 193, 104, 0.28);
+      border-radius: 12px;
+      padding: 1.5rem 2.25rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .closing-name {
+      font-family: var(--font-western);
+      font-size: clamp(2.1rem, 6.8vw, 3.2rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .closing-date {
+      font-family: var(--font-western);
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      color: #ffffff;
+      margin: 0.35rem 0 0;
+    }
+
+    #scroll-top {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 60;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: rgba(30, 18, 12, 0.82);
+      color: var(--gold);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    #scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #scroll-top:hover {
+      background: var(--gold);
+      color: var(--bg-espresso-deep);
+    }
+
+    /* ========================
+       IN-PAGE MODALS (GALLERY, HOTELS, MAP, GIFT)
+       ======================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(12, 7, 4, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-espresso-warm);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 1.75rem;
+      color: var(--ink-light);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 193, 104, 0.5);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--gold);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-gallery-grid {
+      column-count: 2;
+      column-gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .modal-gallery-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+
+    /* ========================
+       FULLSCREEN SWIPER-STYLE LIGHTBOX CAROUSEL
+       ======================== */
+    .lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 4, 3, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .lb-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lb-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.15rem;
+      z-index: 4;
+      color: #fffdf7;
+    }
+
+    .lb-counter {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(229, 193, 104, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .lb-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lb-tool-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 193, 104, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fffdf7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .lb-tool-btn:hover,
+    .lb-tool-btn.active {
+      background: var(--gold);
+      color: var(--bg-espresso-deep);
+      border-color: var(--gold-light);
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .lb-track.no-transition {
+      transition: none !important;
+    }
+
+    .lb-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 3.75rem;
+      overflow: hidden;
+    }
+
+    .lb-slide img {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+      transition: transform 0.28s ease;
+      cursor: zoom-in;
+      transform-origin: center center;
+    }
+
+    .lb-slide img.is-zoomed {
+      cursor: grab;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(20, 12, 8, 0.65);
+      border: 1.5px solid rgba(229, 193, 104, 0.48);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .lb-nav:hover {
+      background: var(--gold);
+      color: var(--bg-espresso-deep);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+
+    @media (max-width: 560px) {
+      .lb-slide { padding: 0.5rem 2.75rem; }
+      .lb-nav { width: 40px; height: 40px; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+
+    .lb-footer {
+      padding: 0.75rem 1.25rem 1.1rem;
+      text-align: center;
+      z-index: 4;
+    }
+
+    .lb-caption-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin: 0;
+    }
+
+    .lb-caption-sub {
+      font-size: 0.84rem;
+      color: #d6c8b6;
+      margin: 0.15rem 0 0.65rem;
+    }
+
+    .lb-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .lb-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: transparent;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .lb-dot.active {
+      background: var(--gold-light);
+      transform: scale(1.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 150;
+      background: var(--gold);
+      color: var(--bg-espresso-deep);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ========================
+       FALLING WESTERN HATS & HORSESHOES
+       ======================== */
+    .western-sky-rain {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sky-drop {
+      position: absolute;
+      top: -64px;
+      left: var(--x, 50%);
+      will-change: transform, opacity;
+      animation: westernFall var(--fall-dur, 12s) linear var(--fall-delay, 0s) infinite;
+      opacity: 0;
+    }
+
+    .sky-drop.is-burst {
+      animation: westernFall var(--fall-dur, 6.5s) linear var(--fall-delay, 0s) 1 forwards;
+    }
+
+    .sky-sway {
+      display: block;
+      width: var(--size, 16px);
+      height: var(--size, 16px);
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+      animation: westernSway var(--sway-dur, 4.2s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+      will-change: transform;
+    }
+
+    .sky-sway svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes westernFall {
+      0% {
+        transform: translate3d(0, -40px, 0);
+        opacity: 0;
+      }
+      8% {
+        opacity: var(--alpha, 0.45);
+      }
+      88% {
+        opacity: var(--alpha, 0.45);
+      }
+      100% {
+        transform: translate3d(0, calc(100vh + 110px), 0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes westernSway {
+      0% {
+        transform: translate3d(calc(var(--sway-amp, 22px) * -1), 0, 0) rotate(var(--rot-a, -18deg));
+      }
+      100% {
+        transform: translate3d(var(--sway-amp, 22px), 0, 0) rotate(var(--rot-b, 20deg));
+      }
+    }
+  </style>
+</head>
+<body class="no-scroll">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="western-sky-rain" class="western-sky-rain" aria-hidden="true"></div>
+
+  <!-- POPUP INTRO FULLSCREEN -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-blur-layer" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <svg class="intro-badge" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <circle cx="70" cy="70" r="64" stroke="#E5C168" stroke-width="2" stroke-dasharray="5 4" />
+        <circle cx="70" cy="70" r="54" stroke="#E5C168" stroke-width="1.2" opacity="0.7" />
+        <polygon points="70,21 72.5,28 80,28 74,32.5 76.2,39.5 70,35 63.8,39.5 66,32.5 60,28 67.5,28" fill="#E5C168" />
+        <image href="IMG/caballo.png" x="34" y="40" width="72" height="74" preserveAspectRatio="xMidYMid meet" />
+      </svg>
+      <p class="intro-kicker">Te invito a mis XV Años</p>
+      <h1 id="intro-title" class="intro-name">Jesús David</h1>
+      <p class="intro-quote">Una gran historia está por comenzar…</p>
+      <button id="btn-enter" class="btn-intro-enter" type="button">ENTRAR</button>
+    </div>
+  </div>
+
+  <!-- BACKGROUND AUDIO (CASE-MATCHED FOR GITHUB PAGES) -->
+  <audio id="bg-music" src="AUDIO/musica.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- FLOATING GLASSMORPHISM AUDIO PLAYER -->
+  <div class="audio-bar">
+    <button id="play-music" type="button" aria-pressed="false" title="Luis Miguel - El Viajero" aria-label="Reproducir o detener música de fondo: Luis Miguel - El Viajero">
+      <span id="button-text">Reproducir</span>
+      <span id="visualizer" aria-hidden="true">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- HERO SLIDESHOW + CURVED SVG TEXT PATH -->
+  <header class="hero" id="inicio">
+    <div class="hero-slides" data-slideshow="hero" aria-hidden="true">
+      <div class="hero-slide active" style="background-image: url('IMG/P1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('IMG/P2.jpg');"></div>
+    </div>
+    <div class="hero-gradient" aria-hidden="true"></div>
+    <div class="hero-content">
+      <svg class="hero-wave-svg" viewBox="0 0 600 110" aria-label="Los 15 solo se viven una vez.">
+        <defs>
+          <path id="hero-wave-path" d="M 20,72 Q 300,18 580,72" />
+        </defs>
+        <text class="hero-wave-text">
+          <textPath href="#hero-wave-path" startOffset="50%" text-anchor="middle">
+            Los 15 solo se viven una vez.
+          </textPath>
+        </text>
+      </svg>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>Desliza</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="canvas-body">
+
+    <!-- COUNTDOWN (SCROLL TRANSLATEY PARALLAX) -->
+    <section class="section countdown-section" aria-label="Cuenta regresiva">
+      <div id="countdown-parallax" class="countdown-wrap">
+        <div class="countdown-item">
+          <span id="cd-days" class="countdown-digits">00</span>
+          <span class="countdown-label">Días</span>
+        </div>
+        <div class="countdown-item">
+          <span id="cd-hours" class="countdown-digits">00</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-item">
+          <span id="cd-mins" class="countdown-digits">00</span>
+          <span class="countdown-label">Min.</span>
+        </div>
+        <div class="countdown-item">
+          <span id="cd-secs" class="countdown-digits">00</span>
+          <span class="countdown-label">Seg.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONOGRAM (SCROLL SCALE) + QUOTE -->
+    <section class="section monogram-block">
+      <div id="monogram-scale" class="monogram-emblem">
+        <svg viewBox="0 0 220 220" fill="none" aria-label="Monograma XV Jesús David">
+          <circle cx="110" cy="110" r="102" stroke="#E5C168" stroke-width="2" />
+          <circle cx="110" cy="110" r="93" stroke="#E5C168" stroke-width="1" stroke-dasharray="6 5" opacity="0.7" />
+          <polygon points="110,23 112.2,29.5 119,29.5 113.5,33.5 115.6,40 110,36 104.4,40 106.5,33.5 101,29.5 107.8,29.5" fill="#E5C168" />
+          <image href="IMG/caballo.png" x="72" y="40" width="76" height="79" preserveAspectRatio="xMidYMid meet" />
+          <text x="110" y="140" text-anchor="middle" fill="#FAF6EE" font-family="Cinzel, serif" font-weight="700" font-size="19.5" letter-spacing="1.8">JESÚS DAVID</text>
+          <line x1="68" y1="150" x2="152" y2="150" stroke="#E5C168" stroke-width="1" opacity="0.65" />
+          <text x="110" y="171" text-anchor="middle" fill="#E5C168" font-family="Rye, serif" font-size="15.5" letter-spacing="4">MIS XV</text>
+        </svg>
+      </div>
+      <p class="quote-lead reveal delay-1">
+        “El único modo de lograr lo imposible, es convenciéndose de que sí es posible.”
+      </p>
+    </section>
+
+    <!-- 50/50 SPLIT: TILTED OVERLAP + PARCHMENT DATE CARD -->
+    <section class="section">
+      <div class="split-grid">
+        <div class="tilted-photo-stack">
+          <div id="overlap-fade" class="overlap-emblem" aria-hidden="true">
+            <svg viewBox="0 0 180 110" fill="none">
+              <path d="M56 64 L64 26 C67 16, 81 16, 90 22 C99 16, 113 16, 116 26 L124 64 Z" fill="#8B3A22" stroke="#E5C168" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M90 22 L90 38" stroke="#E5C168" stroke-width="2.4" stroke-linecap="round" opacity="0.75" />
+              <path d="M57.5 53 Q90 61 122.5 53 L124 62 Q90 70 56 62 Z" fill="#E5C168" />
+              <rect x="83" y="55.5" width="14" height="8" rx="1.8" fill="#2A160C" stroke="#FBD67F" stroke-width="1.6" />
+              <path d="M14 50 C25 44, 42 55, 56 65 Q90 74 124 65 C138 55, 155 44, 166 50 C163 78, 132 94, 90 94 C48 94, 17 78, 14 50 Z" fill="#6B2B18" stroke="#E5C168" stroke-width="3.2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <img class="framed-photo" src="IMG/sombrero.jpg" alt="Jesús David con traje y sombrero vaquero" />
+        </div>
+
+        <article class="parchment-card reveal">
+          <svg width="50" height="50" viewBox="0 0 64 64" fill="none" style="margin:0 auto 0.25rem;" aria-hidden="true">
+            <path d="M18 18 C14 36, 18 54, 32 54 C46 54, 50 36, 46 18" stroke="#8B3A22" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M14.5 18 H21.5 M42.5 18 H49.5" stroke="#8B3A22" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="17.2" cy="28" r="1.4" fill="#F3E8D6" />
+            <circle cx="18.6" cy="38" r="1.4" fill="#F3E8D6" />
+            <circle cx="46.8" cy="28" r="1.4" fill="#F3E8D6" />
+            <circle cx="45.4" cy="38" r="1.4" fill="#F3E8D6" />
+            <circle cx="32" cy="54" r="1.4" fill="#F3E8D6" />
+            <polygon points="32,8 34.5,14.5 41.5,14.5 36,18.5 38,25 32,21 26,25 28,18.5 22.5,14.5 29.5,14.5" fill="#B53726" />
+          </svg>
+          <h2 class="parchment-crimson reveal-fade">XV Años</h2>
+          <div class="masked-medallion">
+            <img src="IMG/XV-F.jpg" alt="Retrato de Jesús David" />
+          </div>
+          <p class="parchment-crimson reveal-fade">23 Enero 2027</p>
+          <p class="parchment-body reveal delay-1">
+            Estamos preparando una fiesta espectacular que dejará una huella imborrable en los corazones de todos los presentes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 50/50 SPLIT: PARENTS/GODPARENTS + 3D MOUSE TILT PHOTO -->
+    <section class="section">
+      <div class="split-grid">
+        <div class="family-block">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" style="margin:0 auto;" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" stroke="#E5C168" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.7" />
+            <polygon points="32,10 37.5,24 53,24.5 40.8,34 45.2,49 32,40 18.8,49 23.2,34 11,24.5 26.5,24" stroke="#E5C168" stroke-width="2.2" fill="rgba(229,193,104,0.16)" stroke-linejoin="round" />
+            <circle cx="32" cy="10" r="2.2" fill="#FBD67F" />
+            <circle cx="53" cy="24.5" r="2.2" fill="#FBD67F" />
+            <circle cx="45.2" cy="49" r="2.2" fill="#FBD67F" />
+            <circle cx="18.8" cy="49" r="2.2" fill="#FBD67F" />
+            <circle cx="11" cy="24.5" r="2.2" fill="#FBD67F" />
+          </svg>
+          <h2 class="family-heading reveal-down">Mis Padres</h2>
+          <p class="family-names reveal delay-1">Edith Gayosso Torres<br />&amp;<br />Rubén Morales López</p>
+          <h2 class="family-heading reveal-down">Mis Padrinos</h2>
+          <p class="family-names reveal delay-1">Ma. Guadalupe Gómez Munguía<br />&amp;<br />Rubén Cázares Morgado</p>
+        </div>
+
+        <div class="tilt-stage">
+          <div id="tilt-card" class="tilt-card">
+            <img src="IMG/IF.jpg" alt="Jesús David con traje y sombrero vaquero" />
+            <div class="tilt-glare" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ¿DÓNDE? — CEREMONY & RECEPTION -->
+    <section class="section" id="ubicaciones">
+      <h2 class="section-title reveal">¿Dónde?</h2>
+      <div class="rope-divider" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#E5C168"><polygon points="12,2 14.8,8.8 22,9.3 16.5,14 18.2,21 12,17.2 5.8,21 7.5,14 2,9.3 9.2,8.8" /></svg>
+      </div>
+
+      <!-- Misa -->
+      <div class="venue-banner venue-slideshow reveal" data-slideshow="misa">
+        <img src="IMG/IGLESIA01.jpg" alt="Iglesia de la Sagrada Familia" />
+      </div>
+      <div class="venue-card">
+        <p class="venue-kicker">Misa</p>
+        <h3 class="venue-name reveal-down">Iglesia de la Sagrada Familia</h3>
+        <div class="venue-meta reveal delay-1">
+          <div class="venue-meta-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5C168" stroke-width="2"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" /></svg>
+            <span>9:00 AM</span>
+          </div>
+          <div class="venue-meta-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5C168" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+            <span>José Lugo Guerrero #1, Colonia Centro</span>
+          </div>
+        </div>
+        <button type="button" class="btn-gold-outline bounce-on-visible reveal" data-modal-map="misa">UBICACIÓN</button>
+      </div>
+
+      <!-- Recepción -->
+      <div class="venue-banner venue-slideshow reveal" data-slideshow="recepcion" style="margin-top:3rem;">
+        <img src="IMG/SALON01.jpg" alt="Hotel Campestre" />
+      </div>
+      <div class="venue-card">
+        <p class="venue-kicker">Recepción</p>
+        <h3 class="venue-name reveal-down">Hotel Campestre</h3>
+        <div class="venue-meta reveal delay-1">
+          <div class="venue-meta-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5C168" stroke-width="2"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" /></svg>
+            <span>10:00 AM</span>
+          </div>
+          <div class="venue-meta-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5C168" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+            <span>Camino a Altepemila 1555, Raúl Lozano, Santiago Tulantepec, Hgo.</span>
+          </div>
+        </div>
+        <button type="button" class="btn-gold-outline bounce-on-visible reveal" data-modal-map="recepcion">UBICACIÓN</button>
+      </div>
+    </section>
+
+    <!-- ITINERARIO (SCROLL OPACITY WATERMARK) -->
+    <section class="section" id="itinerario">
+      <h2 class="section-title reveal">Itinerario</h2>
+      <div class="rope-divider" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#E5C168"><polygon points="12,2 14.8,8.8 22,9.3 16.5,14 18.2,21 12,17.2 5.8,21 7.5,14 2,9.3 9.2,8.8" /></svg>
+      </div>
+      <div class="timeline-shell">
+        <div id="timeline-watermark" class="timeline-watermark" aria-hidden="true">
+          <svg width="320" height="320" viewBox="0 0 140 140" fill="none">
+            <path d="M36 32 C30 76, 40 118, 70 118 C100 118, 110 76, 104 32" stroke="#E5C168" stroke-width="9" stroke-linecap="round" />
+            <path d="M29 32 H43 M97 32 H111" stroke="#E5C168" stroke-width="5" stroke-linecap="round" />
+            <circle cx="35" cy="54" r="2.5" fill="#16110E" />
+            <circle cx="38" cy="76" r="2.5" fill="#16110E" />
+            <circle cx="105" cy="54" r="2.5" fill="#16110E" />
+            <circle cx="102" cy="76" r="2.5" fill="#16110E" />
+            <circle cx="70" cy="118" r="2.8" fill="#16110E" />
+            <polygon points="70,18 74,28 85,28 76,34.5 79.5,45 70,38.5 60.5,45 64,34.5 55,28 66,28" fill="#E5C168" opacity="0.85" />
+          </svg>
+        </div>
+        <ol class="timeline-list">
+          <div id="timeline-progress" class="timeline-progress-line" aria-hidden="true"></div>
+          <li class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M9 5h6M6 21V11l6-4 6 4v10H6z" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">9:00 AM</span>
+              <h3>Misa</h3>
+              <p>Iglesia de la Sagrada Familia.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v2l-3 3v9l2 3h6l2-3V8l-3-3V3M7 8h10M7 17h10M12 11v3" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">10:00 AM</span>
+              <h3>Recepción</h3>
+              <p>Hotel Campestre.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 2v2M10 2v2M14 2v2" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">10:30 AM – 12:00 PM</span>
+              <h3>Desayuno</h3>
+              <p>Desayuno de bienvenida para comenzar la celebración.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M7 7a5 5 0 0 1 10 0" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">11:00 AM – 2:00 PM</span>
+              <h3>Alberca</h3>
+              <p>¡Trae tu traje de baño y toalla!</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">2:00 PM – 5:00 PM</span>
+              <h3>Comida</h3>
+              <p>Disfrutemos juntos de la comida especial del evento.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">5:00 PM – 6:00 PM</span>
+              <h3>Cabina de Fotos</h3>
+              <p>Captura tus mejores recuerdos vaqueros.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M12 7v4M12 4c.8-1 2-1 2 0s-1.2 1.5-2 2c-.8-.5-2-1-2-2s1.2-1 2 0z" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">6:00 PM – 7:00 PM</span>
+              <h3>Pastel y Mesa de Dulces</h3>
+              <p>Momento dulce para compartir y celebrar.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,3 14.5,9 21,9.5 16,14 17.5,20.5 12,17 6.5,20.5 8,14 3,9.5 9.5,9" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">7:00 PM – 8:00 PM</span>
+              <h3>Protocolo de Vals</h3>
+              <p>Vals de XV años y brindis especial con familia y padrinos.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal delay-1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+            </div>
+            <div class="timeline-copy">
+              <span class="timeline-time">8:00 PM – Hasta que el cuerpo aguante</span>
+              <h3>Batukada y Torna Fiesta</h3>
+              <p>¡Música, baile y diversión sin parar!</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SCROLL BLUR INTERLUDE + DRESS CODE -->
+    <section class="section">
+      <div class="blur-interlude">
+        <img id="scroll-blur-img" src="IMG/SALON03.jpg" alt="Hotel Campestre El Mirador" />
+      </div>
+      <h2 class="section-title reveal">Código de Vestimenta</h2>
+      <div class="dress-code-card reveal delay-1">
+        <p class="dress-label">Vaquero</p>
+        <svg width="110" height="72" viewBox="0 0 140 90" fill="none" style="margin:0.5rem auto;" aria-hidden="true">
+          <path d="M44 52 L50 22 C52 14, 63 14, 70 19 C77 14, 88 14, 90 22 L96 52 Z" stroke="#E5C168" stroke-width="2.5" fill="rgba(229,193,104,0.12)" stroke-linejoin="round" />
+          <path d="M70 19 L70 32" stroke="#E5C168" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+          <path d="M45.2 43 Q70 49.5 94.8 43 L96 50 Q70 56.5 44 50 Z" fill="rgba(229,193,104,0.38)" stroke="#E5C168" stroke-width="1.5" />
+          <rect x="64.5" y="45" width="11" height="6.2" rx="1.2" fill="#1E140E" stroke="#E5C168" stroke-width="1.5" />
+          <path d="M12 40 C20 35, 33 44, 44 52.5 Q70 59.5 96 52.5 C107 44, 120 35, 128 40 C126 62, 102 75, 70 75 C38 75, 14 62, 12 40 Z" stroke="#E5C168" stroke-width="2.5" fill="rgba(229,193,104,0.18)" stroke-linejoin="round" />
+        </svg>
+        <p class="dress-note">
+          Queremos que luzcan cómodos y espectaculares para disfrutar esta celebración.
+        </p>
+      </div>
+    </section>
+
+    <!-- MESA DE REGALOS -->
+    <section class="section">
+      <div id="gifts-scroll-fade" class="gifts-scroll-emblem" aria-hidden="true">
+        <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="34" stroke="#E5C168" stroke-width="1.6" stroke-dasharray="4 3" />
+          <path d="M24 26 C21 43, 25 58, 40 58 C55 58, 59 43, 56 26" stroke="#E5C168" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M21 26 H27 M53 26 H59" stroke="#E5C168" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="23.5" cy="36" r="1.2" fill="#16110E" />
+          <circle cx="25.5" cy="46" r="1.2" fill="#16110E" />
+          <circle cx="56.5" cy="36" r="1.2" fill="#16110E" />
+          <circle cx="54.5" cy="46" r="1.2" fill="#16110E" />
+          <polygon points="40,14 42.5,21 50,21 44,25.5 46,32.5 40,28 34,32.5 36,25.5 30,21 37.5,21" fill="#E5C168" />
+        </svg>
+      </div>
+      <h2 class="section-title reveal">El Regalo</h2>
+      <div class="rope-divider" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#E5C168"><polygon points="12,2 14.8,8.8 22,9.3 16.5,14 18.2,21 12,17.2 5.8,21 7.5,14 2,9.3 9.2,8.8" /></svg>
+      </div>
+      <div class="gifts-grid">
+        <div class="gift-card reveal">
+          <img class="gift-chest-img" src="IMG/cofre.jpg" alt="Cofre Buzón Vaquero cargado con sobres" loading="lazy" />
+          <div>
+            <p style="margin:0;font-family:var(--font-serif);font-size:1.3rem;color:#fff;">Lluvia de Sobre$</p>
+            <p style="margin:0.6rem 0 0;font-size:0.95rem;color:#e7ddd0;">Mi mayor tesoro en este día será contar con tu presencia.</p>
+            <p style="margin:0.45rem 0 0;font-size:0.9rem;color:#d6c8b6;">Pero si quieres regalarme un detallito para comenzar esta nueva aventura, tendremos un buzón vaquero para lluvia de sobre$.</p>
+          </div>
+          <span style="font-size:0.82rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;">Tu presencia es mi mayor tesoro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIS MOMENTOS (COVER CTA WITH ZOOM-IN HOVER) -->
+    <section class="section">
+      <h2 class="section-title reveal">Mis Momentos</h2>
+      <div class="cover-cta-card cover-cta-tall reveal">
+        <div class="cover-cta-bg" style="background-image: url('IMG/G1.jpg'); background-position: center 16%;"></div>
+        <div class="cover-cta-overlay"></div>
+        <div class="cover-cta-content">
+          <span class="cover-cta-kicker">Sesión Fotográfica</span>
+          <p class="cover-cta-sub">Hotel Campestre · 12 Fotografías</p>
+          <button type="button" id="btn-open-gallery" class="cover-cta-btn">VER GALERÍA</button>
+        </div>
+      </div>
+      <div id="inline-masonry-gallery" class="masonry-gallery reveal" aria-label="Galería fotográfica en formato masonry"></div>
+    </section>
+
+
+    <!-- CONFIRMA TU ASISTENCIA: PASE PERGAMINO -->
+    <section class="section" id="rsvp">
+      <h2 class="section-title reveal">Confirma tu Asistencia</h2>
+      <div class="rope-divider" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#E5C168"><polygon points="12,2 14.8,8.8 22,9.3 16.5,14 18.2,21 12,17.2 5.8,21 7.5,14 2,9.3 9.2,8.8" /></svg>
+      </div>
+
+      <div style="max-width: 520px; margin: 0 auto;">
+        <!-- PASE PERSONALIZADO -->
+        <article class="parchment-card reveal">
+          <img class="pass-photo" src="IMG/Asistencia.jpg" alt="Pase personalizado de Jesús David" />
+          <div id="pass-monogram-scale" class="pass-monogram">
+            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="54" fill="#1E120C" stroke="#E5C168" stroke-width="3" />
+              <circle cx="60" cy="60" r="46" stroke="#E5C168" stroke-width="1" stroke-dasharray="4 3" />
+              <path d="M38 42 C35 66, 40 90, 60 90 C80 90, 85 66, 82 42" stroke="#E5C168" stroke-width="3.5" stroke-linecap="round" opacity="0.8" />
+              <polygon points="60,22 62.6,28.8 70,29 64.2,33.4 66.2,40.4 60,36.2 53.8,40.4 55.8,33.4 50,29 57.4,28.8" fill="#E5C168" />
+              <text x="60" y="74" text-anchor="middle" fill="#FAF6EE" font-family="Rye, serif" font-size="23" letter-spacing="1.5">XV</text>
+            </svg>
+          </div>
+          <p id="pass-kicker" style="margin:0;font-family:var(--font-serif);font-size:1.25rem;color:#2b1a10;">Pase para</p>
+          <h3 id="pass-guest-name" class="parchment-crimson">Invitado Especial</h3>
+          <p id="pass-guest-count" style="margin:0.35rem 0 0;font-family:var(--font-western);font-size:1.2rem;color:var(--crimson);">¡Te esperamos!</p>
+          <p id="pass-guest-note" style="margin:0.75rem 0 0;font-size:0.88rem;font-style:italic;color:#5a4332;">Pase único e intransferible</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONFIRMACIÓN POR WHATSAPP -->
+    <section class="section" id="confirmar-whatsapp" aria-label="Confirmación por WhatsApp">
+      <div class="rsvp-glass-panel reveal" style="max-width: 580px; margin: 0 auto;">
+        <div class="animated-headline-wrap">
+          <h3 class="animated-headline">
+            Confirma tu asistencia antes del 15 de enero de 2027
+            <svg class="double-underline-svg" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4,6 Q 200,2 396,6" />
+              <path d="M 16,13 Q 200,9 384,13" />
+            </svg>
+          </h3>
+        </div>
+
+        <form id="whatsapp-rsvp-form" novalidate>
+          <div id="rsvp-active-guest" class="rsvp-active-guest" hidden></div>
+          <div>
+            <label class="rsvp-label" for="dedicatoria-whatsapp">Escribe una dedicatoria para Jesús David:</label>
+            <textarea id="dedicatoria-whatsapp" class="rsvp-textarea" placeholder="¡Muchas felicidades en tus XV años! Nos vemos en la celebración..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-rsvp-submit">Enviar Confirmación</button>
+          <div id="whatsapp-rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CLOSING BANNER -->
+    <footer class="closing-banner">
+      <svg class="closing-wave-svg" viewBox="0 0 600 96" aria-hidden="true">
+        <defs>
+          <path id="closing-wave-path" d="M 20,70 Q 300,18 580,70" />
+        </defs>
+        <text class="hero-wave-text">
+          <textPath href="#closing-wave-path" startOffset="50%" text-anchor="middle">
+            ¡Gracias por ser parte de esta gran historia!
+          </textPath>
+        </text>
+      </svg>
+      <p class="closing-poem reveal">
+        Hace 15 años Dios me regaló la vida, y hoy celebro esta nueva etapa junto a mi familia y amigos en una noche inolvidable.
+      </p>
+      <div class="closing-footer-card reveal delay-1">
+        <p class="closing-name">Jesús David</p>
+        <p class="closing-date">23.01.27</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scroll-top" type="button" aria-label="Volver al inicio">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <!-- MODAL: GALERÍA -->
+  <div id="modal-gallery" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar galería">&times;</button>
+      <h3 id="modal-gallery-title" style="font-family:var(--font-western);color:var(--gold);margin:0;">Mis Momentos</h3>
+      <p style="margin:0.35rem 0 0;font-size:0.9rem;color:#d6c8b6;">Sesión fotográfica · Mis XV Años</p>
+      <div class="modal-gallery-grid">
+        <img src="IMG/G1.jpg" alt="Jesús David con traje vaquero negro y pastel de XV años" />
+        <img src="IMG/G2.jpg" alt="Jesús David con saco gris, guitarra y globos dorados 15" />
+        <img src="IMG/G3.jpg" alt="Recuerdo de infancia de Jesús David con sombrero" />
+        <img src="IMG/G4.jpg" alt="Retrato vaquero de Jesús David con recuerdo de infancia" />
+        <img src="IMG/G5.jpg" alt="Sonrisa de bebé de Jesús David en recuerdo familiar" />
+        <img src="IMG/G6.jpg" alt="Jesús David sentado en estudio con traje vaquero negro" />
+        <img src="IMG/G7.jpg" alt="Fotografía infantil de Jesús David sonriendo" />
+        <img src="IMG/G8.jpg" alt="Jesús David con lentes oscuros y globos dorados 15" />
+        <img src="IMG/G9.jpg" alt="Jesús David saludando con sombrero vaquero negro" />
+        <img src="IMG/G10.jpg" alt="Jesús David con traje vaquero y números 15 dorados" />
+        <img src="IMG/G11.jpg" alt="Jesús David en trono leyendo periódico Guarda la Fecha" />
+        <img src="IMG/G12.jpg" alt="Jesús David en trono con traje gris y lentes oscuros" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: UBICACIÓN -->
+  <div id="modal-map" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-map-title">
+    <div class="modal-dialog" style="max-width:480px;text-align:center;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ubicación">&times;</button>
+      <h3 id="modal-map-title" style="font-family:var(--font-western);color:var(--gold);margin:0 0 0.5rem;">Ubicación</h3>
+      <p id="modal-map-address" style="margin:0 0 1.25rem;color:#efe5d8;font-family:var(--font-serif);font-size:1.05rem;"></p>
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" id="btn-copy-address" class="btn-gold-outline" style="padding:10px 20px;font-size:0.82rem;">Copiar Dirección</button>
+        <a id="modal-map-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-gold-outline" style="padding:10px 20px;font-size:0.82rem;background:var(--gold);color:var(--bg-espresso-deep);">Abrir en Google Maps</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN SWIPER-STYLE LIGHTBOX CAROUSEL -->
+  <div id="photo-lightbox" class="lb-backdrop" role="dialog" aria-modal="true" aria-label="Visor de fotografías">
+    <div class="lb-topbar">
+      <span id="lb-counter" class="lb-counter">1 / 12</span>
+      <div class="lb-toolbar">
+        <button type="button" id="lb-fullscreen" class="lb-tool-btn" aria-label="Pantalla completa" title="Pantalla completa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" /></svg>
+        </button>
+        <button type="button" id="lb-zoom" class="lb-tool-btn" aria-label="Acercar o alejar imagen" title="Zoom">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" /></svg>
+        </button>
+        <button type="button" id="lb-share" class="lb-tool-btn" aria-label="Compartir fotografía" title="Compartir">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" /></svg>
+        </button>
+        <button type="button" id="lb-close" class="lb-tool-btn" aria-label="Cerrar visor" title="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="lb-stage" class="lb-stage">
+      <div id="lb-track" class="lb-track"></div>
+      <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Fotografía anterior">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Siguiente fotografía">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6" /></svg>
+      </button>
+    </div>
+
+    <footer id="lb-footer" class="lb-footer" role="contentinfo">
+      <p id="lb-caption-title" class="lb-caption-title"></p>
+      <p id="lb-caption-sub" class="lb-caption-sub"></p>
+      <div id="lb-dots" class="lb-dots" aria-label="Paginación de fotografías"></div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="invitados.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================
+         1. BACKGROUND MUSIC (AUDIO/musica.mp3)
+         ======================== */
+      const musicCandidates = ['AUDIO/musica.mp3', 'audio/musica.mp3'];
+      let musicCandidateIdx = 0;
+      let userWantsMusic = false;
+
+      const bgMusic = document.getElementById('bg-music') || new Audio(musicCandidates[0]);
+      bgMusic.loop = true;
+      bgMusic.preload = 'auto';
+
+      const playBtn = document.getElementById('play-music');
+      const btnText = document.getElementById('button-text');
+
+      function updateMusicUI(playing) {
+        playBtn.classList.toggle('playing', playing);
+        playBtn.setAttribute('aria-pressed', String(playing));
+        btnText.textContent = playing ? 'Detener' : 'Reproducir';
+      }
+
+      function tryNextMusicSource(failedIdx, autoPlayAfterSwitch) {
+        if (failedIdx !== musicCandidateIdx) return false;
+        if (musicCandidateIdx + 1 >= musicCandidates.length) {
+          updateMusicUI(false);
+          if (autoPlayAfterSwitch && typeof showToast === 'function') {
+            showToast('No se pudo cargar AUDIO/musica.mp3');
+          }
+          return false;
+        }
+        musicCandidateIdx += 1;
+        bgMusic.src = musicCandidates[musicCandidateIdx];
+        bgMusic.load();
+        if (autoPlayAfterSwitch) {
+          attemptPlay();
+        }
+        return true;
+      }
+
+      function attemptPlay() {
+        const attemptIdx = musicCandidateIdx;
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            updateMusicUI(!bgMusic.paused);
+          }).catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            if (attemptIdx !== musicCandidateIdx) return;
+            const isMediaErr = Boolean(bgMusic.error) || (err && err.name === 'NotSupportedError');
+            if (isMediaErr && tryNextMusicSource(attemptIdx, true)) {
+              return;
+            }
+            updateMusicUI(false);
+            if (err && err.name === 'NotAllowedError' && typeof showToast === 'function') {
+              showToast('Toca "Reproducir" para activar la música');
+            } else if (isMediaErr && typeof showToast === 'function') {
+              showToast('No se pudo cargar AUDIO/musica.mp3');
+            }
+          });
+        }
+      }
+
+      bgMusic.addEventListener('error', () => {
+        tryNextMusicSource(musicCandidateIdx, userWantsMusic);
+      });
+
+      bgMusic.addEventListener('play', () => updateMusicUI(true));
+      bgMusic.addEventListener('playing', () => updateMusicUI(true));
+      bgMusic.addEventListener('pause', () => updateMusicUI(false));
+      bgMusic.addEventListener('ended', () => updateMusicUI(false));
+
+      if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        tryNextMusicSource(musicCandidateIdx, false);
+      }
+
+      function startMusic() {
+        userWantsMusic = true;
+        if (!bgMusic.paused) {
+          updateMusicUI(true);
+          return;
+        }
+        if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          if (!tryNextMusicSource(musicCandidateIdx, true)) {
+            musicCandidateIdx = 0;
+            bgMusic.src = musicCandidates[0];
+            bgMusic.load();
+            attemptPlay();
+          }
+          return;
+        }
+        attemptPlay();
+      }
+
+      function stopMusic() {
+        userWantsMusic = false;
+        bgMusic.pause();
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (bgMusic.paused) {
+          startMusic();
+        } else {
+          stopMusic();
+        }
+      });
+
+      /* ========================
+         2. INTRO OVERLAY
+         ======================== */
+      const introOverlay = document.getElementById('intro-overlay');
+      const btnEnter = document.getElementById('btn-enter');
+
+      btnEnter.addEventListener('click', () => {
+        introOverlay.classList.add('is-hidden');
+        document.body.classList.remove('no-scroll');
+        burstWesternRain();
+        startMusic();
+      });
+
+      /* ========================
+         3. SLIDE_RIGHT INFINITE BACKGROUND SLIDESHOWS (HERO, MISA, RECEPCIÓN)
+         ======================== */
+      function runSlideRight(slides, dots, dwellMs, transitionMs) {
+        if (!slides || slides.length < 2) return;
+        let current = 0;
+
+        slides.forEach((s, idx) => {
+          s.classList.remove('active', 'is-active', 'is-leaving', 'no-transition');
+          if (idx === 0) {
+            s.classList.add('is-active');
+          }
+        });
+        if (dots && dots[0]) dots[0].classList.add('active');
+
+        setInterval(() => {
+          const prev = current;
+          const next = (current + 1) % slides.length;
+          const prevEl = slides[prev];
+          const nextEl = slides[next];
+
+          nextEl.classList.add('no-transition');
+          nextEl.classList.remove('is-leaving', 'is-active');
+          void nextEl.offsetWidth;
+          nextEl.classList.remove('no-transition');
+
+          prevEl.classList.remove('is-active');
+          prevEl.classList.add('is-leaving');
+          nextEl.classList.add('is-active');
+
+          if (dots) {
+            if (dots[prev]) dots[prev].classList.remove('active');
+            if (dots[next]) dots[next].classList.add('active');
+          }
+
+          setTimeout(() => {
+            prevEl.classList.add('no-transition');
+            prevEl.classList.remove('is-leaving');
+            void prevEl.offsetWidth;
+            prevEl.classList.remove('no-transition');
+          }, transitionMs + 60);
+
+          current = next;
+        }, dwellMs + transitionMs);
+      }
+
+      const heroSlideEls = Array.from(document.querySelectorAll('[data-slideshow="hero"] .hero-slide'));
+      runSlideRight(heroSlideEls, null, 3000, 1500);
+
+      // Collect gallery photos from modal grid for masonry gallery & lightbox
+      const gallerySourceImgs = Array.from(document.querySelectorAll('#modal-gallery .modal-gallery-grid img'));
+
+      function initVenueSlideshow(selector, extraSrc, bgPositions) {
+        const container = document.querySelector(selector);
+        if (!container) return;
+        const baseImg = container.querySelector('img');
+        if (!baseImg) return;
+        const primarySrc = baseImg.getAttribute('src');
+        const sources = extraSrc ? [primarySrc, extraSrc] : [primarySrc];
+        baseImg.classList.add('sr-base-img');
+
+        const slideEls = sources.map((src, idx) => {
+          const div = document.createElement('div');
+          div.className = 'slide-item';
+          div.style.backgroundImage = `url("${src}")`;
+          if (bgPositions && bgPositions[idx]) {
+            div.style.backgroundPosition = bgPositions[idx];
+          }
+          container.appendChild(div);
+          return div;
+        });
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'slideshow-dots';
+        dotsWrap.setAttribute('aria-hidden', 'true');
+        const dots = sources.map(() => {
+          const d = document.createElement('span');
+          d.className = 'slideshow-dot';
+          dotsWrap.appendChild(d);
+          return d;
+        });
+        container.appendChild(dotsWrap);
+
+        runSlideRight(slideEls, dots, 3000, 1500);
+      }
+
+      initVenueSlideshow('[data-slideshow="misa"]', 'IMG/IGLESIA02.jpg', ['center center', 'center center']);
+      initVenueSlideshow('[data-slideshow="recepcion"]', 'IMG/SALON02.jpg', ['center center', 'center center']);
+
+      /* ========================
+         4. LIVE COUNTDOWN (23 ENERO 2027 09:00)
+         ======================== */
+      const targetTime = new Date('2027-01-23T09:00:00-06:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        elDays.textContent = String(d).padStart(2, '0');
+        elHours.textContent = String(h).padStart(2, '0');
+        elMins.textContent = String(m).padStart(2, '0');
+        elSecs.textContent = String(s).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ========================
+         5. SCROLL REVEAL (INTERSECTION OBSERVER)
+         ======================== */
+      const revealEls = document.querySelectorAll('.reveal, .reveal-down, .reveal-fade, .reveal-slide-down, .bounce-on-visible');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      /* ========================
+         6. CONTINUOUS MOTION FX ON SCROLL (ELEMENTOR PRO PARALLAX, SCALE, BLUR, OPACITY)
+         ======================== */
+      const scrollProgressEl = document.getElementById('scroll-progress');
+      const countdownEl = document.getElementById('countdown-parallax');
+      const monogramEl = document.getElementById('monogram-scale');
+      const overlapFadeEl = document.getElementById('overlap-fade');
+      const timelineWatermarkEl = document.getElementById('timeline-watermark');
+      const timelineListEl = document.querySelector('.timeline-list');
+      const timelineProgressEl = document.getElementById('timeline-progress');
+      const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
+      const blurImgEl = document.getElementById('scroll-blur-img');
+      const giftsScrollFadeEl = document.getElementById('gifts-scroll-fade');
+      const passMonogramEl = document.getElementById('pass-monogram-scale');
+      const scrollTopBtn = document.getElementById('scroll-top');
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function viewportProgress(el) {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        return clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+      }
+
+      function rangeProgress(p, start, end) {
+        if (end <= start) return 0;
+        return clamp((p - start) / (end - start), 0, 1);
+      }
+
+      let ticking = false;
+      function applyScrollEffects() {
+        ticking = false;
+
+        // Top scroll progress bar
+        if (scrollProgressEl) {
+          const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = clamp((window.scrollY / docMax) * 100, 0, 100);
+          scrollProgressEl.style.width = `${pct.toFixed(2)}%`;
+        }
+
+        // Countdown translateY (range 37% - 68%)
+        if (countdownEl) {
+          const rp = rangeProgress(viewportProgress(countdownEl), 0.37, 0.68);
+          const offset = (rp - 0.5) * -76;
+          countdownEl.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
+
+        // Monogram in-out scale (speed -2 around 25% - 75%)
+        if (monogramEl) {
+          const rp = rangeProgress(viewportProgress(monogramEl), 0.25, 0.75);
+          const centerWeight = 1 - Math.abs(rp - 0.5) * 2;
+          const scale = 1.07 - centerWeight * 0.12;
+          monogramEl.style.transform = `scale(${scale.toFixed(3)})`;
+        }
+
+        // Overlap western hat opacity out-in (range 0% - 80%)
+        if (overlapFadeEl) {
+          const rp = rangeProgress(viewportProgress(overlapFadeEl), 0.0, 0.80);
+          overlapFadeEl.style.opacity = clamp(0.08 + rp * 0.92, 0.08, 1).toFixed(2);
+        }
+
+        // Timeline watermark opacity in-out (range 36% - 80%)
+        if (timelineWatermarkEl) {
+          const rp = rangeProgress(viewportProgress(timelineWatermarkEl), 0.36, 0.80);
+          const op = 0.04 + (1 - Math.abs(rp - 0.5) * 2) * 0.16;
+          timelineWatermarkEl.style.opacity = clamp(op, 0.04, 0.20).toFixed(2);
+        }
+
+        // Timeline vertical progress spine + active milestone nodes
+        if (timelineListEl && timelineProgressEl) {
+          const listRect = timelineListEl.getBoundingClientRect();
+          const triggerY = window.innerHeight * 0.65;
+          const raw = clamp((triggerY - listRect.top) / Math.max(1, listRect.height), 0, 1);
+          timelineProgressEl.style.height = `${(raw * 100).toFixed(1)}%`;
+
+          timelineItems.forEach((item) => {
+            const node = item.querySelector('.timeline-node');
+            if (!node) return;
+            const nodeRect = node.getBoundingClientRect();
+            item.classList.toggle('is-passed', nodeRect.top + nodeRect.height * 0.5 <= triggerY);
+          });
+        }
+
+        // Scroll blur out-in (range 3% - 43%, 7px -> 0px)
+        if (blurImgEl) {
+          const rp = rangeProgress(viewportProgress(blurImgEl), 0.03, 0.43);
+          const blurPx = (1 - rp) * 7;
+          blurImgEl.style.filter = `blur(${blurPx.toFixed(2)}px)`;
+        }
+
+        // Mesa de Regalos scroll-linked opacity emblem (range 1% - 82%)
+        if (giftsScrollFadeEl) {
+          const rp = rangeProgress(viewportProgress(giftsScrollFadeEl), 0.01, 0.82);
+          const op = 0.15 + (1 - Math.abs(rp - 0.5) * 2) * 0.85;
+          giftsScrollFadeEl.style.opacity = clamp(op, 0.15, 1).toFixed(2);
+        }
+
+        // Pass monogram scale
+        if (passMonogramEl) {
+          const rp = rangeProgress(viewportProgress(passMonogramEl), 0.30, 0.70);
+          const centerWeight = 1 - Math.abs(rp - 0.5) * 2;
+          const s = 1.06 - centerWeight * 0.10;
+          passMonogramEl.style.transform = `scale(${s.toFixed(3)})`;
+        }
+
+        // Scroll-to-top visibility
+        if (window.scrollY > 420) {
+          scrollTopBtn.classList.add('visible');
+        } else {
+          scrollTopBtn.classList.remove('visible');
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(applyScrollEffects);
+        }
+      }, { passive: true });
+      applyScrollEffects();
+
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ========================
+         7. 3D MOUSE & TOUCH TILT ON FAMILY PORTRAIT
+         ======================== */
+      const tiltCard = document.getElementById('tilt-card');
+      if (tiltCard) {
+        const updateTilt = (clientX, clientY) => {
+          const rect = tiltCard.getBoundingClientRect();
+          const nx = clamp((clientX - rect.left) / rect.width, 0, 1);
+          const ny = clamp((clientY - rect.top) / rect.height, 0, 1);
+          const rotY = (nx - 0.5) * 14;
+          const rotX = -(ny - 0.5) * 14;
+          tiltCard.style.setProperty('--gx', `${(nx * 100).toFixed(1)}%`);
+          tiltCard.style.setProperty('--gy', `${(ny * 100).toFixed(1)}%`);
+          tiltCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.02)`;
+        };
+
+        const resetTilt = () => {
+          tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        };
+
+        tiltCard.addEventListener('mousemove', (e) => updateTilt(e.clientX, e.clientY));
+        tiltCard.addEventListener('mouseleave', resetTilt);
+        tiltCard.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) {
+            updateTilt(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        tiltCard.addEventListener('touchend', resetTilt);
+      }
+
+      /* ========================
+         8. 2-COLUMN MASONRY GALLERY & FULLSCREEN SWIPER-STYLE LIGHTBOX
+         ======================== */
+      const galleryMeta = [
+        { title: 'Dulce Celebración XV', sub: 'Sesión XV · Jesús David' },
+        { title: 'Melodía de Juventud', sub: 'Traje gris, guitarra y XV dorados' },
+        { title: 'Primeros Pasos', sub: 'Recuerdo entrañable de infancia' },
+        { title: 'Ayer y Hoy', sub: 'De la niñez a mis XV años' },
+        { title: 'Dulces Recuerdos', sub: 'Sonrisa de los primeros años' },
+        { title: 'Estilo Vaquero', sub: 'Sesión de estudio · Traje negro' },
+        { title: 'Alegría de Infancia', sub: 'Recuerdos que permanecen' },
+        { title: 'Elegancia y Estilo', sub: 'Sesión XV · Números dorados' },
+        { title: 'Saludo Vaquero', sub: 'Orgullo y tradición en cada detalle' },
+        { title: 'XV Años Dorados', sub: 'Celebrando una nueva etapa' },
+        { title: 'Guarda la Fecha · 23 Ene 2027', sub: 'Edición especial XV Años' },
+        { title: 'Gran Protagonista', sub: 'Mis XV Años — Jesús David' }
+      ];
+
+      // Balanced 2-column Masonry order for the 12 photos (G1–G12)
+      const galleryPhotos = gallerySourceImgs.map((img, i) => ({
+        src: img.getAttribute('src'),
+        alt: img.getAttribute('alt') || `Fotografía ${i + 1}`,
+        title: (galleryMeta[i] && galleryMeta[i].title) || `Momento ${i + 1}`,
+        sub: (galleryMeta[i] && galleryMeta[i].sub) || 'Mis XV Años — Jesús David'
+      }));
+      const masonryOrder = galleryPhotos.map((_, idx) => idx);
+
+      function buildMasonryTile(photo, photoIdx, revealIndex) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'masonry-tile';
+        if (typeof revealIndex === 'number') {
+          btn.classList.add('reveal');
+          btn.style.animationDelay = `${(revealIndex % 4) * 90}ms`;
+        }
+        btn.setAttribute('aria-label', `Abrir fotografía: ${photo.title}`);
+
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = photo.alt;
+        img.loading = 'lazy';
+
+        const overlay = document.createElement('div');
+        overlay.className = 'masonry-overlay';
+        overlay.innerHTML = `
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FBD67F" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+          </svg>
+          <span class="masonry-overlay-title">${photo.title}</span>
+        `;
+
+        btn.appendChild(img);
+        btn.appendChild(overlay);
+        btn.addEventListener('click', () => openLightbox(photoIdx));
+        if (typeof revealIndex === 'number') {
+          revealObserver.observe(btn);
+        }
+        return btn;
+      }
+
+      const inlineMasonryEl = document.getElementById('inline-masonry-gallery');
+      const modalGridEl = document.querySelector('#modal-gallery .modal-gallery-grid');
+
+      if (galleryPhotos.length > 0) {
+        if (inlineMasonryEl) {
+          masonryOrder.forEach((idx, orderPos) => {
+            if (galleryPhotos[idx]) {
+              inlineMasonryEl.appendChild(buildMasonryTile(galleryPhotos[idx], idx, orderPos));
+            }
+          });
+        }
+        if (modalGridEl) {
+          modalGridEl.innerHTML = '';
+          masonryOrder.forEach((idx) => {
+            if (galleryPhotos[idx]) {
+              modalGridEl.appendChild(buildMasonryTile(galleryPhotos[idx], idx, null));
+            }
+          });
+        }
+      }
+
+      // Lightbox Carousel State
+      const lightboxEl = document.getElementById('photo-lightbox');
+      const lbTrackEl = document.getElementById('lb-track');
+      const lbStageEl = document.getElementById('lb-stage');
+      const lbCounterEl = document.getElementById('lb-counter');
+      const lbTitleEl = document.getElementById('lb-caption-title');
+      const lbSubEl = document.getElementById('lb-caption-sub');
+      const lbDotsEl = document.getElementById('lb-dots');
+      const lbPrevBtn = document.getElementById('lb-prev');
+      const lbNextBtn = document.getElementById('lb-next');
+      const lbCloseBtn = document.getElementById('lb-close');
+      const lbZoomBtn = document.getElementById('lb-zoom');
+      const lbFullscreenBtn = document.getElementById('lb-fullscreen');
+      const lbShareBtn = document.getElementById('lb-share');
+
+      let lbTrackIdx = 1; // 1-based due to leading clone
+      let lbRealIdx = 0;
+      let lbIsZoomed = false;
+      let lbTransitioning = false;
+      let lbBuilt = false;
+
+      function createSlideNode(photo) {
+        const slide = document.createElement('div');
+        slide.className = 'lb-slide';
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = photo.alt;
+        img.draggable = false;
+        img.addEventListener('dblclick', () => toggleZoom());
+        slide.appendChild(img);
+        return slide;
+      }
+
+      function buildLightboxSlides() {
+        if (lbBuilt || !lbTrackEl || galleryPhotos.length === 0) return;
+        lbBuilt = true;
+        lbTrackEl.innerHTML = '';
+        lbDotsEl.innerHTML = '';
+
+        const total = galleryPhotos.length;
+        // Clone last at start, then real slides, then clone first at end for infinite loop
+        lbTrackEl.appendChild(createSlideNode(galleryPhotos[total - 1]));
+        galleryPhotos.forEach((photo, idx) => {
+          lbTrackEl.appendChild(createSlideNode(photo));
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'lb-dot';
+          dot.setAttribute('aria-label', `Ver fotografía ${idx + 1}`);
+          dot.addEventListener('click', () => goToLightboxSlide(idx + 1, true));
+          lbDotsEl.appendChild(dot);
+        });
+        lbTrackEl.appendChild(createSlideNode(galleryPhotos[0]));
+      }
+
+      function resetZoom() {
+        lbIsZoomed = false;
+        if (lbZoomBtn) lbZoomBtn.classList.remove('active');
+        if (lbTrackEl) {
+          lbTrackEl.querySelectorAll('img').forEach((img) => {
+            img.classList.remove('is-zoomed');
+            img.style.transform = '';
+          });
+        }
+      }
+
+      function toggleZoom(forceState) {
+        if (!lbTrackEl) return;
+        const activeSlide = lbTrackEl.children[lbTrackIdx];
+        const activeImg = activeSlide ? activeSlide.querySelector('img') : null;
+        if (!activeImg) return;
+        lbIsZoomed = typeof forceState === 'boolean' ? forceState : !lbIsZoomed;
+        if (lbZoomBtn) lbZoomBtn.classList.toggle('active', lbIsZoomed);
+        activeImg.classList.toggle('is-zoomed', lbIsZoomed);
+        activeImg.style.transform = lbIsZoomed ? 'scale(2)' : '';
+      }
+
+      function updateLightboxMeta() {
+        const total = galleryPhotos.length;
+        if (total === 0) return;
+        lbRealIdx = ((lbTrackIdx - 1) % total + total) % total;
+        const photo = galleryPhotos[lbRealIdx];
+        if (lbCounterEl) lbCounterEl.textContent = `${lbRealIdx + 1} / ${total}`;
+        if (lbTitleEl) lbTitleEl.textContent = photo.title;
+        if (lbSubEl) lbSubEl.textContent = photo.sub;
+        if (lbDotsEl) {
+          Array.from(lbDotsEl.children).forEach((d, idx) => {
+            d.classList.toggle('active', idx === lbRealIdx);
+          });
+        }
+      }
+
+      function goToLightboxSlide(targetTrackIdx, animate) {
+        if (!lbTrackEl || galleryPhotos.length === 0) return;
+        resetZoom();
+        lbTrackIdx = targetTrackIdx;
+        if (!animate) {
+          lbTrackEl.classList.add('no-transition');
+          lbTrackEl.style.transform = `translate3d(-${lbTrackIdx * 100}%, 0, 0)`;
+          void lbTrackEl.offsetWidth;
+          lbTrackEl.classList.remove('no-transition');
+          lbTransitioning = false;
+        } else {
+          lbTransitioning = true;
+          lbTrackEl.style.transform = `translate3d(-${lbTrackIdx * 100}%, 0, 0)`;
+        }
+        updateLightboxMeta();
+      }
+
+      if (lbTrackEl) {
+        lbTrackEl.addEventListener('transitionend', () => {
+          lbTransitioning = false;
+          const total = galleryPhotos.length;
+          if (lbTrackIdx <= 0) {
+            goToLightboxSlide(total, false);
+          } else if (lbTrackIdx >= total + 1) {
+            goToLightboxSlide(1, false);
+          }
+        });
+      }
+
+      function openLightbox(photoIdx) {
+        if (!lightboxEl || galleryPhotos.length === 0) return;
+        buildLightboxSlides();
+        closeAllModals();
+        lightboxEl.classList.add('open');
+        goToLightboxSlide(photoIdx + 1, false);
+      }
+
+      function closeLightbox() {
+        if (!lightboxEl || !lightboxEl.classList.contains('open')) return;
+        resetZoom();
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        lightboxEl.classList.remove('open');
+      }
+
+      if (lbPrevBtn) {
+        lbPrevBtn.addEventListener('click', () => {
+          if (lbTransitioning) return;
+          goToLightboxSlide(lbTrackIdx - 1, true);
+        });
+      }
+
+      if (lbNextBtn) {
+        lbNextBtn.addEventListener('click', () => {
+          if (lbTransitioning) return;
+          goToLightboxSlide(lbTrackIdx + 1, true);
+        });
+      }
+
+      if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
+      if (lbZoomBtn) lbZoomBtn.addEventListener('click', () => toggleZoom());
+
+      if (lbFullscreenBtn) {
+        lbFullscreenBtn.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            if (lightboxEl.requestFullscreen) {
+              lightboxEl.requestFullscreen().catch(() => showToast('Pantalla completa no disponible'));
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+      }
+
+      if (lbShareBtn) {
+        lbShareBtn.addEventListener('click', () => {
+          const shareData = {
+            title: 'Mis XV Años — Jesús David',
+            text: galleryPhotos[lbRealIdx] ? galleryPhotos[lbRealIdx].title : 'Mis XV Años',
+            url: window.location.href
+          };
+          if (navigator.share) {
+            navigator.share(shareData).catch(() => {});
+          } else {
+            copyText(window.location.href, 'Enlace de la invitación copiado');
+          }
+        });
+      }
+
+      // Touch / Mouse Swipe in Lightbox Stage
+      if (lbStageEl && lbTrackEl) {
+        let dragStartX = 0;
+        let dragDeltaX = 0;
+        let isDragging = false;
+
+        const onPointerDown = (clientX) => {
+          if (lbIsZoomed || lbTransitioning) return;
+          isDragging = true;
+          dragStartX = clientX;
+          dragDeltaX = 0;
+          lbTrackEl.classList.add('no-transition');
+        };
+
+        const onPointerMove = (clientX) => {
+          if (!isDragging) return;
+          dragDeltaX = clientX - dragStartX;
+          const pctOffset = (dragDeltaX / Math.max(1, lbStageEl.clientWidth)) * 100;
+          lbTrackEl.style.transform = `translate3d(calc(-${lbTrackIdx * 100}% + ${pctOffset.toFixed(2)}%), 0, 0)`;
+        };
+
+        const onPointerUp = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          lbTrackEl.classList.remove('no-transition');
+          if (dragDeltaX > 50) {
+            goToLightboxSlide(lbTrackIdx - 1, true);
+          } else if (dragDeltaX < -50) {
+            goToLightboxSlide(lbTrackIdx + 1, true);
+          } else {
+            goToLightboxSlide(lbTrackIdx, true);
+          }
+        };
+
+        lbStageEl.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) onPointerDown(e.touches[0].clientX);
+        }, { passive: true });
+        lbStageEl.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) onPointerMove(e.touches[0].clientX);
+        }, { passive: true });
+        lbStageEl.addEventListener('touchend', onPointerUp);
+
+        lbStageEl.addEventListener('mousedown', (e) => {
+          if (e.target.closest('.lb-nav')) return;
+          onPointerDown(e.clientX);
+        });
+        window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
+        window.addEventListener('mouseup', onPointerUp);
+      }
+
+      /* ========================
+         9. MODALS & CLIPBOARD TOAST
+         ======================== */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label);
+        } catch (err) {
+          showToast('Código: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightboxEl && lightboxEl.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft' && !lbTransitioning) goToLightboxSlide(lbTrackIdx - 1, true);
+          if (e.key === 'ArrowRight' && !lbTransitioning) goToLightboxSlide(lbTrackIdx + 1, true);
+          if (e.key === '+' || e.key === '=') toggleZoom(true);
+          if (e.key === '-') toggleZoom(false);
+          return;
+        }
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      document.getElementById('btn-open-gallery').addEventListener('click', () => openModal('modal-gallery'));
+      const btnGiftCode = document.getElementById('btn-gift-code');
+      if (btnGiftCode) {
+        btnGiftCode.addEventListener('click', () => copyText('123456', 'Código #123456 copiado'));
+      }
+
+      document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy-text');
+          copyText(val, 'Código ' + val + ' copiado');
+        });
+      });
+
+      const venues = {
+        misa: {
+          title: 'Iglesia de la Sagrada Familia',
+          address: 'José Lugo Guerrero #1, Colonia Centro',
+          url: 'https://maps.app.goo.gl/GyqbrLFJHRMGS17R9?g_st=aw',
+          linkLabel: 'Abrir en Google Maps'
+        },
+        recepcion: {
+          title: 'Hotel Campestre',
+          address: 'Camino a Altepemila 1555, Raúl Lozano, Santiago Tulantepec, Hgo.',
+          url: 'https://www.facebook.com/share/19v5esR3bk/',
+          linkLabel: 'Ver Ubicación / Página'
+        }
+      };
+
+      let activeAddress = '';
+      document.querySelectorAll('[data-modal-map]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = venues[btn.getAttribute('data-modal-map')];
+          if (!v) return;
+          activeAddress = v.address;
+          document.getElementById('modal-map-title').textContent = v.title;
+          document.getElementById('modal-map-address').textContent = v.address;
+          const mapLinkEl = document.getElementById('modal-map-link');
+          mapLinkEl.href = v.url;
+          mapLinkEl.textContent = v.linkLabel || 'Abrir en Google Maps';
+          openModal('modal-map');
+        });
+      });
+
+      document.getElementById('btn-copy-address').addEventListener('click', () => {
+        copyText(activeAddress, 'Dirección copiada al portapapeles');
+      });
+
+      /* ========================
+         9. PERSONALIZED PASS & WHATSAPP RSVP CONFIRMATION
+         ======================== */
+      function resolveActiveGuest() {
+        if (typeof window.buscarInvitadoXV !== 'function') return null;
+        const params = new URLSearchParams(window.location.search || '');
+        let code = params.get('p') || params.get('inv') || params.get('id') || '';
+        if (!code && window.location.hash) {
+          const hashStr = window.location.hash.replace(/^#/, '');
+          const hashParams = new URLSearchParams(hashStr);
+          code = hashParams.get('p') || hashParams.get('inv') || hashParams.get('id') || '';
+        }
+        return window.buscarInvitadoXV(code);
+      }
+
+      const activeGuest = resolveActiveGuest();
+      const passNameEl = document.getElementById('pass-guest-name');
+      const passCountEl = document.getElementById('pass-guest-count');
+      const rsvpActiveGuestEl = document.getElementById('rsvp-active-guest');
+
+      if (activeGuest) {
+        if (passNameEl) {
+          passNameEl.textContent = '';
+          activeGuest.lineas.forEach((line, idx) => {
+            if (idx > 0) passNameEl.appendChild(document.createElement('br'));
+            passNameEl.appendChild(document.createTextNode(line));
+          });
+          const hasLongLine = activeGuest.lineas.some((l) => l.length > 18) || activeGuest.titulo.length > 24;
+          passNameEl.classList.toggle('is-long', hasLongLine);
+        }
+        if (passCountEl) {
+          passCountEl.textContent = activeGuest.etiquetaPases;
+        }
+        if (rsvpActiveGuestEl) {
+          rsvpActiveGuestEl.hidden = false;
+          rsvpActiveGuestEl.textContent = '';
+          rsvpActiveGuestEl.appendChild(document.createTextNode('Pase asignado para '));
+          const strongName = document.createElement('strong');
+          strongName.textContent = activeGuest.titulo;
+          rsvpActiveGuestEl.appendChild(strongName);
+          rsvpActiveGuestEl.appendChild(document.createTextNode(' · ' + activeGuest.etiquetaPases));
+        }
+        document.title = `Pase para ${activeGuest.titulo} — Mis XV Años Jesús David`;
+      }
+
+      const whatsappForm = document.getElementById('whatsapp-rsvp-form');
+      const whatsappFeedback = document.getElementById('whatsapp-rsvp-feedback');
+
+      if (whatsappForm) {
+        whatsappForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const noteInput = document.getElementById('dedicatoria-whatsapp');
+          const note = noteInput ? noteInput.value.trim() : '';
+          let introMessage = '¡Hola! Confirmo mi asistencia a los XV años de Jesús David.';
+          if (activeGuest) {
+            if (activeGuest.pases === 1 && activeGuest.tipo === 'PERSONAL') {
+              introMessage = `¡Hola! Soy *${activeGuest.titulo}* (${activeGuest.etiquetaPases} · Pase #${activeGuest.id}) y confirmo mi asistencia a los XV años de Jesús David.`;
+            } else {
+              introMessage = `¡Hola! Confirmamos nuestra asistencia a los XV años de Jesús David.\nInvitado: *${activeGuest.titulo}* (${activeGuest.etiquetaPases} · Pase #${activeGuest.id}).`;
+            }
+          }
+          const message = note
+            ? `${introMessage}\n\nDedicatoria: ${note}`
+            : `${introMessage}\n\n¡Nos vemos en la celebración!`;
+          const waUrl = `https://wa.me/527751632554?text=${encodeURIComponent(message)}`;
+
+          const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+          if (!opened) {
+            window.location.href = waUrl;
+          }
+
+          if (whatsappFeedback) {
+            whatsappFeedback.className = 'rsvp-feedback success';
+            whatsappFeedback.textContent = 'Abriendo WhatsApp para enviar tu confirmación.';
+          }
+          showToast('Abriendo WhatsApp...');
+        });
+      }
+
+      /* ========================
+         10. FALLING SMALL COWBOY HATS & HORSESHOES
+         ======================== */
+      const skyRainEl = document.getElementById('western-sky-rain');
+
+      const hatSvgMarkup = `
+        <svg viewBox="0 0 64 42" fill="none" aria-hidden="true">
+          <path d="M20 24 L23 10 C24 6.5, 29 6.5, 32 8.5 C35 6.5, 40 6.5, 41 10 L44 24 Z" fill="#5A331C" stroke="#FBD67F" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M32 8.5 L32 14" stroke="#FBD67F" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
+          <path d="M20.6 20 Q32 23 43.4 20 L44 23.6 Q32 26.6 20 23.6 Z" fill="#E5C168" />
+          <rect x="29.5" y="21" width="5" height="2.8" rx="0.6" fill="#2A160C" stroke="#FBD67F" stroke-width="1" />
+          <path d="M5 19 C9 17, 15 21, 20 24.5 Q32 28 44 24.5 C49 21, 55 17, 59 19 C58 29, 47 35, 32 35 C17 35, 6 29, 5 19 Z" fill="#432413" stroke="#FBD67F" stroke-width="2.4" stroke-linejoin="round" />
+        </svg>`;
+
+      const horseshoeSvgMarkup = `
+        <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <path d="M16 12 C12 28, 16 46, 28 46 C40 46, 44 28, 40 12" stroke="#E5C168" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M16 12 C12 28, 16 46, 28 46 C40 46, 44 28, 40 12" stroke="#FBD67F" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 2" opacity="0.7" />
+          <path d="M12.5 12 H19.5 M36.5 12 H43.5" stroke="#FBD67F" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="15.2" cy="21" r="1.4" fill="#16110E" />
+          <circle cx="16.4" cy="30" r="1.4" fill="#16110E" />
+          <circle cx="40.8" cy="21" r="1.4" fill="#16110E" />
+          <circle cx="39.6" cy="30" r="1.4" fill="#16110E" />
+          <circle cx="28" cy="46" r="1.5" fill="#16110E" />
+        </svg>`;
+
+      function spawnSkyParticle(isBurst, index, total) {
+        if (!skyRainEl) return;
+        const drop = document.createElement('div');
+        drop.className = isBurst ? 'sky-drop is-burst' : 'sky-drop';
+
+        const isHat = index % 2 === 0;
+        const leftPct = isBurst
+          ? 4 + Math.random() * 92
+          : ((index + Math.random() * 0.75) / total) * 96 + 2;
+        const size = (isBurst ? 14 : 12) + Math.random() * 8;
+        const fallDur = isBurst ? (4.8 + Math.random() * 3.4) : (9.5 + Math.random() * 7.5);
+        const fallDelay = isBurst ? (Math.random() * 1.4) : (-Math.random() * fallDur);
+        const swayDur = 3.2 + Math.random() * 2.6;
+        const swayAmp = 14 + Math.random() * 24;
+        const rotA = -24 + Math.random() * 14;
+        const rotB = 10 + Math.random() * 24;
+        const alpha = isBurst ? (0.72 + Math.random() * 0.25) : (0.52 + Math.random() * 0.30);
+
+        drop.style.setProperty('--x', `${leftPct.toFixed(2)}%`);
+        drop.style.setProperty('--size', `${size.toFixed(1)}px`);
+        drop.style.setProperty('--fall-dur', `${fallDur.toFixed(2)}s`);
+        drop.style.setProperty('--fall-delay', `${fallDelay.toFixed(2)}s`);
+        drop.style.setProperty('--sway-dur', `${swayDur.toFixed(2)}s`);
+        drop.style.setProperty('--sway-delay', `${(-Math.random() * swayDur).toFixed(2)}s`);
+        drop.style.setProperty('--sway-amp', `${swayAmp.toFixed(1)}px`);
+        drop.style.setProperty('--rot-a', `${rotA.toFixed(1)}deg`);
+        drop.style.setProperty('--rot-b', `${rotB.toFixed(1)}deg`);
+        drop.style.setProperty('--alpha', alpha.toFixed(2));
+
+        const sway = document.createElement('span');
+        sway.className = 'sky-sway';
+        sway.innerHTML = isHat ? hatSvgMarkup : horseshoeSvgMarkup;
+        drop.appendChild(sway);
+
+        if (isBurst) {
+          drop.addEventListener('animationend', () => drop.remove(), { once: true });
+        }
+
+        skyRainEl.appendChild(drop);
+      }
+
+      function initWesternSkyRain() {
+        if (!skyRainEl) return;
+        const count = window.innerWidth < 600 ? 14 : 22;
+        for (let i = 0; i < count; i++) {
+          spawnSkyParticle(false, i, count);
+        }
+      }
+
+      function burstWesternRain() {
+        if (!skyRainEl) return;
+        const burstCount = window.innerWidth < 600 ? 10 : 16;
+        for (let i = 0; i < burstCount; i++) {
+          spawnSkyParticle(true, i, burstCount);
+        }
+      }
+
+      initWesternSkyRain();
+    })();
+  </script>
+</body>
+</html>

@@ -204,7 +204,7 @@
       border-color: rgba(255, 240, 196, 0.6);
     }
 
-    .btn-wa {
+    .btn-send-invite {
       background: #1f6d3d;
       border-color: #36a05e;
       color: #ffffff;
@@ -638,12 +638,19 @@
           btnCopyMsg.textContent = 'Copiar mensaje';
           btnCopyMsg.addEventListener('click', () => copyToClipboard(waMessage, 'Mensaje WhatsApp copiado (' + g.titulo + ')'));
 
-          const btnWa = document.createElement('a');
-          btnWa.className = 'btn btn-sm btn-wa';
-          btnWa.href = 'https://wa.me/?text=' + encodeURIComponent(waMessage);
-          btnWa.target = '_blank';
-          btnWa.rel = 'noopener noreferrer';
-          btnWa.textContent = 'WhatsApp';
+          const btnSendInvite = document.createElement('button');
+          btnSendInvite.type = 'button';
+          btnSendInvite.className = 'btn btn-sm btn-send-invite';
+          btnSendInvite.textContent = 'Enviar WhatsApp';
+          btnSendInvite.addEventListener('click', () => {
+            const msg = buildWhatsAppMessage(g);
+            const targetUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
+            const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+              window.location.href = targetUrl;
+            }
+            showToast('Abriendo WhatsApp (' + g.titulo + ')');
+          });
 
           const btnPreview = document.createElement('a');
           btnPreview.className = 'btn btn-sm';
@@ -654,7 +661,7 @@
 
           actionsWrap.appendChild(btnCopyLink);
           actionsWrap.appendChild(btnCopyMsg);
-          actionsWrap.appendChild(btnWa);
+          actionsWrap.appendChild(btnSendInvite);
           actionsWrap.appendChild(btnPreview);
           tdActions.appendChild(actionsWrap);
 

@@ -3000,7 +3000,31 @@
       let lbRealIdx = 0;
       let lbIsZoomed = false;
       let lbTransitioning = false;
+      let lbTransitionTimer = null;
       let lbBuilt = false;
+
+      function clearLightboxTimer() {
+        if (lbTransitionTimer) {
+          clearTimeout(lbTransitionTimer);
+          lbTransitionTimer = null;
+        }
+      }
+
+      function settleLightboxSlide() {
+        clearLightboxTimer();
+        lbTransitioning = false;
+        const total = galleryPhotos.length;
+        if (total === 0) return;
+        if (lbTrackIdx <= 0) {
+          goToLightboxSlide(total, false);
+        } else if (lbTrackIdx >= total + 1) {
+          goToLightboxSlide(1, false);
+        }
+      }
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
 
       function createSlideNode(photo) {
         const slide = document.createElement('div');
@@ -3029,7 +3053,10 @@
           dot.type = 'button';
           dot.className = 'lb-dot';
           dot.setAttribute('aria-label', `Ver fotografía ${idx + 1}`);
-          dot.addEventListener('click', () => goToLightboxSlide(idx + 1, true));
+          dot.addEventListener('click', () => {
+            if (idx === lbRealIdx) return;
+            goToLightboxSlide(idx + 1, true);
+          });
           lbDotsEl.appendChild(dot);
         });
         lbTrackEl.appendChild(createSlideNode(galleryPhotos[0]));
@@ -3074,30 +3101,53 @@
 
       function goToLightboxSlide(targetTrackIdx, animate) {
         if (!lbTrackEl || galleryPhotos.length === 0) return;
+        const total = galleryPhotos.length;
+        const clampedIdx = Math.max(0, Math.min(total + 1, targetTrackIdx));
+        const targetTransform = `translate3d(-${clampedIdx * 100}%, 0, 0)`;
+        const shouldAnimate = Boolean(animate) && !prefersReducedMotion();
+        const samePosition = lbTrackEl.style.transform === targetTransform;
+
+        clearLightboxTimer();
         resetZoom();
-        lbTrackIdx = targetTrackIdx;
-        if (!animate) {
+        lbTrackIdx = clampedIdx;
+
+        if (!shouldAnimate || samePosition) {
           lbTrackEl.classList.add('no-transition');
-          lbTrackEl.style.transform = `translate3d(-${lbTrackIdx * 100}%, 0, 0)`;
+          lbTrackEl.style.transform = targetTransform;
           void lbTrackEl.offsetWidth;
           lbTrackEl.classList.remove('no-transition');
           lbTransitioning = false;
+          if (lbTrackIdx <= 0) {
+            lbTrackIdx = total;
+            lbTrackEl.style.transform = `translate3d(-${lbTrackIdx * 100}%, 0, 0)`;
+          } else if (lbTrackIdx >= total + 1) {
+            lbTrackIdx = 1;
+            lbTrackEl.style.transform = `translate3d(-${lbTrackIdx * 100}%, 0, 0)`;
+          }
         } else {
           lbTransitioning = true;
-          lbTrackEl.style.transform = `translate3d(-${lbTrackIdx * 100}%, 0, 0)`;
+          lbTrackEl.style.transform = targetTransform;
+          // Fallback in case transitionend is skipped by the browser
+          lbTransitionTimer = setTimeout(settleLightboxSlide, 500);
         }
         updateLightboxMeta();
       }
 
+      function stepLightbox(delta) {
+        const total = galleryPhotos.length;
+        if (total === 0) return;
+        if (lbTrackIdx <= 0) {
+          goToLightboxSlide(total, false);
+        } else if (lbTrackIdx >= total + 1) {
+          goToLightboxSlide(1, false);
+        }
+        goToLightboxSlide(lbTrackIdx + delta, true);
+      }
+
       if (lbTrackEl) {
-        lbTrackEl.addEventListener('transitionend', () => {
-          lbTransitioning = false;
-          const total = galleryPhotos.length;
-          if (lbTrackIdx <= 0) {
-            goToLightboxSlide(total, false);
-          } else if (lbTrackIdx >= total + 1) {
-            goToLightboxSlide(1, false);
-          }
+        lbTrackEl.addEventListener('transitionend', (e) => {
+          if (e.target !== lbTrackEl || e.propertyName !== 'transform') return;
+          settleLightboxSlide();
         });
       }
 
@@ -3111,6 +3161,8 @@
 
       function closeLightbox() {
         if (!lightboxEl || !lightboxEl.classList.contains('open')) return;
+        clearLightboxTimer();
+        lbTransitioning = false;
         resetZoom();
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
@@ -3119,16 +3171,16 @@
       }
 
       if (lbPrevBtn) {
-        lbPrevBtn.addEventListener('click', () => {
-          if (lbTransitioning) return;
-          goToLightboxSlide(lbTrackIdx - 1, true);
+        lbPrevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stepLightbox(-1);
         });
       }
 
       if (lbNextBtn) {
-        lbNextBtn.addEventListener('click', () => {
-          if (lbTransitioning) return;
-          goToLightboxSlide(lbTrackIdx + 1, true);
+        lbNextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stepLightbox(1);
         });
       }
 
@@ -3169,7 +3221,9 @@
         let isDragging = false;
 
         const onPointerDown = (clientX) => {
-          if (lbIsZoomed || lbTransitioning) return;
+          if (lbIsZoomed) return;
+          clearLightboxTimer();
+          lbTransitioning = false;
           isDragging = true;
           dragStartX = clientX;
           dragDeltaX = 0;
@@ -3186,26 +3240,32 @@
         const onPointerUp = () => {
           if (!isDragging) return;
           isDragging = false;
+          const delta = dragDeltaX;
+          dragDeltaX = 0;
           lbTrackEl.classList.remove('no-transition');
-          if (dragDeltaX > 50) {
-            goToLightboxSlide(lbTrackIdx - 1, true);
-          } else if (dragDeltaX < -50) {
-            goToLightboxSlide(lbTrackIdx + 1, true);
-          } else {
+          if (delta > 50) {
+            stepLightbox(-1);
+          } else if (delta < -50) {
+            stepLightbox(1);
+          } else if (Math.abs(delta) > 2) {
             goToLightboxSlide(lbTrackIdx, true);
+          } else {
+            goToLightboxSlide(lbTrackIdx, false);
           }
         };
 
         lbStageEl.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches[0]) onPointerDown(e.touches[0].clientX);
+          if (e.target.closest('.lb-nav, button')) return;
+          if (e.touches && e.touches.length === 1) onPointerDown(e.touches[0].clientX);
         }, { passive: true });
         lbStageEl.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches[0]) onPointerMove(e.touches[0].clientX);
+          if (e.touches && e.touches.length === 1) onPointerMove(e.touches[0].clientX);
         }, { passive: true });
         lbStageEl.addEventListener('touchend', onPointerUp);
+        lbStageEl.addEventListener('touchcancel', onPointerUp);
 
         lbStageEl.addEventListener('mousedown', (e) => {
-          if (e.target.closest('.lb-nav')) return;
+          if (e.target.closest('.lb-nav, button')) return;
           onPointerDown(e.clientX);
         });
         window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
@@ -3271,8 +3331,8 @@
       document.addEventListener('keydown', (e) => {
         if (lightboxEl && lightboxEl.classList.contains('open')) {
           if (e.key === 'Escape') closeLightbox();
-          if (e.key === 'ArrowLeft' && !lbTransitioning) goToLightboxSlide(lbTrackIdx - 1, true);
-          if (e.key === 'ArrowRight' && !lbTransitioning) goToLightboxSlide(lbTrackIdx + 1, true);
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
           if (e.key === '+' || e.key === '=') toggleZoom(true);
           if (e.key === '-') toggleZoom(false);
           return;

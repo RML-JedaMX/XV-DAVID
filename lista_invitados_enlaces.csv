@@ -1,5 +1,5 @@
-﻿"ID","Tipo","Apellidos / Nombre (Lista)","Texto en Pase","Pases","Codigo","Parametro URL","Enlace Personalizado","Mensaje listo para WhatsApp"
-"1","FAMILIA","CAZAREZ GOMEZ","Familia Cazarez Gomez","4 Personas","1-cazarez-gomez","?p=1-cazarez-gomez","https://TU-SITIO-AQUI.com/?p=1-cazarez-gomez","¡Hola *Familia Cazarez Gomez*! 🤠🐎
+﻿ID,Tipo,Apellidos / Nombre (Lista),Texto en Pase,Pases,Codigo,Parametro URL,Enlace Personalizado,Mensaje listo para WhatsApp
+1,FAMILIA,CAZAREZ GOMEZ,Familia Cazarez Gomez,4 Personas,1-cazarez-gomez,?p=1-cazarez-gomez,https://TU-SITIO-AQUI.com/?p=1-cazarez-gomez,"¡Hola *Familia Cazarez Gomez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -7,7 +7,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=1-cazarez-gomez
 
 ¡Esperamos contar con tu presencia!"
-"2","PERSONAL","DAVID GAYOSSO VARGAS","David Gayosso Vargas","1 Persona","2-david-gayosso-vargas","?p=2-david-gayosso-vargas","https://TU-SITIO-AQUI.com/?p=2-david-gayosso-vargas","¡Hola *David Gayosso Vargas*! 🤠🐎
+2,PERSONAL,DAVID GAYOSSO VARGAS,David Gayosso Vargas,1 Persona,2-david-gayosso-vargas,?p=2-david-gayosso-vargas,https://TU-SITIO-AQUI.com/?p=2-david-gayosso-vargas,"¡Hola *David Gayosso Vargas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -15,7 +15,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=2-david-gayosso-vargas
 
 ¡Esperamos contar con tu presencia!"
-"3","PERSONAL","IRMA TORRES LICONA","Irma Torres Licona","1 Persona","3-irma-torres-licona","?p=3-irma-torres-licona","https://TU-SITIO-AQUI.com/?p=3-irma-torres-licona","¡Hola *Irma Torres Licona*! 🤠🐎
+3,PERSONAL,IRMA TORRES LICONA,Irma Torres Licona,1 Persona,3-irma-torres-licona,?p=3-irma-torres-licona,https://TU-SITIO-AQUI.com/?p=3-irma-torres-licona,"¡Hola *Irma Torres Licona*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -23,7 +23,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=3-irma-torres-licona
 
 ¡Esperamos contar con tu presencia!"
-"4","FAMILIA","GAYOSSO GAYOSSO","Familia Gayosso Gayosso","4 Personas","4-gayosso-gayosso","?p=4-gayosso-gayosso","https://TU-SITIO-AQUI.com/?p=4-gayosso-gayosso","¡Hola *Familia Gayosso Gayosso*! 🤠🐎
+4,FAMILIA,GAYOSSO GAYOSSO,Familia Gayosso Gayosso,4 Personas,4-gayosso-gayosso,?p=4-gayosso-gayosso,https://TU-SITIO-AQUI.com/?p=4-gayosso-gayosso,"¡Hola *Familia Gayosso Gayosso*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -31,7 +31,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=4-gayosso-gayosso
 
 ¡Esperamos contar con tu presencia!"
-"5","PERSONAL","DORITA LOPEZ","Dorita Lopez","1 Persona","5-dorita-lopez","?p=5-dorita-lopez","https://TU-SITIO-AQUI.com/?p=5-dorita-lopez","¡Hola *Dorita Lopez*! 🤠🐎
+5,PERSONAL,DORITA LOPEZ,Dorita Lopez,1 Persona,5-dorita-lopez,?p=5-dorita-lopez,https://TU-SITIO-AQUI.com/?p=5-dorita-lopez,"¡Hola *Dorita Lopez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -39,7 +39,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=5-dorita-lopez
 
 ¡Esperamos contar con tu presencia!"
-"6","PERSONAL","RUBEN MORALES Y DORITA LOPEZ","Ruben Morales y Dorita Lopez","2 Personas","6-ruben-morales-y-dorita-lopez","?p=6-ruben-morales-y-dorita-lopez","https://TU-SITIO-AQUI.com/?p=6-ruben-morales-y-dorita-lopez","¡Hola *Ruben Morales y Dorita Lopez*! 🤠🐎
+6,PERSONAL,RUBEN MORALES Y DORITA LOPEZ,Ruben Morales y Dorita Lopez,2 Personas,6-ruben-morales-y-dorita-lopez,?p=6-ruben-morales-y-dorita-lopez,https://TU-SITIO-AQUI.com/?p=6-ruben-morales-y-dorita-lopez,"¡Hola *Ruben Morales y Dorita Lopez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -47,7 +47,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=6-ruben-morales-y-dorita-lopez
 
 ¡Esperamos contar con tu presencia!"
-"7","FAMILIA","NAVA MORALES","Familia Nava Morales","4 Personas","7-nava-morales","?p=7-nava-morales","https://TU-SITIO-AQUI.com/?p=7-nava-morales","¡Hola *Familia Nava Morales*! 🤠🐎
+7,FAMILIA,NAVA MORALES,Familia Nava Morales,4 Personas,7-nava-morales,?p=7-nava-morales,https://TU-SITIO-AQUI.com/?p=7-nava-morales,"¡Hola *Familia Nava Morales*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -55,7 +55,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=7-nava-morales
 
 ¡Esperamos contar con tu presencia!"
-"8","FAMILIA","CESAR MORALES Y FAMILIA","Cesar Morales y Familia","3 Personas","8-cesar-morales-y-familia","?p=8-cesar-morales-y-familia","https://TU-SITIO-AQUI.com/?p=8-cesar-morales-y-familia","¡Hola *Cesar Morales y Familia*! 🤠🐎
+8,FAMILIA,CESAR MORALES Y FAMILIA,Cesar Morales y Familia,3 Personas,8-cesar-morales-y-familia,?p=8-cesar-morales-y-familia,https://TU-SITIO-AQUI.com/?p=8-cesar-morales-y-familia,"¡Hola *Cesar Morales y Familia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -63,7 +63,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=8-cesar-morales-y-familia
 
 ¡Esperamos contar con tu presencia!"
-"9","FAMILIA","CARLOS MORALES Y FAMILIA","Carlos Morales y Familia","3 Personas","9-carlos-morales-y-familia","?p=9-carlos-morales-y-familia","https://TU-SITIO-AQUI.com/?p=9-carlos-morales-y-familia","¡Hola *Carlos Morales y Familia*! 🤠🐎
+9,FAMILIA,CARLOS MORALES Y FAMILIA,Carlos Morales y Familia,3 Personas,9-carlos-morales-y-familia,?p=9-carlos-morales-y-familia,https://TU-SITIO-AQUI.com/?p=9-carlos-morales-y-familia,"¡Hola *Carlos Morales y Familia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -71,7 +71,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=9-carlos-morales-y-familia
 
 ¡Esperamos contar con tu presencia!"
-"10","FAMILIA","NELLY MORALES Y FAMILIA","Nelly Morales y Familia","3 Personas","10-nelly-morales-y-familia","?p=10-nelly-morales-y-familia","https://TU-SITIO-AQUI.com/?p=10-nelly-morales-y-familia","¡Hola *Nelly Morales y Familia*! 🤠🐎
+10,FAMILIA,NELLY MORALES Y FAMILIA,Nelly Morales y Familia,3 Personas,10-nelly-morales-y-familia,?p=10-nelly-morales-y-familia,https://TU-SITIO-AQUI.com/?p=10-nelly-morales-y-familia,"¡Hola *Nelly Morales y Familia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -79,7 +79,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=10-nelly-morales-y-familia
 
 ¡Esperamos contar con tu presencia!"
-"11","FAMILIA","CRUZ GAYOSSO","Familia Cruz Gayosso","5 Personas","11-cruz-gayosso","?p=11-cruz-gayosso","https://TU-SITIO-AQUI.com/?p=11-cruz-gayosso","¡Hola *Familia Cruz Gayosso*! 🤠🐎
+11,FAMILIA,CRUZ GAYOSSO,Familia Cruz Gayosso,5 Personas,11-cruz-gayosso,?p=11-cruz-gayosso,https://TU-SITIO-AQUI.com/?p=11-cruz-gayosso,"¡Hola *Familia Cruz Gayosso*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 5 Personas
@@ -87,7 +87,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=11-cruz-gayosso
 
 ¡Esperamos contar con tu presencia!"
-"12","FAMILIA","GAYOSSO PEREZ","Familia Gayosso Perez","4 Personas","12-gayosso-perez","?p=12-gayosso-perez","https://TU-SITIO-AQUI.com/?p=12-gayosso-perez","¡Hola *Familia Gayosso Perez*! 🤠🐎
+12,FAMILIA,GAYOSSO PEREZ,Familia Gayosso Perez,4 Personas,12-gayosso-perez,?p=12-gayosso-perez,https://TU-SITIO-AQUI.com/?p=12-gayosso-perez,"¡Hola *Familia Gayosso Perez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -95,7 +95,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=12-gayosso-perez
 
 ¡Esperamos contar con tu presencia!"
-"13","FAMILIA","GAYOSSO VARGAS","Familia Gayosso Vargas","3 Personas","13-gayosso-vargas","?p=13-gayosso-vargas","https://TU-SITIO-AQUI.com/?p=13-gayosso-vargas","¡Hola *Familia Gayosso Vargas*! 🤠🐎
+13,FAMILIA,GAYOSSO VARGAS,Familia Gayosso Vargas,3 Personas,13-gayosso-vargas,?p=13-gayosso-vargas,https://TU-SITIO-AQUI.com/?p=13-gayosso-vargas,"¡Hola *Familia Gayosso Vargas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -103,7 +103,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=13-gayosso-vargas
 
 ¡Esperamos contar con tu presencia!"
-"14","FAMILIA","AMADOR VARGAS","Familia Amador Vargas","4 Personas","14-amador-vargas","?p=14-amador-vargas","https://TU-SITIO-AQUI.com/?p=14-amador-vargas","¡Hola *Familia Amador Vargas*! 🤠🐎
+14,FAMILIA,AMADOR VARGAS,Familia Amador Vargas,4 Personas,14-amador-vargas,?p=14-amador-vargas,https://TU-SITIO-AQUI.com/?p=14-amador-vargas,"¡Hola *Familia Amador Vargas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -111,7 +111,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=14-amador-vargas
 
 ¡Esperamos contar con tu presencia!"
-"15","FAMILIA","CESAR GAYOSSO Y FAMILIA","Cesar Gayosso y Familia","5 Personas","15-cesar-gayosso-y-familia","?p=15-cesar-gayosso-y-familia","https://TU-SITIO-AQUI.com/?p=15-cesar-gayosso-y-familia","¡Hola *Cesar Gayosso y Familia*! 🤠🐎
+15,FAMILIA,CESAR GAYOSSO Y FAMILIA,Cesar Gayosso y Familia,5 Personas,15-cesar-gayosso-y-familia,?p=15-cesar-gayosso-y-familia,https://TU-SITIO-AQUI.com/?p=15-cesar-gayosso-y-familia,"¡Hola *Cesar Gayosso y Familia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 5 Personas
@@ -119,7 +119,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=15-cesar-gayosso-y-familia
 
 ¡Esperamos contar con tu presencia!"
-"16","FAMILIA","URIBE GAYOSSO","Familia Uribe Gayosso","4 Personas","16-uribe-gayosso","?p=16-uribe-gayosso","https://TU-SITIO-AQUI.com/?p=16-uribe-gayosso","¡Hola *Familia Uribe Gayosso*! 🤠🐎
+16,FAMILIA,URIBE GAYOSSO,Familia Uribe Gayosso,4 Personas,16-uribe-gayosso,?p=16-uribe-gayosso,https://TU-SITIO-AQUI.com/?p=16-uribe-gayosso,"¡Hola *Familia Uribe Gayosso*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -127,7 +127,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=16-uribe-gayosso
 
 ¡Esperamos contar con tu presencia!"
-"17","FAMILIA","HERNANDEZ ORTEGA","Familia Hernandez Ortega","2 Personas","17-hernandez-ortega","?p=17-hernandez-ortega","https://TU-SITIO-AQUI.com/?p=17-hernandez-ortega","¡Hola *Familia Hernandez Ortega*! 🤠🐎
+17,FAMILIA,HERNANDEZ ORTEGA,Familia Hernandez Ortega,2 Personas,17-hernandez-ortega,?p=17-hernandez-ortega,https://TU-SITIO-AQUI.com/?p=17-hernandez-ortega,"¡Hola *Familia Hernandez Ortega*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -135,7 +135,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=17-hernandez-ortega
 
 ¡Esperamos contar con tu presencia!"
-"18","FAMILIA","GABRIEL BAILON Y FAMILIA","Gabriel Bailon y Familia","4 Personas","18-gabriel-bailon-y-familia","?p=18-gabriel-bailon-y-familia","https://TU-SITIO-AQUI.com/?p=18-gabriel-bailon-y-familia","¡Hola *Gabriel Bailon y Familia*! 🤠🐎
+18,FAMILIA,GABRIEL BAILON Y FAMILIA,Gabriel Bailon y Familia,4 Personas,18-gabriel-bailon-y-familia,?p=18-gabriel-bailon-y-familia,https://TU-SITIO-AQUI.com/?p=18-gabriel-bailon-y-familia,"¡Hola *Gabriel Bailon y Familia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -143,7 +143,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=18-gabriel-bailon-y-familia
 
 ¡Esperamos contar con tu presencia!"
-"19","PERSONAL","EDGAR GARCIA","Edgar Garcia","2 Personas","19-edgar-garcia","?p=19-edgar-garcia","https://TU-SITIO-AQUI.com/?p=19-edgar-garcia","¡Hola *Edgar Garcia*! 🤠🐎
+19,PERSONAL,EDGAR GARCIA,Edgar Garcia,2 Personas,19-edgar-garcia,?p=19-edgar-garcia,https://TU-SITIO-AQUI.com/?p=19-edgar-garcia,"¡Hola *Edgar Garcia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -151,7 +151,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=19-edgar-garcia
 
 ¡Esperamos contar con tu presencia!"
-"20","PERSONAL","ALEJANDRO HERNANDEZ","Alejandro Hernandez","2 Personas","20-alejandro-hernandez","?p=20-alejandro-hernandez","https://TU-SITIO-AQUI.com/?p=20-alejandro-hernandez","¡Hola *Alejandro Hernandez*! 🤠🐎
+20,PERSONAL,ALEJANDRO HERNANDEZ,Alejandro Hernandez,2 Personas,20-alejandro-hernandez,?p=20-alejandro-hernandez,https://TU-SITIO-AQUI.com/?p=20-alejandro-hernandez,"¡Hola *Alejandro Hernandez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -159,7 +159,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=20-alejandro-hernandez
 
 ¡Esperamos contar con tu presencia!"
-"21","PERSONAL","JUAN LUIS ALAVAREZ","Juan Luis Alavarez","2 Personas","21-juan-luis-alavarez","?p=21-juan-luis-alavarez","https://TU-SITIO-AQUI.com/?p=21-juan-luis-alavarez","¡Hola *Juan Luis Alavarez*! 🤠🐎
+21,PERSONAL,JUAN LUIS ALAVAREZ,Juan Luis Alavarez,2 Personas,21-juan-luis-alavarez,?p=21-juan-luis-alavarez,https://TU-SITIO-AQUI.com/?p=21-juan-luis-alavarez,"¡Hola *Juan Luis Alavarez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -167,7 +167,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=21-juan-luis-alavarez
 
 ¡Esperamos contar con tu presencia!"
-"22","PERSONAL","ANGEL CANALES","Angel Canales","1 Persona","22-angel-canales","?p=22-angel-canales","https://TU-SITIO-AQUI.com/?p=22-angel-canales","¡Hola *Angel Canales*! 🤠🐎
+22,PERSONAL,ANGEL CANALES,Angel Canales,1 Persona,22-angel-canales,?p=22-angel-canales,https://TU-SITIO-AQUI.com/?p=22-angel-canales,"¡Hola *Angel Canales*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -175,7 +175,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=22-angel-canales
 
 ¡Esperamos contar con tu presencia!"
-"23","PERSONAL","HUGO VARGAS","Hugo Vargas","4 Personas","23-hugo-vargas","?p=23-hugo-vargas","https://TU-SITIO-AQUI.com/?p=23-hugo-vargas","¡Hola *Hugo Vargas*! 🤠🐎
+23,PERSONAL,HUGO VARGAS,Hugo Vargas,4 Personas,23-hugo-vargas,?p=23-hugo-vargas,https://TU-SITIO-AQUI.com/?p=23-hugo-vargas,"¡Hola *Hugo Vargas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -183,7 +183,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=23-hugo-vargas
 
 ¡Esperamos contar con tu presencia!"
-"24","PERSONAL","ANGEL CORTES","Angel Cortes","3 Personas","24-angel-cortes","?p=24-angel-cortes","https://TU-SITIO-AQUI.com/?p=24-angel-cortes","¡Hola *Angel Cortes*! 🤠🐎
+24,PERSONAL,ANGEL CORTES,Angel Cortes,3 Personas,24-angel-cortes,?p=24-angel-cortes,https://TU-SITIO-AQUI.com/?p=24-angel-cortes,"¡Hola *Angel Cortes*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -191,7 +191,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=24-angel-cortes
 
 ¡Esperamos contar con tu presencia!"
-"25","FAMILIA","FEDERICO VAZQUEZ Y FAMILIA","Federico Vazquez y Familia","3 Personas","25-federico-vazquez-y-familia","?p=25-federico-vazquez-y-familia","https://TU-SITIO-AQUI.com/?p=25-federico-vazquez-y-familia","¡Hola *Federico Vazquez y Familia*! 🤠🐎
+25,FAMILIA,FEDERICO VAZQUEZ Y FAMILIA,Federico Vazquez y Familia,3 Personas,25-federico-vazquez-y-familia,?p=25-federico-vazquez-y-familia,https://TU-SITIO-AQUI.com/?p=25-federico-vazquez-y-familia,"¡Hola *Federico Vazquez y Familia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -199,7 +199,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=25-federico-vazquez-y-familia
 
 ¡Esperamos contar con tu presencia!"
-"26","FAMILIA","GAYOSSO MONROY","Familia Gayosso Monroy","4 Personas","26-gayosso-monroy","?p=26-gayosso-monroy","https://TU-SITIO-AQUI.com/?p=26-gayosso-monroy","¡Hola *Familia Gayosso Monroy*! 🤠🐎
+26,FAMILIA,GAYOSSO MONROY,Familia Gayosso Monroy,4 Personas,26-gayosso-monroy,?p=26-gayosso-monroy,https://TU-SITIO-AQUI.com/?p=26-gayosso-monroy,"¡Hola *Familia Gayosso Monroy*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -207,7 +207,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=26-gayosso-monroy
 
 ¡Esperamos contar con tu presencia!"
-"27","FAMILIA","ORTEGA","Familia Ortega","4 Personas","27-ortega","?p=27-ortega","https://TU-SITIO-AQUI.com/?p=27-ortega","¡Hola *Familia Ortega*! 🤠🐎
+27,FAMILIA,ORTEGA,Familia Ortega,4 Personas,27-ortega,?p=27-ortega,https://TU-SITIO-AQUI.com/?p=27-ortega,"¡Hola *Familia Ortega*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -215,7 +215,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=27-ortega
 
 ¡Esperamos contar con tu presencia!"
-"28","FAMILIA","PACHECO RETAMA","Familia Pacheco Retama","4 Personas","28-pacheco-retama","?p=28-pacheco-retama","https://TU-SITIO-AQUI.com/?p=28-pacheco-retama","¡Hola *Familia Pacheco Retama*! 🤠🐎
+28,FAMILIA,PACHECO RETAMA,Familia Pacheco Retama,4 Personas,28-pacheco-retama,?p=28-pacheco-retama,https://TU-SITIO-AQUI.com/?p=28-pacheco-retama,"¡Hola *Familia Pacheco Retama*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -223,7 +223,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=28-pacheco-retama
 
 ¡Esperamos contar con tu presencia!"
-"29","FAMILIA","MALDONADO VARGAS","Familia Maldonado Vargas","4 Personas","29-maldonado-vargas","?p=29-maldonado-vargas","https://TU-SITIO-AQUI.com/?p=29-maldonado-vargas","¡Hola *Familia Maldonado Vargas*! 🤠🐎
+29,FAMILIA,MALDONADO VARGAS,Familia Maldonado Vargas,4 Personas,29-maldonado-vargas,?p=29-maldonado-vargas,https://TU-SITIO-AQUI.com/?p=29-maldonado-vargas,"¡Hola *Familia Maldonado Vargas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -231,7 +231,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=29-maldonado-vargas
 
 ¡Esperamos contar con tu presencia!"
-"30","FAMILIA","TELLEZ SANCHEZ","Familia Tellez Sanchez","6 Personas","30-tellez-sanchez","?p=30-tellez-sanchez","https://TU-SITIO-AQUI.com/?p=30-tellez-sanchez","¡Hola *Familia Tellez Sanchez*! 🤠🐎
+30,FAMILIA,TELLEZ SANCHEZ,Familia Tellez Sanchez,6 Personas,30-tellez-sanchez,?p=30-tellez-sanchez,https://TU-SITIO-AQUI.com/?p=30-tellez-sanchez,"¡Hola *Familia Tellez Sanchez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 6 Personas
@@ -239,7 +239,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=30-tellez-sanchez
 
 ¡Esperamos contar con tu presencia!"
-"31","FAMILIA","BENITEZ SOTO","Familia Benitez Soto","4 Personas","31-benitez-soto","?p=31-benitez-soto","https://TU-SITIO-AQUI.com/?p=31-benitez-soto","¡Hola *Familia Benitez Soto*! 🤠🐎
+31,FAMILIA,BENITEZ SOTO,Familia Benitez Soto,4 Personas,31-benitez-soto,?p=31-benitez-soto,https://TU-SITIO-AQUI.com/?p=31-benitez-soto,"¡Hola *Familia Benitez Soto*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -247,7 +247,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=31-benitez-soto
 
 ¡Esperamos contar con tu presencia!"
-"32","FAMILIA","OLVERA","Familia Olvera","4 Personas","32-olvera","?p=32-olvera","https://TU-SITIO-AQUI.com/?p=32-olvera","¡Hola *Familia Olvera*! 🤠🐎
+32,FAMILIA,OLVERA,Familia Olvera,4 Personas,32-olvera,?p=32-olvera,https://TU-SITIO-AQUI.com/?p=32-olvera,"¡Hola *Familia Olvera*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -255,7 +255,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=32-olvera
 
 ¡Esperamos contar con tu presencia!"
-"33","FAMILIA","RIVERA CORDOBA","Familia Rivera Cordoba","4 Personas","33-rivera-cordoba","?p=33-rivera-cordoba","https://TU-SITIO-AQUI.com/?p=33-rivera-cordoba","¡Hola *Familia Rivera Cordoba*! 🤠🐎
+33,FAMILIA,RIVERA CORDOBA,Familia Rivera Cordoba,4 Personas,33-rivera-cordoba,?p=33-rivera-cordoba,https://TU-SITIO-AQUI.com/?p=33-rivera-cordoba,"¡Hola *Familia Rivera Cordoba*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -263,7 +263,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=33-rivera-cordoba
 
 ¡Esperamos contar con tu presencia!"
-"34","FAMILIA","MORGADO FLORES","Familia Morgado Flores","3 Personas","34-morgado-flores","?p=34-morgado-flores","https://TU-SITIO-AQUI.com/?p=34-morgado-flores","¡Hola *Familia Morgado Flores*! 🤠🐎
+34,FAMILIA,MORGADO FLORES,Familia Morgado Flores,3 Personas,34-morgado-flores,?p=34-morgado-flores,https://TU-SITIO-AQUI.com/?p=34-morgado-flores,"¡Hola *Familia Morgado Flores*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -271,7 +271,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=34-morgado-flores
 
 ¡Esperamos contar con tu presencia!"
-"35","FAMILIA","MORALES BARAJAS","Familia Morales Barajas","4 Personas","35-morales-barajas","?p=35-morales-barajas","https://TU-SITIO-AQUI.com/?p=35-morales-barajas","¡Hola *Familia Morales Barajas*! 🤠🐎
+35,FAMILIA,MORALES BARAJAS,Familia Morales Barajas,4 Personas,35-morales-barajas,?p=35-morales-barajas,https://TU-SITIO-AQUI.com/?p=35-morales-barajas,"¡Hola *Familia Morales Barajas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -279,15 +279,15 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=35-morales-barajas
 
 ¡Esperamos contar con tu presencia!"
-"36","FAMILIA","INVITACION PERSONAL","Invitacion Personal","3 Personas","36-invitacion-personal","?p=36-invitacion-personal","https://TU-SITIO-AQUI.com/?p=36-invitacion-personal","¡Hola *Invitacion Personal*! 🤠🐎
+36,FAMILIA,RIVERA RIOS,Familia Rivera Rios,4 Personas,36-rivera-rios,?p=36-rivera-rios,https://TU-SITIO-AQUI.com/?p=36-rivera-rios,"¡Hola *Familia Rivera Rios*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
-🎟️ *Pase asignado:* 3 Personas
+🎟️ *Pase asignado:* 4 Personas
 Aquí puedes ver tu invitación digital y pase personalizado:
-https://TU-SITIO-AQUI.com/?p=36-invitacion-personal
+https://TU-SITIO-AQUI.com/?p=36-rivera-rios
 
 ¡Esperamos contar con tu presencia!"
-"37","FAMILIA","SAN MARTIN FLORES","Familia San Martin Flores","4 Personas","37-san-martin-flores","?p=37-san-martin-flores","https://TU-SITIO-AQUI.com/?p=37-san-martin-flores","¡Hola *Familia San Martin Flores*! 🤠🐎
+37,FAMILIA,SAN MARTIN FLORES,Familia San Martin Flores,4 Personas,37-san-martin-flores,?p=37-san-martin-flores,https://TU-SITIO-AQUI.com/?p=37-san-martin-flores,"¡Hola *Familia San Martin Flores*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -295,7 +295,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=37-san-martin-flores
 
 ¡Esperamos contar con tu presencia!"
-"38","FAMILIA","ARISTA SANCHEZ","Familia Arista Sanchez","3 Personas","38-arista-sanchez","?p=38-arista-sanchez","https://TU-SITIO-AQUI.com/?p=38-arista-sanchez","¡Hola *Familia Arista Sanchez*! 🤠🐎
+38,FAMILIA,ARISTA SANCHEZ,Familia Arista Sanchez,3 Personas,38-arista-sanchez,?p=38-arista-sanchez,https://TU-SITIO-AQUI.com/?p=38-arista-sanchez,"¡Hola *Familia Arista Sanchez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -303,7 +303,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=38-arista-sanchez
 
 ¡Esperamos contar con tu presencia!"
-"39","FAMILIA","GARCIA ROSAS","Familia Garcia Rosas","2 Personas","39-garcia-rosas","?p=39-garcia-rosas","https://TU-SITIO-AQUI.com/?p=39-garcia-rosas","¡Hola *Familia Garcia Rosas*! 🤠🐎
+39,FAMILIA,GARCIA ROSAS,Familia Garcia Rosas,2 Personas,39-garcia-rosas,?p=39-garcia-rosas,https://TU-SITIO-AQUI.com/?p=39-garcia-rosas,"¡Hola *Familia Garcia Rosas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -311,7 +311,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=39-garcia-rosas
 
 ¡Esperamos contar con tu presencia!"
-"40","PERSONAL","JUAN ORTIZ","Juan Ortiz","2 Personas","40-juan-ortiz","?p=40-juan-ortiz","https://TU-SITIO-AQUI.com/?p=40-juan-ortiz","¡Hola *Juan Ortiz*! 🤠🐎
+40,PERSONAL,JUAN ORTIZ,Juan Ortiz,2 Personas,40-juan-ortiz,?p=40-juan-ortiz,https://TU-SITIO-AQUI.com/?p=40-juan-ortiz,"¡Hola *Juan Ortiz*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -319,7 +319,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=40-juan-ortiz
 
 ¡Esperamos contar con tu presencia!"
-"41","FAMILIA","MONTIEL ALONSO","Familia Montiel Alonso","2 Personas","41-montiel-alonso","?p=41-montiel-alonso","https://TU-SITIO-AQUI.com/?p=41-montiel-alonso","¡Hola *Familia Montiel Alonso*! 🤠🐎
+41,FAMILIA,MONTIEL ALONSO,Familia Montiel Alonso,2 Personas,41-montiel-alonso,?p=41-montiel-alonso,https://TU-SITIO-AQUI.com/?p=41-montiel-alonso,"¡Hola *Familia Montiel Alonso*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -327,7 +327,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=41-montiel-alonso
 
 ¡Esperamos contar con tu presencia!"
-"42","PERSONAL","CRECENCIO JUAREZ","Crecencio Juarez","2 Personas","42-crecencio-juarez","?p=42-crecencio-juarez","https://TU-SITIO-AQUI.com/?p=42-crecencio-juarez","¡Hola *Crecencio Juarez*! 🤠🐎
+42,PERSONAL,CRECENCIO JUAREZ,Crecencio Juarez,2 Personas,42-crecencio-juarez,?p=42-crecencio-juarez,https://TU-SITIO-AQUI.com/?p=42-crecencio-juarez,"¡Hola *Crecencio Juarez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -335,7 +335,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=42-crecencio-juarez
 
 ¡Esperamos contar con tu presencia!"
-"43","PERSONAL","VALERIA GARCIA LOPEZ","Valeria Garcia Lopez","2 Personas","43-valeria-garcia-lopez","?p=43-valeria-garcia-lopez","https://TU-SITIO-AQUI.com/?p=43-valeria-garcia-lopez","¡Hola *Valeria Garcia Lopez*! 🤠🐎
+43,PERSONAL,VALERIA GARCIA LOPEZ,Valeria Garcia Lopez,2 Personas,43-valeria-garcia-lopez,?p=43-valeria-garcia-lopez,https://TU-SITIO-AQUI.com/?p=43-valeria-garcia-lopez,"¡Hola *Valeria Garcia Lopez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -343,7 +343,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=43-valeria-garcia-lopez
 
 ¡Esperamos contar con tu presencia!"
-"44","PERSONAL","JAVIER ISLAS ISLAS","Javier Islas Islas","1 Persona","44-javier-islas-islas","?p=44-javier-islas-islas","https://TU-SITIO-AQUI.com/?p=44-javier-islas-islas","¡Hola *Javier Islas Islas*! 🤠🐎
+44,PERSONAL,JAVIER ISLAS ISLAS,Javier Islas Islas,1 Persona,44-javier-islas-islas,?p=44-javier-islas-islas,https://TU-SITIO-AQUI.com/?p=44-javier-islas-islas,"¡Hola *Javier Islas Islas*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -351,7 +351,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=44-javier-islas-islas
 
 ¡Esperamos contar con tu presencia!"
-"45","PERSONAL","FRANCO HERNANDEZ CANO","Franco Hernandez Cano","1 Persona","45-franco-hernandez-cano","?p=45-franco-hernandez-cano","https://TU-SITIO-AQUI.com/?p=45-franco-hernandez-cano","¡Hola *Franco Hernandez Cano*! 🤠🐎
+45,PERSONAL,FRANCO HERNANDEZ CANO,Franco Hernandez Cano,1 Persona,45-franco-hernandez-cano,?p=45-franco-hernandez-cano,https://TU-SITIO-AQUI.com/?p=45-franco-hernandez-cano,"¡Hola *Franco Hernandez Cano*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -359,7 +359,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=45-franco-hernandez-cano
 
 ¡Esperamos contar con tu presencia!"
-"46","PERSONAL","FRANCISCO SANCHEZ HERNANDEZ","Francisco Sanchez Hernandez","1 Persona","46-francisco-sanchez-hernandez","?p=46-francisco-sanchez-hernandez","https://TU-SITIO-AQUI.com/?p=46-francisco-sanchez-hernandez","¡Hola *Francisco Sanchez Hernandez*! 🤠🐎
+46,PERSONAL,FRANCISCO SANCHEZ HERNANDEZ,Francisco Sanchez Hernandez,1 Persona,46-francisco-sanchez-hernandez,?p=46-francisco-sanchez-hernandez,https://TU-SITIO-AQUI.com/?p=46-francisco-sanchez-hernandez,"¡Hola *Francisco Sanchez Hernandez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -367,7 +367,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=46-francisco-sanchez-hernandez
 
 ¡Esperamos contar con tu presencia!"
-"47","PERSONAL","GUILLERMO TORRES RODRIGUEZ","Guillermo Torres Rodriguez","1 Persona","47-guillermo-torres-rodriguez","?p=47-guillermo-torres-rodriguez","https://TU-SITIO-AQUI.com/?p=47-guillermo-torres-rodriguez","¡Hola *Guillermo Torres Rodriguez*! 🤠🐎
+47,PERSONAL,GUILLERMO TORRES RODRIGUEZ,Guillermo Torres Rodriguez,1 Persona,47-guillermo-torres-rodriguez,?p=47-guillermo-torres-rodriguez,https://TU-SITIO-AQUI.com/?p=47-guillermo-torres-rodriguez,"¡Hola *Guillermo Torres Rodriguez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -375,7 +375,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=47-guillermo-torres-rodriguez
 
 ¡Esperamos contar con tu presencia!"
-"48","PERSONAL","IRVING DURAN MARTINEZ","Irving Duran Martinez","2 Personas","48-irving-duran-martinez","?p=48-irving-duran-martinez","https://TU-SITIO-AQUI.com/?p=48-irving-duran-martinez","¡Hola *Irving Duran Martinez*! 🤠🐎
+48,PERSONAL,IRVING DURAN MARTINEZ,Irving Duran Martinez,2 Personas,48-irving-duran-martinez,?p=48-irving-duran-martinez,https://TU-SITIO-AQUI.com/?p=48-irving-duran-martinez,"¡Hola *Irving Duran Martinez*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -383,7 +383,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=48-irving-duran-martinez
 
 ¡Esperamos contar con tu presencia!"
-"49","PERSONAL","OSCAR ALONSO ORTEGA","Oscar Alonso Ortega","2 Personas","49-oscar-alonso-ortega","?p=49-oscar-alonso-ortega","https://TU-SITIO-AQUI.com/?p=49-oscar-alonso-ortega","¡Hola *Oscar Alonso Ortega*! 🤠🐎
+49,PERSONAL,OSCAR ALONSO ORTEGA,Oscar Alonso Ortega,2 Personas,49-oscar-alonso-ortega,?p=49-oscar-alonso-ortega,https://TU-SITIO-AQUI.com/?p=49-oscar-alonso-ortega,"¡Hola *Oscar Alonso Ortega*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -391,7 +391,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=49-oscar-alonso-ortega
 
 ¡Esperamos contar con tu presencia!"
-"50","FAMILIA","ARREOLA ORTEGA","Familia Arreola Ortega","5 Personas","50-arreola-ortega","?p=50-arreola-ortega","https://TU-SITIO-AQUI.com/?p=50-arreola-ortega","¡Hola *Familia Arreola Ortega*! 🤠🐎
+50,FAMILIA,ARREOLA ORTEGA,Familia Arreola Ortega,5 Personas,50-arreola-ortega,?p=50-arreola-ortega,https://TU-SITIO-AQUI.com/?p=50-arreola-ortega,"¡Hola *Familia Arreola Ortega*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 5 Personas
@@ -399,7 +399,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=50-arreola-ortega
 
 ¡Esperamos contar con tu presencia!"
-"51","FAMILIA","BARRIOS AMADOR","Familia Barrios Amador","2 Personas","51-barrios-amador","?p=51-barrios-amador","https://TU-SITIO-AQUI.com/?p=51-barrios-amador","¡Hola *Familia Barrios Amador*! 🤠🐎
+51,FAMILIA,BARRIOS AMADOR,Familia Barrios Amador,2 Personas,51-barrios-amador,?p=51-barrios-amador,https://TU-SITIO-AQUI.com/?p=51-barrios-amador,"¡Hola *Familia Barrios Amador*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -407,7 +407,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=51-barrios-amador
 
 ¡Esperamos contar con tu presencia!"
-"52","FAMILIA","LOPEZ ROMERO","Familia Lopez Romero","4 Personas","52-lopez-romero","?p=52-lopez-romero","https://TU-SITIO-AQUI.com/?p=52-lopez-romero","¡Hola *Familia Lopez Romero*! 🤠🐎
+52,FAMILIA,LOPEZ ROMERO,Familia Lopez Romero,4 Personas,52-lopez-romero,?p=52-lopez-romero,https://TU-SITIO-AQUI.com/?p=52-lopez-romero,"¡Hola *Familia Lopez Romero*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -415,7 +415,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=52-lopez-romero
 
 ¡Esperamos contar con tu presencia!"
-"53","FAMILIA","LOPEZ ROSALES","Familia Lopez Rosales","3 Personas","53-lopez-rosales","?p=53-lopez-rosales","https://TU-SITIO-AQUI.com/?p=53-lopez-rosales","¡Hola *Familia Lopez Rosales*! 🤠🐎
+53,FAMILIA,LOPEZ ROSALES,Familia Lopez Rosales,3 Personas,53-lopez-rosales,?p=53-lopez-rosales,https://TU-SITIO-AQUI.com/?p=53-lopez-rosales,"¡Hola *Familia Lopez Rosales*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 3 Personas
@@ -423,7 +423,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=53-lopez-rosales
 
 ¡Esperamos contar con tu presencia!"
-"54","FAMILIA","SOTO OLVERA","Familia Soto Olvera","2 Personas","54-soto-olvera","?p=54-soto-olvera","https://TU-SITIO-AQUI.com/?p=54-soto-olvera","¡Hola *Familia Soto Olvera*! 🤠🐎
+54,FAMILIA,SOTO OLVERA,Familia Soto Olvera,2 Personas,54-soto-olvera,?p=54-soto-olvera,https://TU-SITIO-AQUI.com/?p=54-soto-olvera,"¡Hola *Familia Soto Olvera*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 2 Personas
@@ -431,7 +431,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=54-soto-olvera
 
 ¡Esperamos contar con tu presencia!"
-"55","FAMILIA","PACHECO GAYOSSO","Familia Pacheco Gayosso","4 Personas","55-pacheco-gayosso","?p=55-pacheco-gayosso","https://TU-SITIO-AQUI.com/?p=55-pacheco-gayosso","¡Hola *Familia Pacheco Gayosso*! 🤠🐎
+55,FAMILIA,PACHECO GAYOSSO,Familia Pacheco Gayosso,4 Personas,55-pacheco-gayosso,?p=55-pacheco-gayosso,https://TU-SITIO-AQUI.com/?p=55-pacheco-gayosso,"¡Hola *Familia Pacheco Gayosso*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
@@ -439,7 +439,7 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=55-pacheco-gayosso
 
 ¡Esperamos contar con tu presencia!"
-"56","PERSONAL","ZOE CAMPOS MORALES","Zoe Campos Morales","1 Persona","56-zoe-campos-morales","?p=56-zoe-campos-morales","https://TU-SITIO-AQUI.com/?p=56-zoe-campos-morales","¡Hola *Zoe Campos Morales*! 🤠🐎
+56,PERSONAL,ZOE CAMPOS MORALES,Zoe Campos Morales,1 Persona,56-zoe-campos-morales,?p=56-zoe-campos-morales,https://TU-SITIO-AQUI.com/?p=56-zoe-campos-morales,"¡Hola *Zoe Campos Morales*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 1 Persona
@@ -447,19 +447,11 @@ Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=56-zoe-campos-morales
 
 ¡Esperamos contar con tu presencia!"
-"57","FAMILIA","MIGUEL SALAS Y FAMILIA","Miguel Salas y Familia","4 Personas","57-miguel-salas-y-familia","?p=57-miguel-salas-y-familia","https://TU-SITIO-AQUI.com/?p=57-miguel-salas-y-familia","¡Hola *Miguel Salas y Familia*! 🤠🐎
+57,FAMILIA,MIGUEL SALAS Y FAMILIA,Miguel Salas y Familia,4 Personas,57-miguel-salas-y-familia,?p=57-miguel-salas-y-familia,https://TU-SITIO-AQUI.com/?p=57-miguel-salas-y-familia,"¡Hola *Miguel Salas y Familia*! 🤠🐎
 Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
 
 🎟️ *Pase asignado:* 4 Personas
 Aquí puedes ver tu invitación digital y pase personalizado:
 https://TU-SITIO-AQUI.com/?p=57-miguel-salas-y-familia
-
-¡Esperamos contar con tu presencia!"
-"58","FAMILIA","INVITADO DE ULTIMA H1","Invitado de Ultima H1","1 Persona","58-invitado-de-ultima-h1","?p=58-invitado-de-ultima-h1","https://TU-SITIO-AQUI.com/?p=58-invitado-de-ultima-h1","¡Hola *Invitado de Ultima H1*! 🤠🐎
-Con mucha alegría te invito a celebrar los *XV Años de Jesús David* el próximo *23 de enero de 2027*.
-
-🎟️ *Pase asignado:* 1 Persona
-Aquí puedes ver tu invitación digital y pase personalizado:
-https://TU-SITIO-AQUI.com/?p=58-invitado-de-ultima-h1
 
 ¡Esperamos contar con tu presencia!"

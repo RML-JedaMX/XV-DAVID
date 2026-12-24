@@ -43,7 +43,7 @@
     { id: 33, codigo: '33-rivera-cordoba',              tipo: 'FAMILIA',  nombreOriginal: 'RIVERA CORDOBA',              pases: 4 },
     { id: 34, codigo: '34-morgado-flores',              tipo: 'FAMILIA',  nombreOriginal: 'MORGADO FLORES',              pases: 3 },
     { id: 35, codigo: '35-morales-barajas',             tipo: 'FAMILIA',  nombreOriginal: 'MORALES BARAJAS',             pases: 4 },
-    { id: 36, codigo: '36-invitacion-personal',         tipo: 'FAMILIA',  nombreOriginal: 'INVITACION PERSONAL',         pases: 3 },
+    { id: 36, codigo: '36-rivera-rios',                 tipo: 'FAMILIA',  nombreOriginal: 'RIVERA RIOS',                 pases: 4 },
     { id: 37, codigo: '37-san-martin-flores',           tipo: 'FAMILIA',  nombreOriginal: 'SAN MARTIN FLORES',           pases: 4 },
     { id: 38, codigo: '38-arista-sanchez',              tipo: 'FAMILIA',  nombreOriginal: 'ARISTA SANCHEZ',              pases: 3 },
     { id: 39, codigo: '39-garcia-rosas',                tipo: 'FAMILIA',  nombreOriginal: 'GARCIA ROSAS',                pases: 2 },
@@ -64,8 +64,7 @@
     { id: 54, codigo: '54-soto-olvera',                 tipo: 'FAMILIA',  nombreOriginal: 'SOTO OLVERA',                 pases: 2 },
     { id: 55, codigo: '55-pacheco-gayosso',             tipo: 'FAMILIA',  nombreOriginal: 'PACHECO GAYOSSO',             pases: 4 },
     { id: 56, codigo: '56-zoe-campos-morales',          tipo: 'PERSONAL', nombreOriginal: 'ZOE CAMPOS MORALES',          pases: 1 },
-    { id: 57, codigo: '57-miguel-salas-y-familia',      tipo: 'FAMILIA',  nombreOriginal: 'MIGUEL SALAS Y FAMILIA',      pases: 4 },
-    { id: 58, codigo: '58-invitado-de-ultima-h1',       tipo: 'FAMILIA',  nombreOriginal: 'INVITADO DE ULTIMA H1',       pases: 1 }
+    { id: 57, codigo: '57-miguel-salas-y-familia',      tipo: 'FAMILIA',  nombreOriginal: 'MIGUEL SALAS Y FAMILIA',      pases: 4 }
   ];
 
   function toTitleCaseEs(text) {

@@ -47,7 +47,7 @@
     { id: 36, codigo: '36-rivera-rios',                 tipo: 'FAMILIA',  nombreOriginal: 'RIVERA RIOS',                  pases: 4 },
     { id: 37, codigo: '37-san-martin-flores',           tipo: 'FAMILIA',  nombreOriginal: 'SAN MARTIN FLORES',            pases: 4 },
     { id: 38, codigo: '38-arista-sanchez',              tipo: 'FAMILIA',  nombreOriginal: 'ARISTA SANCHEZ',               pases: 3 },
-    { id: 39, codigo: '39-garcia-rosas',                tipo: 'FAMILIA',  nombreOriginal: 'GARCIA ROSAS',                 pases: 2 },
+    { id: 39, codigo: '39-garcia-rosas',                tipo: 'FAMILIA',  nombreOriginal: 'GARCIA ROSAS',                 pases: 3 },
     { id: 40, codigo: '40-juan-ortiz',                  tipo: 'PERSONAL', nombreOriginal: 'JUAN ORTIZ',                   pases: 2 },
     { id: 41, codigo: '41-montiel-alonso',              tipo: 'FAMILIA',  nombreOriginal: 'MONTIEL ALONSO',               pases: 2 },
     { id: 42, codigo: '42-crecencio-juarez',            tipo: 'PERSONAL', nombreOriginal: 'CRECENCIO JUAREZ',             pases: 2 },

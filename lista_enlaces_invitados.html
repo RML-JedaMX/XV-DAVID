@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel de Enlaces para WhatsApp — XV Años Jesús David</title>
+  <title>Panel de Enlaces y Confirmaciones — XV Años Jesús David</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet" />
@@ -14,12 +14,16 @@
       --bg-panel: #2b2019;
       --gold: #d8b362;
       --gold-light: #fbd67f;
+      --gold-dark: #be922c;
       --crimson: #b53726;
       --parchment: #f3e8d6;
       --ink: #faf6ee;
       --muted: #cbbba8;
       --border: rgba(216, 179, 98, 0.28);
       --ok: #3c8c57;
+      --ok-bright: #63d48c;
+      --ok-bg: rgba(60, 140, 87, 0.16);
+      --danger: #ff8787;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -33,15 +37,9 @@
       line-height: 1.5;
     }
 
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1280px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
+    header { text-align: center; margin-bottom: 1.5rem; }
 
     h1 {
       margin: 0;
@@ -53,7 +51,7 @@
 
     .subtitle {
       margin: 0.45rem auto 0;
-      max-width: 760px;
+      max-width: 780px;
       color: var(--muted);
       font-size: 0.94rem;
     }
@@ -68,16 +66,105 @@
       color: #efe3d2;
     }
 
-    .notice-box code {
-      background: rgba(0, 0, 0, 0.35);
-      padding: 0.12rem 0.38rem;
-      border-radius: 5px;
+    .sync-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .sync-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .sync-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
       color: var(--gold-light);
+      margin: 0;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--muted);
+    }
+
+    .sync-status.is-live {
+      color: #dfffe9;
+      border-color: rgba(99, 212, 140, 0.55);
+      background: rgba(45, 118, 72, 0.28);
+    }
+
+    .sync-status.is-error {
+      color: #ffe3e3;
+      border-color: rgba(255, 135, 135, 0.55);
+      background: rgba(181, 55, 38, 0.28);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex: 0 0 auto;
+    }
+
+    .auth-form {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) auto;
+      gap: 0.7rem;
+      align-items: end;
+    }
+
+    .auth-form[hidden],
+    .auth-signed-in-bar[hidden] {
+      display: none;
+    }
+
+    .auth-signed-in-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 760px) {
+      .auth-form { grid-template-columns: 1fr; }
+    }
+
+    .auth-hint {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .auth-error {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--danger);
+      font-weight: 600;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 0.8rem;
       margin-bottom: 1.25rem;
     }
@@ -90,6 +177,11 @@
       text-align: center;
     }
 
+    .stat-card.is-confirmed-stat {
+      border-color: rgba(99, 212, 140, 0.5);
+      background: linear-gradient(180deg, rgba(45, 118, 72, 0.22), var(--bg-card));
+    }
+
     .stat-value {
       font-family: 'Rye', Georgia, serif;
       font-size: 1.55rem;
@@ -97,9 +189,13 @@
       line-height: 1.1;
     }
 
+    .stat-card.is-confirmed-stat .stat-value {
+      color: var(--ok-bright);
+    }
+
     .stat-label {
       margin-top: 0.25rem;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -128,7 +224,7 @@
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
@@ -136,7 +232,11 @@
       margin-bottom: 0.35rem;
     }
 
-    input[type="text"], input[type="url"], textarea {
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
       width: 100%;
       padding: 0.65rem 0.85rem;
       border-radius: 8px;
@@ -147,10 +247,7 @@
       font-size: 0.92rem;
     }
 
-    textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
+    textarea { min-height: 82px; resize: vertical; }
 
     .filter-row {
       display: flex;
@@ -160,15 +257,9 @@
       justify-content: space-between;
     }
 
-    .search-wrap {
-      flex: 1 1 260px;
-    }
+    .search-wrap { flex: 1 1 260px; }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .pill-btn, .btn {
       border: 1px solid var(--border);
@@ -187,34 +278,15 @@
       gap: 0.35rem;
     }
 
-    .pill-btn:hover, .btn:hover {
-      border-color: var(--gold-light);
-      transform: translateY(-1px);
-    }
-
-    .pill-btn.active {
-      background: var(--gold);
-      color: #1a110b;
-      border-color: var(--gold-light);
-    }
-
-    .btn-gold {
-      background: linear-gradient(180deg, var(--gold-light), #be922c);
-      color: #1a110b;
-      border-color: rgba(255, 240, 196, 0.6);
-    }
-
-    .btn-send-invite {
-      background: #1f6d3d;
-      border-color: #36a05e;
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      padding: 0.4rem 0.65rem;
-      font-size: 0.78rem;
-      border-radius: 7px;
-    }
+    .pill-btn:hover, .btn:hover { border-color: var(--gold-light); transform: translateY(-1px); }
+    .pill-btn.active { background: var(--gold); color: #1a110b; border-color: var(--gold-light); }
+    .pill-btn.pill-confirmed.active { background: var(--ok-bright); color: #0f1d14; border-color: #a6f2c2; }
+    .btn-gold { background: linear-gradient(180deg, var(--gold-light), var(--gold-dark)); color: #1a110b; border-color: rgba(255, 240, 196, 0.6); }
+    .btn-send-invite { background: #1f6d3d; border-color: #36a05e; color: #ffffff; }
+    .btn-danger-ghost { background: transparent; border-color: rgba(255, 135, 135, 0.38); color: #ffb3b3; }
+    .btn-danger-ghost:hover { border-color: var(--danger); background: rgba(181, 55, 38, 0.22); }
+    .btn-sm { padding: 0.4rem 0.65rem; font-size: 0.78rem; border-radius: 7px; }
+    .btn-xs { padding: 0.22rem 0.52rem; font-size: 0.72rem; border-radius: 6px; }
 
     .table-wrap {
       background: var(--bg-card);
@@ -223,11 +295,7 @@
       overflow-x: auto;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 880px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 1040px; }
 
     th, td {
       padding: 0.78rem 0.85rem;
@@ -245,9 +313,8 @@
       white-space: nowrap;
     }
 
-    tr.is-sent {
-      background: rgba(60, 140, 87, 0.08);
-    }
+    tr.is-sent { background: rgba(216, 179, 98, 0.05); }
+    tr.is-confirmed { background: rgba(60, 140, 87, 0.12); }
 
     .badge {
       display: inline-block;
@@ -256,43 +323,23 @@
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.05em;
-    }
-
-    .badge-familia {
-      background: rgba(216, 179, 98, 0.18);
-      color: var(--gold-light);
-      border: 1px solid rgba(216, 179, 98, 0.35);
-    }
-
-    .badge-personal {
-      background: rgba(181, 55, 38, 0.24);
-      color: #ffd3cb;
-      border: 1px solid rgba(220, 107, 61, 0.45);
-    }
-
-    .guest-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .guest-raw {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .passes-badge {
-      font-weight: 700;
-      color: var(--gold-light);
       white-space: nowrap;
     }
 
+    .badge-familia { background: rgba(216, 179, 98, 0.18); color: var(--gold-light); border: 1px solid rgba(216, 179, 98, 0.35); }
+    .badge-personal { background: rgba(181, 55, 38, 0.24); color: #ffd3cb; border: 1px solid rgba(220, 107, 61, 0.45); }
+    .badge-confirmed { background: rgba(45, 118, 72, 0.35); color: #c7ffd9; border: 1px solid rgba(99, 212, 140, 0.65); }
+    .badge-unconfirmed { background: rgba(255, 255, 255, 0.06); color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.16); }
+
+    .guest-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 700; color: #ffffff; }
+    .guest-raw { font-size: 0.74rem; color: var(--muted); }
+    .passes-badge { font-weight: 700; color: var(--gold-light); white-space: nowrap; }
+
     .link-code {
       display: block;
-      max-width: 290px;
+      max-width: 260px;
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #e8dac6;
       word-break: break-all;
       background: rgba(0, 0, 0, 0.28);
@@ -300,11 +347,30 @@
       border-radius: 6px;
     }
 
-    .actions-cell {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
+    .actions-cell { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+
+    .confirm-cell {
+      min-width: 200px;
+      display: grid;
+      gap: 0.3rem;
+      align-items: start;
+      justify-items: start;
+    }
+
+    .confirm-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .confirm-note {
+      font-size: 0.78rem;
+      color: #f3e8d6;
+      background: rgba(0, 0, 0, 0.26);
+      border-left: 2px solid var(--ok-bright);
+      padding: 0.28rem 0.5rem;
+      border-radius: 4px;
+      max-width: 250px;
+      word-break: break-word;
     }
 
     .sent-toggle {
@@ -315,14 +381,33 @@
       color: var(--muted);
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
     }
 
-    .sent-toggle input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--ok);
-      cursor: pointer;
+    .sent-toggle input { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+
+    .generic-section {
+      margin-top: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
     }
+
+    .generic-section h2 {
+      margin: 0 0 0.3rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    .generic-section p {
+      margin: 0 0 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .generic-table { min-width: 640px; }
 
     .toast {
       position: fixed;
@@ -342,16 +427,8 @@
       z-index: 50;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty-state { text-align: center; padding: 2rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -359,14 +436,47 @@
     <header>
       <h1>Lista de Invitados y Enlaces · XV Jesús David</h1>
       <p class="subtitle">
-        Panel privado para copiar enlaces personalizados, enviar invitaciones por WhatsApp y llevar el control de envíos.
+        Panel privado para copiar enlaces personalizados, enviar invitaciones por WhatsApp y ver en tiempo real quién ya confirmó su asistencia.
       </p>
     </header>
 
     <div class="notice-box">
-      <strong>Nota importante:</strong> Esta Paagina es solo para uso del organizador.
-      Para publicar la invitación web. Cuando ya tengas tu enlace publicado pégalo abajo y todos los enlaces se actualizarán al instante.
+      <strong>Nota importante:</strong> Esta página es solo para uso del organizador. Cuando tengas tu enlace publicado pégalo abajo y todos los enlaces se actualizarán al instante. Las confirmaciones se guardan de forma privada en Firebase Firestore y solo pueden consultarse iniciando sesión con tu clave de organizador.
     </div>
+
+    <section class="sync-card" aria-label="Acceso privado a confirmaciones en tiempo real">
+      <div class="sync-header">
+        <h2 class="sync-title">Confirmaciones en tiempo real</h2>
+        <span id="sync-status" class="sync-status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-status-text">Bloqueado (inicia sesión)</span>
+        </span>
+      </div>
+
+      <form id="auth-login-form" class="auth-form" autocomplete="on">
+        <div>
+          <label for="auth-email">Correo de organizador</label>
+          <input type="email" id="auth-email" value="rulu2325x@gmail.com" autocomplete="username" required />
+        </div>
+        <div>
+          <label for="auth-password">PIN / Contraseña privada</label>
+          <input type="password" id="auth-password" placeholder="Ingresa tu contraseña privada" autocomplete="current-password" required />
+        </div>
+        <button type="submit" id="btn-auth-login" class="btn btn-gold">Desbloquear confirmados</button>
+      </form>
+
+      <div id="auth-signed-in-bar" class="auth-signed-in-bar" hidden>
+        <p class="auth-hint" style="margin:0;">
+          Sesión activa: <strong id="auth-user-email" style="color:#fff;"></strong> · La tabla se actualiza automáticamente cuando un invitado confirma desde su celular.
+        </p>
+        <button type="button" id="btn-auth-logout" class="btn btn-sm">Cerrar sesión</button>
+      </div>
+
+      <p id="auth-error" class="auth-error" hidden></p>
+      <p id="auth-help-hint" class="auth-hint">
+        Los invitados confirman desde la invitación sin necesidad de clave. Solo tú necesitas ingresar tu contraseña para leer sus confirmaciones y dedicatorias.
+      </p>
+    </section>
 
     <div class="stats-grid" id="stats-grid"></div>
 
@@ -396,9 +506,11 @@
         </div>
         <div class="filter-pills" role="group" aria-label="Filtros de invitados">
           <button type="button" class="pill-btn active" data-filter="ALL">Todos</button>
+          <button type="button" class="pill-btn pill-confirmed" data-filter="CONFIRMED">Confirmados</button>
+          <button type="button" class="pill-btn" data-filter="UNCONFIRMED">Sin confirmar</button>
           <button type="button" class="pill-btn" data-filter="FAMILIA">Familia</button>
           <button type="button" class="pill-btn" data-filter="PERSONAL">Personal</button>
-          <button type="button" class="pill-btn" data-filter="PENDING">Pendientes</button>
+          <button type="button" class="pill-btn" data-filter="PENDING">Envío pendiente</button>
           <button type="button" class="pill-btn" data-filter="SENT">Enviados</button>
         </div>
       </div>
@@ -414,21 +526,68 @@
             <th>Pases</th>
             <th>Enlace Personalizado</th>
             <th>Acciones para WhatsApp</th>
-            <th>Estado</th>
+            <th>Envío</th>
+            <th>Confirmación</th>
           </tr>
         </thead>
         <tbody id="guests-tbody"></tbody>
       </table>
       <div id="empty-state" class="empty-state" hidden>No se encontraron invitados con ese filtro.</div>
     </div>
+
+    <section id="generic-confirmations-section" class="generic-section" hidden>
+      <h2>Confirmaciones sin pase asignado</h2>
+      <p>Personas que confirmaron abriendo el enlace general (sin <code>?p=</code> personalizado).</p>
+      <div class="table-wrap">
+        <table class="generic-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Dedicatoria</th>
+              <th>Fecha y hora</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="generic-tbody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="invitados.js"></script>
-  <script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+    import {
+      getAuth,
+      setPersistence,
+      browserLocalPersistence,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      deleteDoc,
+      doc
+    } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
     (function () {
       'use strict';
+
+      const FIREBASE_CONFIG = {
+        apiKey: 'AIzaSyAsz4BB-kWPLyWa6NTAavIkbymPDOYHBFE',
+        authDomain: 'xv-jesus-david-2027.firebaseapp.com',
+        projectId: 'xv-jesus-david-2027',
+        storageBucket: 'xv-jesus-david-2027.firebasestorage.app',
+        messagingSenderId: '918875665413',
+        appId: '1:918875665413:web:b7b13e6bedd4be7493586c'
+      };
 
       const STORAGE_BASE_URL = 'xv_jd_base_url';
       const STORAGE_TEMPLATE = 'xv_jd_wa_template';
@@ -454,8 +613,63 @@
       const toastEl = document.getElementById('toast');
       const filterBtns = Array.from(document.querySelectorAll('.pill-btn[data-filter]'));
 
+      const syncStatusEl = document.getElementById('sync-status');
+      const syncStatusText = document.getElementById('sync-status-text');
+      const authLoginForm = document.getElementById('auth-login-form');
+      const authEmailInput = document.getElementById('auth-email');
+      const authPasswordInput = document.getElementById('auth-password');
+      const btnAuthLogin = document.getElementById('btn-auth-login');
+      const authSignedInBar = document.getElementById('auth-signed-in-bar');
+      const authUserEmailEl = document.getElementById('auth-user-email');
+      const btnAuthLogout = document.getElementById('btn-auth-logout');
+      const authErrorEl = document.getElementById('auth-error');
+      const authHelpHint = document.getElementById('auth-help-hint');
+      const genericSection = document.getElementById('generic-confirmations-section');
+      const genericTbody = document.getElementById('generic-tbody');
+
       let activeFilter = 'ALL';
       let toastTimer = null;
+      let isSignedIn = false;
+      let unsubscribeConfirmaciones = null;
+      let confirmedByCode = {};
+      let genericConfirmations = [];
+
+      const firebaseApp = initializeApp(FIREBASE_CONFIG);
+      const auth = getAuth(firebaseApp);
+      const db = getFirestore(firebaseApp);
+
+      setPersistence(auth, browserLocalPersistence).catch(() => {
+        // Fallback silently if browser blocks local persistence
+      });
+
+      function setSyncStatus(mode, text) {
+        syncStatusEl.classList.remove('is-live', 'is-error');
+        if (mode === 'live') syncStatusEl.classList.add('is-live');
+        if (mode === 'error') syncStatusEl.classList.add('is-error');
+        syncStatusText.textContent = text;
+      }
+
+      function showAuthError(msg) {
+        if (!msg) {
+          authErrorEl.hidden = true;
+          authErrorEl.textContent = '';
+          return;
+        }
+        authErrorEl.hidden = false;
+        authErrorEl.textContent = msg;
+      }
+
+      function formatConfirmDate(ts) {
+        if (!ts) return 'Fecha pendiente';
+        const d = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+        if (Number.isNaN(d.getTime())) return 'Fecha pendiente';
+        return new Intl.DateTimeFormat('es-MX', {
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(d);
+      }
 
       function defaultBaseUrl() {
         const saved = localStorage.getItem(STORAGE_BASE_URL);
@@ -463,7 +677,7 @@
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
           return window.location.href.replace(/[^/]*$/, '');
         }
-        return 'https://TU-SITIO-AQUI.com/';
+        return 'https://rml-jedamx.github.io/XV-DAVID/';
       }
 
       function loadSentMap() {
@@ -474,8 +688,7 @@
         }
       }
 
-      let sentMap = loadSentMap();
-
+      const sentMap = loadSentMap();
       baseUrlInput.value = defaultBaseUrl();
       templateInput.value = localStorage.getItem(STORAGE_TEMPLATE) || DEFAULT_TEMPLATE;
 
@@ -483,11 +696,11 @@
         toastEl.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
       }
 
       function cleanBaseUrl(url) {
-        const raw = String(url || '').trim() || 'https://TU-SITIO-AQUI.com/';
+        const raw = String(url || '').trim() || 'https://rml-jedamx.github.io/XV-DAVID/';
         const withoutQuery = raw.split('?')[0].split('#')[0];
         if (/\.html?$/i.test(withoutQuery)) return withoutQuery;
         return withoutQuery.endsWith('/') ? withoutQuery : withoutQuery + '/';
@@ -532,6 +745,9 @@
         const totalFamilias = guests.filter((g) => g.tipo === 'FAMILIA').length;
         const totalPersonal = guests.filter((g) => g.tipo === 'PERSONAL').length;
         const totalEnviados = guests.filter((g) => Boolean(sentMap[g.codigo])).length;
+        const confirmedGuests = guests.filter((g) => Boolean(confirmedByCode[g.codigo.toLowerCase()]));
+        const totalConfirmados = confirmedGuests.length;
+        const pasesConfirmados = confirmedGuests.reduce((acc, g) => acc + g.pases, 0);
 
         statsGrid.innerHTML = '';
         const cards = [
@@ -539,11 +755,13 @@
           { value: totalPases, label: 'Pases Totales' },
           { value: totalFamilias, label: 'Familias' },
           { value: totalPersonal, label: 'Personales' },
-          { value: totalEnviados + ' / ' + totalInv, label: 'Enviados' }
+          { value: totalEnviados + ' / ' + totalInv, label: 'Enviados' },
+          { value: isSignedIn ? `${totalConfirmados} / ${totalInv}` : '🔒', label: 'Confirmados', confirmed: true },
+          { value: isSignedIn ? `${pasesConfirmados} / ${totalPases}` : '🔒', label: 'Pases Confirmados', confirmed: true }
         ];
         cards.forEach((c) => {
           const card = document.createElement('div');
-          card.className = 'stat-card';
+          card.className = 'stat-card' + (c.confirmed ? ' is-confirmed-stat' : '');
           const val = document.createElement('div');
           val.className = 'stat-value';
           val.textContent = String(c.value);
@@ -556,20 +774,70 @@
         });
       }
 
+      async function removeConfirmationDocs(docIds, label) {
+        if (!docIds || docIds.length === 0) return;
+        if (!confirm(`¿Deseas quitar la confirmación de "${label}"? Esto eliminará el registro de Firestore.`)) return;
+        try {
+          await Promise.all(docIds.map((id) => deleteDoc(doc(db, 'confirmaciones', id))));
+          showToast(`Confirmación eliminada (${label})`);
+        } catch (err) {
+          showToast('No se pudo eliminar la confirmación');
+        }
+      }
+
+      function renderGenericConfirmations() {
+        if (!isSignedIn || genericConfirmations.length === 0) {
+          genericSection.hidden = true;
+          genericTbody.innerHTML = '';
+          return;
+        }
+        genericSection.hidden = false;
+        genericTbody.innerHTML = '';
+        genericConfirmations.forEach((item) => {
+          const tr = document.createElement('tr');
+          tr.className = 'is-confirmed';
+
+          const tdName = document.createElement('td');
+          tdName.className = 'guest-title';
+          tdName.textContent = item.nombre || 'Invitado Especial';
+
+          const tdNote = document.createElement('td');
+          tdNote.textContent = item.dedicatoria || '—';
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'confirm-meta';
+          tdDate.textContent = formatConfirmDate(item.creadoEn);
+
+          const tdAct = document.createElement('td');
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn btn-xs btn-danger-ghost';
+          btnDel.textContent = 'Quitar';
+          btnDel.addEventListener('click', () => removeConfirmationDocs([item.docId], item.nombre || 'Invitado Especial'));
+          tdAct.appendChild(btnDel);
+
+          tr.append(tdName, tdNote, tdDate, tdAct);
+          genericTbody.appendChild(tr);
+        });
+      }
+
       function renderTable() {
-        const query = searchInput.value.trim().toLowerCase();
+        const queryText = searchInput.value.trim().toLowerCase();
         const filtered = guests.filter((g) => {
           const isSent = Boolean(sentMap[g.codigo]);
+          const isConfirmed = Boolean(confirmedByCode[g.codigo.toLowerCase()]);
           if (activeFilter === 'FAMILIA' && g.tipo !== 'FAMILIA') return false;
           if (activeFilter === 'PERSONAL' && g.tipo !== 'PERSONAL') return false;
           if (activeFilter === 'SENT' && !isSent) return false;
           if (activeFilter === 'PENDING' && isSent) return false;
-          if (!query) return true;
+          if (activeFilter === 'CONFIRMED' && !isConfirmed) return false;
+          if (activeFilter === 'UNCONFIRMED' && isConfirmed) return false;
+          if (!queryText) return true;
           return (
-            String(g.id) === query ||
-            g.titulo.toLowerCase().includes(query) ||
-            g.nombreOriginal.toLowerCase().includes(query) ||
-            g.codigo.toLowerCase().includes(query)
+            String(g.id) === queryText ||
+            g.titulo.toLowerCase().includes(queryText) ||
+            g.nombreOriginal.toLowerCase().includes(queryText) ||
+            g.codigo.toLowerCase().includes(queryText)
           );
         });
 
@@ -578,25 +846,25 @@
 
         filtered.forEach((g) => {
           const isSent = Boolean(sentMap[g.codigo]);
+          const conf = confirmedByCode[g.codigo.toLowerCase()] || null;
+          const isConfirmed = Boolean(conf);
           const inviteUrl = buildInviteLink(g);
           const waMessage = buildWhatsAppMessage(g);
 
           const tr = document.createElement('tr');
-          if (isSent) tr.classList.add('is-sent');
+          if (isConfirmed) tr.classList.add('is-confirmed');
+          else if (isSent) tr.classList.add('is-sent');
 
-          // ID
           const tdId = document.createElement('td');
           tdId.textContent = '#' + g.id;
           tdId.style.fontWeight = '700';
 
-          // Tipo
           const tdType = document.createElement('td');
           const badge = document.createElement('span');
           badge.className = 'badge ' + (g.tipo === 'FAMILIA' ? 'badge-familia' : 'badge-personal');
           badge.textContent = g.tipo;
           tdType.appendChild(badge);
 
-          // Invitado
           const tdName = document.createElement('td');
           const titleDiv = document.createElement('div');
           titleDiv.className = 'guest-title';
@@ -604,24 +872,20 @@
           const rawDiv = document.createElement('div');
           rawDiv.className = 'guest-raw';
           rawDiv.textContent = g.nombreOriginal;
-          tdName.appendChild(titleDiv);
-          tdName.appendChild(rawDiv);
+          tdName.append(titleDiv, rawDiv);
 
-          // Pases
           const tdPasses = document.createElement('td');
           const passesSpan = document.createElement('span');
           passesSpan.className = 'passes-badge';
           passesSpan.textContent = g.etiquetaPases;
           tdPasses.appendChild(passesSpan);
 
-          // Link
           const tdLink = document.createElement('td');
           const codeEl = document.createElement('code');
           codeEl.className = 'link-code';
           codeEl.textContent = inviteUrl;
           tdLink.appendChild(codeEl);
 
-          // Actions
           const tdActions = document.createElement('td');
           const actionsWrap = document.createElement('div');
           actionsWrap.className = 'actions-cell';
@@ -630,13 +894,13 @@
           btnCopyLink.type = 'button';
           btnCopyLink.className = 'btn btn-sm';
           btnCopyLink.textContent = 'Copiar enlace';
-          btnCopyLink.addEventListener('click', () => copyToClipboard(inviteUrl, 'Enlace copiado (' + g.titulo + ')'));
+          btnCopyLink.addEventListener('click', () => copyToClipboard(inviteUrl, `Enlace copiado (${g.titulo})`));
 
           const btnCopyMsg = document.createElement('button');
           btnCopyMsg.type = 'button';
           btnCopyMsg.className = 'btn btn-sm btn-gold';
           btnCopyMsg.textContent = 'Copiar mensaje';
-          btnCopyMsg.addEventListener('click', () => copyToClipboard(waMessage, 'Mensaje WhatsApp copiado (' + g.titulo + ')'));
+          btnCopyMsg.addEventListener('click', () => copyToClipboard(waMessage, `Mensaje WhatsApp copiado (${g.titulo})`));
 
           const btnSendInvite = document.createElement('button');
           btnSendInvite.type = 'button';
@@ -646,10 +910,8 @@
             const msg = buildWhatsAppMessage(g);
             const targetUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
             const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
-            if (!opened) {
-              window.location.href = targetUrl;
-            }
-            showToast('Abriendo WhatsApp (' + g.titulo + ')');
+            if (!opened) window.location.href = targetUrl;
+            showToast(`Abriendo WhatsApp (${g.titulo})`);
           });
 
           const btnPreview = document.createElement('a');
@@ -659,13 +921,9 @@
           btnPreview.rel = 'noopener noreferrer';
           btnPreview.textContent = 'Probar pase';
 
-          actionsWrap.appendChild(btnCopyLink);
-          actionsWrap.appendChild(btnCopyMsg);
-          actionsWrap.appendChild(btnSendInvite);
-          actionsWrap.appendChild(btnPreview);
+          actionsWrap.append(btnCopyLink, btnCopyMsg, btnSendInvite, btnPreview);
           tdActions.appendChild(actionsWrap);
 
-          // Sent checkbox
           const tdSent = document.createElement('td');
           const sentLabel = document.createElement('label');
           sentLabel.className = 'sent-toggle';
@@ -680,23 +938,57 @@
           });
           const txt = document.createElement('span');
           txt.textContent = isSent ? 'Enviado' : 'Pendiente';
-          sentLabel.appendChild(chk);
-          sentLabel.appendChild(txt);
+          sentLabel.append(chk, txt);
           tdSent.appendChild(sentLabel);
 
-          tr.appendChild(tdId);
-          tr.appendChild(tdType);
-          tr.appendChild(tdName);
-          tr.appendChild(tdPasses);
-          tr.appendChild(tdLink);
-          tr.appendChild(tdActions);
-          tr.appendChild(tdSent);
+          const tdConfirm = document.createElement('td');
+          const confWrap = document.createElement('div');
+          confWrap.className = 'confirm-cell';
+          if (!isSignedIn) {
+            const lockedBadge = document.createElement('span');
+            lockedBadge.className = 'badge badge-unconfirmed';
+            lockedBadge.textContent = 'Inicia sesión';
+            confWrap.appendChild(lockedBadge);
+          } else if (isConfirmed) {
+            const okBadge = document.createElement('span');
+            okBadge.className = 'badge badge-confirmed';
+            okBadge.textContent = '✓ Confirmado';
+            confWrap.appendChild(okBadge);
+
+            const meta = document.createElement('div');
+            meta.className = 'confirm-meta';
+            meta.textContent = formatConfirmDate(conf.creadoEn) + (conf.count > 1 ? ` · ${conf.count} envíos` : '');
+            confWrap.appendChild(meta);
+
+            if (conf.dedicatoria) {
+              const noteEl = document.createElement('div');
+              noteEl.className = 'confirm-note';
+              noteEl.textContent = conf.dedicatoria;
+              confWrap.appendChild(noteEl);
+            }
+
+            const btnRemove = document.createElement('button');
+            btnRemove.type = 'button';
+            btnRemove.className = 'btn btn-xs btn-danger-ghost';
+            btnRemove.textContent = 'Quitar';
+            btnRemove.addEventListener('click', () => removeConfirmationDocs(conf.docIds, g.titulo));
+            confWrap.appendChild(btnRemove);
+          } else {
+            const pendBadge = document.createElement('span');
+            pendBadge.className = 'badge badge-unconfirmed';
+            pendBadge.textContent = 'Sin confirmar';
+            confWrap.appendChild(pendBadge);
+          }
+          tdConfirm.appendChild(confWrap);
+
+          tr.append(tdId, tdType, tdName, tdPasses, tdLink, tdActions, tdSent, tdConfirm);
           tbody.appendChild(tr);
         });
       }
 
-      function escapeCsv(val) {
-        const s = String(val == null ? '' : val);
+      function escapeCsvSafe(val) {
+        let s = String(val == null ? '' : val);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
         return '"' + s.replace(/"/g, '""') + '"';
       }
 
@@ -708,11 +1000,15 @@
           'Texto en Pase',
           'Pases',
           'Codigo',
+          'Confirmado',
+          'Fecha Confirmacion',
+          'Dedicatoria',
           'Enlace Personalizado',
           'Mensaje listo para WhatsApp'
         ];
-        const rows = [headers.map(escapeCsv).join(',')];
+        const rows = [headers.map(escapeCsvSafe).join(',')];
         guests.forEach((g) => {
+          const conf = confirmedByCode[g.codigo.toLowerCase()] || null;
           rows.push([
             g.id,
             g.tipo,
@@ -720,9 +1016,12 @@
             g.titulo,
             g.pases,
             g.codigo,
+            conf ? 'SI' : (isSignedIn ? 'NO' : 'SIN_SESION'),
+            conf ? formatConfirmDate(conf.creadoEn) : '',
+            conf ? (conf.dedicatoria || '') : '',
             buildInviteLink(g),
             buildWhatsAppMessage(g)
-          ].map(escapeCsv).join(','));
+          ].map(escapeCsvSafe).join(','));
         });
         const csvContent = '\ufeff' + rows.join('\r\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -734,7 +1033,126 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('CSV descargado con tu URL actual');
+        showToast('CSV descargado con tu URL y confirmaciones');
+      });
+
+      function stopConfirmationsListener() {
+        if (typeof unsubscribeConfirmaciones === 'function') {
+          unsubscribeConfirmaciones();
+          unsubscribeConfirmaciones = null;
+        }
+        confirmedByCode = {};
+        genericConfirmations = [];
+      }
+
+      function startConfirmationsListener() {
+        stopConfirmationsListener();
+        setSyncStatus('idle', 'Conectando...');
+        const q = query(collection(db, 'confirmaciones'), orderBy('creadoEn', 'desc'));
+        unsubscribeConfirmaciones = onSnapshot(
+          q,
+          (snapshot) => {
+            const byCode = {};
+            const generics = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              const codigo = String(data.codigo || '').trim().toLowerCase();
+              if (!codigo || codigo === 'sin-pase' || data.tipo === 'GENERICO') {
+                generics.push({
+                  docId: docSnap.id,
+                  nombre: data.nombre || 'Invitado Especial',
+                  dedicatoria: data.dedicatoria || '',
+                  creadoEn: data.creadoEn || null
+                });
+                return;
+              }
+              if (!byCode[codigo]) {
+                byCode[codigo] = {
+                  docIds: [docSnap.id],
+                  creadoEn: data.creadoEn || null,
+                  dedicatoria: data.dedicatoria || '',
+                  count: 1
+                };
+              } else {
+                byCode[codigo].docIds.push(docSnap.id);
+                byCode[codigo].count += 1;
+                if (!byCode[codigo].dedicatoria && data.dedicatoria) {
+                  byCode[codigo].dedicatoria = data.dedicatoria;
+                }
+              }
+            });
+            confirmedByCode = byCode;
+            genericConfirmations = generics;
+            setSyncStatus('live', 'En vivo · Sincronizado');
+            showAuthError('');
+            renderStats();
+            renderTable();
+            renderGenericConfirmations();
+          },
+          (err) => {
+            const code = err && err.code ? err.code : '';
+            setSyncStatus('error', 'Sin acceso');
+            if (code === 'permission-denied') {
+              showAuthError('Esta cuenta no tiene permiso para leer confirmaciones. Inicia sesión con rulu2325x@gmail.com.');
+            } else {
+              showAuthError('Error al sincronizar confirmaciones: ' + (err.message || code));
+            }
+          }
+        );
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          isSignedIn = true;
+          authLoginForm.hidden = true;
+          authSignedInBar.hidden = false;
+          authHelpHint.hidden = true;
+          authUserEmailEl.textContent = user.email || '';
+          showAuthError('');
+          startConfirmationsListener();
+        } else {
+          isSignedIn = false;
+          stopConfirmationsListener();
+          authLoginForm.hidden = false;
+          authSignedInBar.hidden = true;
+          authHelpHint.hidden = false;
+          setSyncStatus('idle', 'Bloqueado (inicia sesión)');
+          renderStats();
+          renderTable();
+          renderGenericConfirmations();
+        }
+      });
+
+      authLoginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = authEmailInput.value.trim();
+        const pass = authPasswordInput.value;
+        if (!email || !pass) return;
+        showAuthError('');
+        btnAuthLogin.disabled = true;
+        btnAuthLogin.textContent = 'Verificando...';
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+          authPasswordInput.value = '';
+          showToast('Panel desbloqueado · Escuchando en tiempo real');
+        } catch (err) {
+          const code = err && err.code ? err.code : '';
+          if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+            showAuthError('Correo o contraseña incorrectos. Verifica que la cuenta exista en Firebase Authentication.');
+          } else if (code === 'auth/too-many-requests') {
+            showAuthError('Demasiados intentos. Espera un momento e intenta de nuevo.');
+          } else {
+            showAuthError('No se pudo iniciar sesión (' + (code || err.message) + ').');
+          }
+        } finally {
+          btnAuthLogin.disabled = false;
+          btnAuthLogin.textContent = 'Desbloquear confirmados';
+        }
+      });
+
+      btnAuthLogout.addEventListener('click', async () => {
+        await signOut(auth);
+        showToast('Sesión cerrada');
       });
 
       baseUrlInput.addEventListener('input', () => {

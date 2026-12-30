@@ -1368,6 +1368,37 @@
       color: #ffffff;
     }
 
+    .rsvp-status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: rgba(45, 118, 72, 0.28);
+      border: 1px solid rgba(99, 212, 140, 0.55);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #e7ffef;
+    }
+
+    .rsvp-status-pill[hidden] {
+      display: none;
+    }
+
+    .rsvp-text-input {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(229, 193, 104, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
     .rsvp-label {
       display: block;
       font-size: 0.8rem;
@@ -1458,6 +1489,12 @@
     .btn-rsvp-submit:hover {
       transform: translateY(-2px);
       filter: brightness(1.05);
+    }
+
+    .btn-rsvp-submit:disabled {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none;
     }
 
     .rsvp-feedback {
@@ -2377,12 +2414,17 @@
 
         <form id="whatsapp-rsvp-form" novalidate>
           <div id="rsvp-active-guest" class="rsvp-active-guest" hidden></div>
+          <div id="rsvp-confirmed-pill" class="rsvp-status-pill" hidden></div>
+          <div id="rsvp-generic-name-wrap" hidden>
+            <label class="rsvp-label" for="nombre-invitado-generico">Tu nombre o familia (opcional):</label>
+            <input id="nombre-invitado-generico" type="text" class="rsvp-text-input" maxlength="120" placeholder="Ej. Familia Pérez o Juan Gómez" autocomplete="name" />
+          </div>
           <div>
             <label class="rsvp-label" for="dedicatoria-whatsapp">Escribe una dedicatoria para Jesús David:</label>
-            <textarea id="dedicatoria-whatsapp" class="rsvp-textarea" placeholder="¡Muchas felicidades en tus XV años! Nos vemos en la celebración..."></textarea>
+            <textarea id="dedicatoria-whatsapp" class="rsvp-textarea" maxlength="1000" placeholder="¡Muchas felicidades en tus XV años! Nos vemos en la celebración..."></textarea>
           </div>
 
-          <button type="submit" class="btn-rsvp-submit">Enviar Confirmación</button>
+          <button type="submit" id="rsvp-submit-btn" class="btn-rsvp-submit">Enviar Confirmación</button>
           <div id="whatsapp-rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -3434,13 +3476,184 @@
 
       const whatsappForm = document.getElementById('whatsapp-rsvp-form');
       const whatsappFeedback = document.getElementById('whatsapp-rsvp-feedback');
+      const rsvpConfirmedPill = document.getElementById('rsvp-confirmed-pill');
+      const rsvpGenericNameWrap = document.getElementById('rsvp-generic-name-wrap');
+      const rsvpGenericNameInput = document.getElementById('nombre-invitado-generico');
+      const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+
+      const FIREBASE_PROJECT_ID = 'xv-jesus-david-2027';
+      const FIRESTORE_COMMIT_URL = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`;
+      const RSVP_PENDING_QUEUE_KEY = 'xv_jd_rsvp_pending_queue_v1';
+      const RSVP_CONFIRMED_KEY_PREFIX = 'xv_jd_rsvp_confirmed_v1_';
+
+      const activeGuestCode = activeGuest
+        ? String(activeGuest.codigo || '').toLowerCase().replace(/[^a-z0-9-]/g, '')
+        : 'sin-pase';
+
+      if (!activeGuest && rsvpGenericNameWrap) {
+        rsvpGenericNameWrap.hidden = false;
+      }
+
+      function safeReadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota or privacy-mode errors
+        }
+      }
+
+      function generateFirestoreDocId() {
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let id = '';
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const bytes = new Uint8Array(24);
+          window.crypto.getRandomValues(bytes);
+          for (let i = 0; i < bytes.length; i += 1) {
+            id += alphabet[bytes[i] % alphabet.length];
+          }
+          return id;
+        }
+        for (let i = 0; i < 24; i += 1) {
+          id += alphabet[Math.floor(Math.random() * alphabet.length)];
+        }
+        return id;
+      }
+
+      function renderConfirmedState(info) {
+        if (!rsvpConfirmedPill || !info) return;
+        rsvpConfirmedPill.hidden = false;
+        rsvpConfirmedPill.textContent = info.synced
+          ? '✓ Confirmación registrada en la lista. Puedes volver a enviar o actualizar tu dedicatoria por WhatsApp.'
+          : '✓ Confirmación guardada localmente. Se sincronizará con la lista en cuanto tengas señal.';
+      }
+
+      const previousConfirmed = safeReadJson(RSVP_CONFIRMED_KEY_PREFIX + activeGuestCode, null);
+      if (previousConfirmed && activeGuest) {
+        renderConfirmedState(previousConfirmed);
+      }
+
+      function buildFirestoreCommitBody(entry) {
+        const docName = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/confirmaciones/${entry.docId}`;
+        return {
+          writes: [
+            {
+              update: {
+                name: docName,
+                fields: {
+                  codigo: { stringValue: entry.codigo },
+                  invitadoId: { integerValue: String(entry.invitadoId) },
+                  nombre: { stringValue: entry.nombre },
+                  tipo: { stringValue: entry.tipo },
+                  pases: { integerValue: String(entry.pases) },
+                  dedicatoria: { stringValue: entry.dedicatoria },
+                  estado: { stringValue: 'confirmado' },
+                  origen: { stringValue: 'invitacion_web' }
+                }
+              },
+              currentDocument: { exists: false },
+              updateTransforms: [
+                { fieldPath: 'creadoEn', setToServerValue: 'REQUEST_TIME' }
+              ]
+            }
+          ]
+        };
+      }
+
+      function removeFromPendingQueue(docId) {
+        const queue = safeReadJson(RSVP_PENDING_QUEUE_KEY, []);
+        if (!Array.isArray(queue) || queue.length === 0) return;
+        const next = queue.filter((item) => item && item.docId !== docId);
+        safeWriteJson(RSVP_PENDING_QUEUE_KEY, next);
+      }
+
+      function enqueuePendingRsvp(entry) {
+        const queue = safeReadJson(RSVP_PENDING_QUEUE_KEY, []);
+        const list = Array.isArray(queue) ? queue.filter((item) => item && item.docId !== entry.docId) : [];
+        list.push(entry);
+        // Keep only the most recent 10 entries in local queue
+        safeWriteJson(RSVP_PENDING_QUEUE_KEY, list.slice(-10));
+      }
+
+      async function sendRsvpToFirestore(entry) {
+        try {
+          const res = await fetch(FIRESTORE_COMMIT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(buildFirestoreCommitBody(entry)),
+            keepalive: true
+          });
+          if (res.ok) {
+            removeFromPendingQueue(entry.docId);
+            const record = { synced: true, at: new Date().toISOString(), docId: entry.docId };
+            safeWriteJson(RSVP_CONFIRMED_KEY_PREFIX + entry.codigo, record);
+            return { ok: true, status: res.status };
+          }
+          // Duplicate docId on retry (409) means it was already saved
+          if (res.status === 409) {
+            removeFromPendingQueue(entry.docId);
+            safeWriteJson(RSVP_CONFIRMED_KEY_PREFIX + entry.codigo, { synced: true, at: new Date().toISOString(), docId: entry.docId });
+            return { ok: true, status: res.status };
+          }
+          // Non-retryable client validation errors (400/403) should not loop forever
+          if (res.status === 400 || res.status === 403) {
+            removeFromPendingQueue(entry.docId);
+            return { ok: false, permanent: true, status: res.status };
+          }
+          return { ok: false, status: res.status };
+        } catch (err) {
+          return { ok: false, networkError: true };
+        }
+      }
+
+      async function flushPendingRsvps() {
+        const queue = safeReadJson(RSVP_PENDING_QUEUE_KEY, []);
+        if (!Array.isArray(queue) || queue.length === 0) return;
+        for (const item of queue.slice()) {
+          if (!item || !item.docId || !item.codigo) {
+            if (item && item.docId) removeFromPendingQueue(item.docId);
+            continue;
+          }
+          const result = await sendRsvpToFirestore(item);
+          if (result.ok && item.codigo === activeGuestCode) {
+            renderConfirmedState({ synced: true });
+          }
+        }
+      }
+
+      window.addEventListener('online', () => {
+        flushPendingRsvps();
+      });
+      setTimeout(() => {
+        flushPendingRsvps();
+      }, 1200);
+
+      let lastSubmitAt = 0;
 
       if (whatsappForm) {
-        whatsappForm.addEventListener('submit', (e) => {
+        whatsappForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          const now = Date.now();
+          if (now - lastSubmitAt < 1200) return;
+          lastSubmitAt = now;
+
           const noteInput = document.getElementById('dedicatoria-whatsapp');
-          const note = noteInput ? noteInput.value.trim() : '';
-          let introMessage = '¡Hola! Confirmo mi asistencia a los XV años de Jesús David.';
+          const note = noteInput ? noteInput.value.trim().slice(0, 1000) : '';
+          const typedName = !activeGuest && rsvpGenericNameInput
+            ? rsvpGenericNameInput.value.trim().slice(0, 120)
+            : '';
+
+          let introMessage = typedName
+            ? `¡Hola! Soy *${typedName}* y confirmo mi asistencia a los XV años de Jesús David.`
+            : '¡Hola! Confirmo mi asistencia a los XV años de Jesús David.';
           if (activeGuest) {
             if (activeGuest.pases === 1 && activeGuest.tipo === 'PERSONAL') {
               introMessage = `¡Hola! Soy *${activeGuest.titulo}* (${activeGuest.etiquetaPases} · Pase #${activeGuest.id}) y confirmo mi asistencia a los XV años de Jesús David.`;
@@ -3453,16 +3666,79 @@
             : `${introMessage}\n\n¡Nos vemos en la celebración!`;
           const waUrl = `https://wa.me/527751288341?text=${encodeURIComponent(message)}`;
 
-          const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-          if (!opened) {
-            window.location.href = waUrl;
+          const entry = {
+            docId: generateFirestoreDocId(),
+            codigo: activeGuestCode || 'sin-pase',
+            invitadoId: activeGuest ? Math.min(9999, Math.max(1, Math.floor(Number(activeGuest.id) || 1))) : 0,
+            nombre: (activeGuest ? activeGuest.titulo : (typedName || 'Invitado Especial')).slice(0, 120) || 'Invitado Especial',
+            tipo: activeGuest ? (activeGuest.tipo === 'FAMILIA' ? 'FAMILIA' : 'PERSONAL') : 'GENERICO',
+            pases: activeGuest ? Math.min(50, Math.max(1, Math.floor(Number(activeGuest.pases) || 1))) : 1,
+            dedicatoria: note
+          };
+
+          enqueuePendingRsvp(entry);
+          safeWriteJson(RSVP_CONFIRMED_KEY_PREFIX + entry.codigo, {
+            synced: false,
+            at: new Date().toISOString(),
+            docId: entry.docId
+          });
+
+          if (rsvpSubmitBtn) {
+            rsvpSubmitBtn.disabled = true;
+            setTimeout(() => {
+              rsvpSubmitBtn.disabled = false;
+            }, 1500);
           }
+
+          // Start Firestore write immediately with keepalive: true
+          const savePromise = sendRsvpToFirestore(entry);
+
+          // Open WhatsApp synchronously to preserve the mobile user gesture
+          const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
 
           if (whatsappFeedback) {
             whatsappFeedback.className = 'rsvp-feedback success';
-            whatsappFeedback.textContent = 'Abriendo WhatsApp para enviar tu confirmación.';
+            whatsappFeedback.textContent = 'Registrando tu confirmación y abriendo WhatsApp...';
           }
           showToast('Abriendo WhatsApp...');
+
+          if (!opened) {
+            // Popup was blocked: give Firestore up to 1.2s before navigating away
+            const result = await Promise.race([
+              savePromise,
+              new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 1200))
+            ]);
+            if (result && result.ok) {
+              renderConfirmedState({ synced: true });
+              if (whatsappFeedback) {
+                whatsappFeedback.textContent = '¡Confirmación registrada! Abriendo WhatsApp...';
+              }
+            } else {
+              renderConfirmedState({ synced: false });
+            }
+            window.location.href = waUrl;
+            return;
+          }
+
+          const result = await savePromise;
+          if (result && result.ok) {
+            renderConfirmedState({ synced: true });
+            if (whatsappFeedback) {
+              whatsappFeedback.className = 'rsvp-feedback success';
+              whatsappFeedback.textContent = '¡Confirmación registrada en la lista! Continúa en WhatsApp para enviar tu mensaje.';
+            }
+          } else if (result && result.permanent) {
+            if (whatsappFeedback) {
+              whatsappFeedback.className = 'rsvp-feedback success';
+              whatsappFeedback.textContent = 'Abriendo WhatsApp para enviar tu confirmación.';
+            }
+          } else {
+            renderConfirmedState({ synced: false });
+            if (whatsappFeedback) {
+              whatsappFeedback.className = 'rsvp-feedback success';
+              whatsappFeedback.textContent = 'Abriendo WhatsApp... Tu confirmación se sincronizará en cuanto regrese tu conexión.';
+            }
+          }
         });
       }
 

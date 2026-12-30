@@ -127,7 +127,7 @@
 
     .auth-form {
       display: grid;
-      grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) auto;
+      grid-template-columns: minmax(200px, 1fr) auto;
       gap: 0.7rem;
       align-items: end;
     }
@@ -455,26 +455,22 @@
 
       <form id="auth-login-form" class="auth-form" autocomplete="on">
         <div>
-          <label for="auth-email">Correo de organizador</label>
-          <input type="email" id="auth-email" value="rulu2325x@gmail.com" autocomplete="username" required />
-        </div>
-        <div>
           <label for="auth-password">PIN / Contraseña privada</label>
-          <input type="password" id="auth-password" placeholder="Ingresa tu contraseña privada" autocomplete="current-password" required />
+          <input type="password" id="auth-password" placeholder="Ingresa tu PIN privado" autocomplete="current-password" required />
         </div>
         <button type="submit" id="btn-auth-login" class="btn btn-gold">Desbloquear confirmados</button>
       </form>
 
       <div id="auth-signed-in-bar" class="auth-signed-in-bar" hidden>
         <p class="auth-hint" style="margin:0;">
-          Sesión activa: <strong id="auth-user-email" style="color:#fff;"></strong> · La tabla se actualiza automáticamente cuando un invitado confirma desde su celular.
+          <strong style="color:#fff;">Sesión activa</strong> · La tabla se actualiza automáticamente cuando un invitado confirma desde su celular.
         </p>
         <button type="button" id="btn-auth-logout" class="btn btn-sm">Cerrar sesión</button>
       </div>
 
       <p id="auth-error" class="auth-error" hidden></p>
       <p id="auth-help-hint" class="auth-hint">
-        Los invitados confirman desde la invitación sin necesidad de clave. Solo tú necesitas ingresar tu contraseña para leer sus confirmaciones y dedicatorias.
+        Los invitados confirman desde la invitación sin necesidad de clave. Solo tú necesitas ingresar tu PIN para leer sus confirmaciones y dedicatorias.
       </p>
     </section>
 
@@ -615,12 +611,11 @@
 
       const syncStatusEl = document.getElementById('sync-status');
       const syncStatusText = document.getElementById('sync-status-text');
+      const ORGANIZER_EMAIL = 'rulu2325x@gmail.com';
       const authLoginForm = document.getElementById('auth-login-form');
-      const authEmailInput = document.getElementById('auth-email');
       const authPasswordInput = document.getElementById('auth-password');
       const btnAuthLogin = document.getElementById('btn-auth-login');
       const authSignedInBar = document.getElementById('auth-signed-in-bar');
-      const authUserEmailEl = document.getElementById('auth-user-email');
       const btnAuthLogout = document.getElementById('btn-auth-logout');
       const authErrorEl = document.getElementById('auth-error');
       const authHelpHint = document.getElementById('auth-help-hint');
@@ -1093,7 +1088,7 @@
             const code = err && err.code ? err.code : '';
             setSyncStatus('error', 'Sin acceso');
             if (code === 'permission-denied') {
-              showAuthError('Esta cuenta no tiene permiso para leer confirmaciones. Inicia sesión con rulu2325x@gmail.com.');
+              showAuthError('Esta cuenta no tiene permiso para leer confirmaciones.');
             } else {
               showAuthError('Error al sincronizar confirmaciones: ' + (err.message || code));
             }
@@ -1107,7 +1102,6 @@
           authLoginForm.hidden = true;
           authSignedInBar.hidden = false;
           authHelpHint.hidden = true;
-          authUserEmailEl.textContent = user.email || '';
           showAuthError('');
           startConfirmationsListener();
         } else {
@@ -1125,20 +1119,19 @@
 
       authLoginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = authEmailInput.value.trim();
         const pass = authPasswordInput.value;
-        if (!email || !pass) return;
+        if (!pass) return;
         showAuthError('');
         btnAuthLogin.disabled = true;
         btnAuthLogin.textContent = 'Verificando...';
         try {
-          await signInWithEmailAndPassword(auth, email, pass);
+          await signInWithEmailAndPassword(auth, ORGANIZER_EMAIL, pass);
           authPasswordInput.value = '';
           showToast('Panel desbloqueado · Escuchando en tiempo real');
         } catch (err) {
           const code = err && err.code ? err.code : '';
           if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-            showAuthError('Correo o contraseña incorrectos. Verifica que la cuenta exista en Firebase Authentication.');
+            showAuthError('PIN o contraseña incorrectos. Verifica que el usuario exista en Firebase Authentication.');
           } else if (code === 'auth/too-many-requests') {
             showAuthError('Demasiados intentos. Espera un momento e intenta de nuevo.');
           } else {

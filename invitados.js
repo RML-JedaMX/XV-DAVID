@@ -66,7 +66,8 @@
     { id: 55, codigo: '55-pacheco-gayosso',             tipo: 'FAMILIA',  nombreOriginal: 'PACHECO GAYOSSO',              pases: 4 },
     { id: 56, codigo: '56-zoe-campos-morales',          tipo: 'PERSONAL', nombreOriginal: 'ZOE CAMPOS MORALES',           pases: 1 },
     { id: 57, codigo: '57-miguel-salas-y-familia',      tipo: 'FAMILIA',  nombreOriginal: 'MIGUEL SALAS Y FAMILIA',       pases: 4 },
-    { id: 58, codigo: '58-perea-licona',                tipo: 'FAMILIA',  nombreOriginal: 'PEREA LICONA',                 pases: 4 }
+    { id: 58, codigo: '58-perea-licona',                tipo: 'FAMILIA',  nombreOriginal: 'PEREA LICONA',                 pases: 4 },
+    { id: 59, codigo: '59-sergio-guevara-y-familia',    tipo: 'FAMILIA',  nombreOriginal: 'SERGIO GUEVARA Y FAMILIA',     pases: 3 }
   ];
 
   const MINOR_WORDS_ES = new Set(['y', 'e', 'de', 'del', 'la', 'las', 'los']);

@@ -347,7 +347,12 @@
       border-radius: 6px;
     }
 
-    .actions-cell { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .actions-cell {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(118px, max-content));
+      gap: 0.38rem;
+      align-items: center;
+    }
 
     .confirm-cell {
       min-width: 200px;
@@ -408,6 +413,253 @@
     }
 
     .generic-table { min-width: 640px; }
+
+    /* Responsive mobile card layout */
+    @media (max-width: 900px) {
+      body {
+        padding: 1rem 0.7rem 3.5rem;
+      }
+
+      header {
+        margin-bottom: 1rem;
+      }
+
+      .subtitle {
+        font-size: 0.86rem;
+      }
+
+      .notice-box {
+        font-size: 0.82rem;
+        padding: 0.75rem 0.9rem;
+      }
+
+      .sync-card,
+      .controls-panel,
+      .generic-section {
+        padding: 0.95rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      .stat-card {
+        padding: 0.7rem 0.6rem;
+      }
+
+      .stat-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .stat-value {
+        font-size: 1.32rem;
+      }
+
+      .stat-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+      }
+
+      input[type="text"],
+      input[type="url"],
+      input[type="email"],
+      input[type="password"],
+      textarea {
+        font-size: 16px;
+      }
+
+      .url-row .btn,
+      #btn-auth-login {
+        width: 100%;
+      }
+
+      .filter-pills {
+        gap: 0.38rem;
+      }
+
+      .pill-btn {
+        padding: 0.44rem 0.68rem;
+        font-size: 0.78rem;
+      }
+
+      .table-wrap {
+        background: transparent;
+        border: none;
+        overflow-x: visible;
+      }
+
+      .guests-table,
+      .generic-table {
+        min-width: 0;
+        display: block;
+      }
+
+      .guests-table thead,
+      .generic-table thead {
+        display: none;
+      }
+
+      .guests-table tbody,
+      .generic-table tbody {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .guests-table tr {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        grid-template-areas:
+          "id type passes"
+          "name name name"
+          "link link link"
+          "actions actions actions"
+          "sent sent sent"
+          "confirm confirm confirm";
+        gap: 0.55rem 0.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.9rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      }
+
+      .guests-table tr.is-sent {
+        border-color: rgba(216, 179, 98, 0.48);
+        background: linear-gradient(180deg, rgba(216, 179, 98, 0.06), var(--bg-card));
+      }
+
+      .guests-table tr.is-confirmed {
+        border-color: rgba(99, 212, 140, 0.55);
+        background: linear-gradient(180deg, rgba(45, 118, 72, 0.2), var(--bg-card));
+      }
+
+      .guests-table td,
+      .generic-table td {
+        border-bottom: none;
+        padding: 0;
+        display: block;
+      }
+
+      .guests-table .cell-id {
+        grid-area: id;
+        align-self: center;
+        color: var(--gold-light);
+        font-size: 0.92rem;
+      }
+
+      .guests-table .cell-type {
+        grid-area: type;
+        align-self: center;
+      }
+
+      .guests-table .cell-passes {
+        grid-area: passes;
+        align-self: center;
+        justify-self: end;
+      }
+
+      .guests-table .cell-name {
+        grid-area: name;
+        padding-top: 0.1rem;
+      }
+
+      .guests-table .guest-title {
+        font-size: 1.08rem;
+        line-height: 1.25;
+      }
+
+      .guests-table .cell-link {
+        grid-area: link;
+      }
+
+      .guests-table .link-code {
+        max-width: none;
+        width: 100%;
+        font-size: 0.72rem;
+        padding: 0.42rem 0.55rem;
+      }
+
+      .guests-table .cell-actions {
+        grid-area: actions;
+        padding-top: 0.1rem;
+      }
+
+      .guests-table .actions-cell {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+      }
+
+      .guests-table .actions-cell .btn {
+        width: 100%;
+        min-height: 42px;
+        padding: 0.5rem 0.55rem;
+        font-size: 0.8rem;
+      }
+
+      .guests-table .cell-sent {
+        grid-area: sent;
+        border-top: 1px solid rgba(216, 179, 98, 0.16);
+        padding-top: 0.55rem;
+      }
+
+      .guests-table .sent-toggle {
+        font-size: 0.84rem;
+        gap: 0.5rem;
+      }
+
+      .guests-table .sent-toggle input {
+        width: 18px;
+        height: 18px;
+      }
+
+      .guests-table .cell-confirm {
+        grid-area: confirm;
+      }
+
+      .guests-table .confirm-cell {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .guests-table .confirm-note {
+        max-width: none;
+        width: 100%;
+      }
+
+      .generic-table tr {
+        display: grid;
+        gap: 0.4rem;
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(99, 212, 140, 0.35);
+        border-radius: 12px;
+        padding: 0.85rem;
+      }
+
+      .generic-table .g-name {
+        font-size: 1rem;
+      }
+
+      .generic-table .g-note {
+        font-size: 0.86rem;
+        color: #f3e8d6;
+      }
+
+      .generic-table .g-act {
+        padding-top: 0.25rem;
+      }
+
+      .toast {
+        max-width: calc(100vw - 24px);
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .guests-table .actions-cell {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .toast {
       position: fixed;
@@ -513,7 +765,7 @@
     </section>
 
     <div class="table-wrap">
-      <table>
+      <table class="guests-table">
         <thead>
           <tr>
             <th>ID</th>
@@ -793,17 +1045,19 @@
           tr.className = 'is-confirmed';
 
           const tdName = document.createElement('td');
-          tdName.className = 'guest-title';
+          tdName.className = 'guest-title g-name';
           tdName.textContent = item.nombre || 'Invitado Especial';
 
           const tdNote = document.createElement('td');
+          tdNote.className = 'g-note';
           tdNote.textContent = item.dedicatoria || '—';
 
           const tdDate = document.createElement('td');
-          tdDate.className = 'confirm-meta';
+          tdDate.className = 'confirm-meta g-date';
           tdDate.textContent = formatConfirmDate(item.creadoEn);
 
           const tdAct = document.createElement('td');
+          tdAct.className = 'g-act';
           const btnDel = document.createElement('button');
           btnDel.type = 'button';
           btnDel.className = 'btn btn-xs btn-danger-ghost';
@@ -851,16 +1105,19 @@
           else if (isSent) tr.classList.add('is-sent');
 
           const tdId = document.createElement('td');
+          tdId.className = 'cell-id';
           tdId.textContent = '#' + g.id;
           tdId.style.fontWeight = '700';
 
           const tdType = document.createElement('td');
+          tdType.className = 'cell-type';
           const badge = document.createElement('span');
           badge.className = 'badge ' + (g.tipo === 'FAMILIA' ? 'badge-familia' : 'badge-personal');
           badge.textContent = g.tipo;
           tdType.appendChild(badge);
 
           const tdName = document.createElement('td');
+          tdName.className = 'cell-name';
           const titleDiv = document.createElement('div');
           titleDiv.className = 'guest-title';
           titleDiv.textContent = g.titulo;
@@ -870,18 +1127,21 @@
           tdName.append(titleDiv, rawDiv);
 
           const tdPasses = document.createElement('td');
+          tdPasses.className = 'cell-passes';
           const passesSpan = document.createElement('span');
           passesSpan.className = 'passes-badge';
           passesSpan.textContent = g.etiquetaPases;
           tdPasses.appendChild(passesSpan);
 
           const tdLink = document.createElement('td');
+          tdLink.className = 'cell-link';
           const codeEl = document.createElement('code');
           codeEl.className = 'link-code';
           codeEl.textContent = inviteUrl;
           tdLink.appendChild(codeEl);
 
           const tdActions = document.createElement('td');
+          tdActions.className = 'cell-actions';
           const actionsWrap = document.createElement('div');
           actionsWrap.className = 'actions-cell';
 
@@ -920,6 +1180,7 @@
           tdActions.appendChild(actionsWrap);
 
           const tdSent = document.createElement('td');
+          tdSent.className = 'cell-sent';
           const sentLabel = document.createElement('label');
           sentLabel.className = 'sent-toggle';
           const chk = document.createElement('input');
@@ -937,6 +1198,7 @@
           tdSent.appendChild(sentLabel);
 
           const tdConfirm = document.createElement('td');
+          tdConfirm.className = 'cell-confirm';
           const confWrap = document.createElement('div');
           confWrap.className = 'confirm-cell';
           if (!isSignedIn) {

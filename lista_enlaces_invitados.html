@@ -247,7 +247,7 @@
       font-size: 0.92rem;
     }
 
-    textarea { min-height: 82px; resize: vertical; }
+    textarea { min-height: 148px; resize: vertical; }
 
     .filter-row {
       display: flex;
@@ -836,7 +836,7 @@
       };
 
       const STORAGE_BASE_URL = 'xv_jd_base_url';
-      const STORAGE_TEMPLATE = 'xv_jd_wa_template';
+      const STORAGE_TEMPLATE = 'xv_jd_wa_template_v2';
       const STORAGE_SENT_MAP = 'xv_jd_sent_map';
 
       const DEFAULT_TEMPLATE =
@@ -845,6 +845,7 @@
         '🎟️ *Pase asignado:* {PASES}\n' +
         'Aquí puedes ver tu invitación digital y pase personalizado:\n' +
         '{LINK}\n\n' +
+        '✅ *Importante:* por favor confirma tu asistencia *dentro de la invitación* (al final del enlace, pulsando el botón *"ENVIAR CONFIRMACIÓN"*) antes del *15 de enero de 2027*. ¡Tu confirmación es muy importante para nosotros!\n\n' +
         '¡Esperamos contar con tu presencia!';
 
       const rawList = Array.isArray(window.INVITADOS_XV) ? window.INVITADOS_XV : [];

@@ -295,7 +295,7 @@
       overflow-x: auto;
     }
 
-    table { width: 100%; border-collapse: collapse; min-width: 1040px; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
 
     th, td {
       padding: 0.78rem 0.85rem;
@@ -512,7 +512,6 @@
         grid-template-areas:
           "id type passes"
           "name name name"
-          "link link link"
           "actions actions actions"
           "sent sent sent"
           "confirm confirm confirm";
@@ -772,7 +771,6 @@
             <th>Tipo</th>
             <th>Invitado en el Pase</th>
             <th>Pases</th>
-            <th>Enlace Personalizado</th>
             <th>Acciones para WhatsApp</th>
             <th>Envío</th>
             <th>Confirmación</th>
@@ -1133,13 +1131,6 @@
           passesSpan.textContent = g.etiquetaPases;
           tdPasses.appendChild(passesSpan);
 
-          const tdLink = document.createElement('td');
-          tdLink.className = 'cell-link';
-          const codeEl = document.createElement('code');
-          codeEl.className = 'link-code';
-          codeEl.textContent = inviteUrl;
-          tdLink.appendChild(codeEl);
-
           const tdActions = document.createElement('td');
           tdActions.className = 'cell-actions';
           const actionsWrap = document.createElement('div');
@@ -1238,7 +1229,7 @@
           }
           tdConfirm.appendChild(confWrap);
 
-          tr.append(tdId, tdType, tdName, tdPasses, tdLink, tdActions, tdSent, tdConfirm);
+          tr.append(tdId, tdType, tdName, tdPasses, tdActions, tdSent, tdConfirm);
           tbody.appendChild(tr);
         });
       }

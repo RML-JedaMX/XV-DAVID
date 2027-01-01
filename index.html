@@ -3432,8 +3432,7 @@
       /* ========================
          9. PERSONALIZED PASS & WHATSAPP RSVP CONFIRMATION
          ======================== */
-      function resolveActiveGuest() {
-        if (typeof window.buscarInvitadoXV !== 'function') return null;
+      function getPassQueryCode() {
         const params = new URLSearchParams(window.location.search || '');
         let code = params.get('p') || params.get('inv') || params.get('id') || '';
         if (!code && window.location.hash) {
@@ -3441,38 +3440,23 @@
           const hashParams = new URLSearchParams(hashStr);
           code = hashParams.get('p') || hashParams.get('inv') || hashParams.get('id') || '';
         }
-        return window.buscarInvitadoXV(code);
+        try {
+          return decodeURIComponent(String(code || '')).trim().toLowerCase();
+        } catch (err) {
+          return String(code || '').trim().toLowerCase();
+        }
       }
 
-      const activeGuest = resolveActiveGuest();
+      const rawQueryCode = getPassQueryCode();
+      let activeGuest = typeof window.buscarInvitadoXV === 'function'
+        ? window.buscarInvitadoXV(rawQueryCode)
+        : null;
+      let isRevokedPass = false;
+
       const passNameEl = document.getElementById('pass-guest-name');
       const passCountEl = document.getElementById('pass-guest-count');
+      const passNoteEl = document.getElementById('pass-guest-note');
       const rsvpActiveGuestEl = document.getElementById('rsvp-active-guest');
-
-      if (activeGuest) {
-        if (passNameEl) {
-          passNameEl.textContent = '';
-          activeGuest.lineas.forEach((line, idx) => {
-            if (idx > 0) passNameEl.appendChild(document.createElement('br'));
-            passNameEl.appendChild(document.createTextNode(line));
-          });
-          const hasLongLine = activeGuest.lineas.some((l) => l.length > 18) || activeGuest.titulo.length > 24;
-          passNameEl.classList.toggle('is-long', hasLongLine);
-        }
-        if (passCountEl) {
-          passCountEl.textContent = activeGuest.etiquetaPases;
-        }
-        if (rsvpActiveGuestEl) {
-          rsvpActiveGuestEl.hidden = false;
-          rsvpActiveGuestEl.textContent = '';
-          rsvpActiveGuestEl.appendChild(document.createTextNode('Pase asignado para '));
-          const strongName = document.createElement('strong');
-          strongName.textContent = activeGuest.titulo;
-          rsvpActiveGuestEl.appendChild(strongName);
-          rsvpActiveGuestEl.appendChild(document.createTextNode(' · ' + activeGuest.etiquetaPases));
-        }
-        document.title = `Pase para ${activeGuest.titulo} — Mis XV Años Jesús David`;
-      }
 
       const whatsappForm = document.getElementById('whatsapp-rsvp-form');
       const whatsappFeedback = document.getElementById('whatsapp-rsvp-feedback');
@@ -3482,17 +3466,14 @@
       const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
 
       const FIREBASE_PROJECT_ID = 'xv-jesus-david-2027';
-      const FIRESTORE_COMMIT_URL = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`;
+      const FIRESTORE_BASE_URL = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+      const FIRESTORE_COMMIT_URL = `${FIRESTORE_BASE_URL}:commit`;
       const RSVP_PENDING_QUEUE_KEY = 'xv_jd_rsvp_pending_queue_v1';
       const RSVP_CONFIRMED_KEY_PREFIX = 'xv_jd_rsvp_confirmed_v1_';
 
-      const activeGuestCode = activeGuest
+      let activeGuestCode = activeGuest
         ? String(activeGuest.codigo || '').toLowerCase().replace(/[^a-z0-9-]/g, '')
         : 'sin-pase';
-
-      if (!activeGuest && rsvpGenericNameWrap) {
-        rsvpGenericNameWrap.hidden = false;
-      }
 
       function safeReadJson(key, fallback) {
         try {
@@ -3511,6 +3492,113 @@
         }
       }
 
+      function renderConfirmedState(info) {
+        if (!rsvpConfirmedPill || !info) return;
+        rsvpConfirmedPill.hidden = false;
+        rsvpConfirmedPill.textContent = info.synced
+          ? '✓ Confirmación registrada en la lista. Puedes volver a enviar o actualizar tu dedicatoria por WhatsApp.'
+          : '✓ Confirmación guardada localmente. Se sincronizará con la lista en cuanto tengas señal.';
+      }
+
+      function applyGuestToUI() {
+        activeGuestCode = activeGuest
+          ? String(activeGuest.codigo || '').toLowerCase().replace(/[^a-z0-9-]/g, '')
+          : 'sin-pase';
+
+        if (isRevokedPass) {
+          if (passNameEl) {
+            passNameEl.textContent = 'Pase no disponible';
+            passNameEl.classList.remove('is-long');
+          }
+          if (passCountEl) passCountEl.textContent = 'Invitación dada de baja';
+          if (passNoteEl) passNoteEl.textContent = 'Si crees que es un error, comunícate con los organizadores.';
+          if (rsvpActiveGuestEl) {
+            rsvpActiveGuestEl.hidden = false;
+            rsvpActiveGuestEl.textContent = 'Este pase fue cancelado o dado de baja por el organizador.';
+          }
+          if (rsvpGenericNameWrap) rsvpGenericNameWrap.hidden = true;
+          if (rsvpConfirmedPill) rsvpConfirmedPill.hidden = true;
+          if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = true;
+          if (whatsappFeedback) {
+            whatsappFeedback.className = 'rsvp-feedback error';
+            whatsappFeedback.textContent = 'Este pase ya no se encuentra activo.';
+          }
+          return;
+        }
+
+        if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = false;
+
+        if (activeGuest) {
+          if (passNameEl) {
+            passNameEl.textContent = '';
+            activeGuest.lineas.forEach((line, idx) => {
+              if (idx > 0) passNameEl.appendChild(document.createElement('br'));
+              passNameEl.appendChild(document.createTextNode(line));
+            });
+            const hasLongLine = activeGuest.lineas.some((l) => l.length > 18) || activeGuest.titulo.length > 24;
+            passNameEl.classList.toggle('is-long', hasLongLine);
+          }
+          if (passCountEl) passCountEl.textContent = activeGuest.etiquetaPases;
+          if (passNoteEl) passNoteEl.textContent = 'Pase único e intransferible';
+          if (rsvpActiveGuestEl) {
+            rsvpActiveGuestEl.hidden = false;
+            rsvpActiveGuestEl.textContent = '';
+            rsvpActiveGuestEl.appendChild(document.createTextNode('Pase asignado para '));
+            const strongName = document.createElement('strong');
+            strongName.textContent = activeGuest.titulo;
+            rsvpActiveGuestEl.appendChild(strongName);
+            rsvpActiveGuestEl.appendChild(document.createTextNode(' · ' + activeGuest.etiquetaPases));
+          }
+          if (rsvpGenericNameWrap) rsvpGenericNameWrap.hidden = true;
+          document.title = `Pase para ${activeGuest.titulo} — Mis XV Años Jesús David`;
+          const prev = safeReadJson(RSVP_CONFIRMED_KEY_PREFIX + activeGuestCode, null);
+          if (prev) renderConfirmedState(prev);
+        } else {
+          if (rsvpActiveGuestEl) rsvpActiveGuestEl.hidden = true;
+          if (rsvpGenericNameWrap) rsvpGenericNameWrap.hidden = false;
+        }
+      }
+
+      applyGuestToUI();
+
+      // Sync single guest record from Firestore (supports Altas, Bajas & Cambios in real time)
+      async function syncLiveGuestFromFirestore() {
+        const lookupCode = activeGuest ? activeGuest.codigo.toLowerCase() : rawQueryCode;
+        if (!lookupCode || !/^[a-z0-9-]{1,100}$/.test(lookupCode)) return;
+        try {
+          const res = await fetch(`${FIRESTORE_BASE_URL}/invitados/${encodeURIComponent(lookupCode)}`, {
+            cache: 'no-store'
+          });
+          if (!res.ok) return;
+          const docData = await res.json();
+          const fields = docData && docData.fields ? docData.fields : null;
+          if (!fields) return;
+          const activo = fields.activo ? Boolean(fields.activo.booleanValue) : true;
+          if (!activo) {
+            isRevokedPass = true;
+            activeGuest = null;
+            applyGuestToUI();
+            return;
+          }
+          const remoteGuest = {
+            id: Number(fields.id && fields.id.integerValue ? fields.id.integerValue : 0),
+            codigo: (fields.codigo && fields.codigo.stringValue) || lookupCode,
+            tipo: (fields.tipo && fields.tipo.stringValue) || 'PERSONAL',
+            nombreOriginal: (fields.nombreOriginal && fields.nombreOriginal.stringValue) || '',
+            pases: Number(fields.pases && fields.pases.integerValue ? fields.pases.integerValue : 1)
+          };
+          if (remoteGuest.id >= 1 && remoteGuest.nombreOriginal && typeof window.formatInvitadoXV === 'function') {
+            isRevokedPass = false;
+            activeGuest = window.formatInvitadoXV(remoteGuest);
+            applyGuestToUI();
+          }
+        } catch (err) {
+          // Offline or transient error: keep invitados.js fallback
+        }
+      }
+
+      syncLiveGuestFromFirestore();
+
       function generateFirestoreDocId() {
         const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let id = '';
@@ -3526,19 +3614,6 @@
           id += alphabet[Math.floor(Math.random() * alphabet.length)];
         }
         return id;
-      }
-
-      function renderConfirmedState(info) {
-        if (!rsvpConfirmedPill || !info) return;
-        rsvpConfirmedPill.hidden = false;
-        rsvpConfirmedPill.textContent = info.synced
-          ? '✓ Confirmación registrada en la lista. Puedes volver a enviar o actualizar tu dedicatoria por WhatsApp.'
-          : '✓ Confirmación guardada localmente. Se sincronizará con la lista en cuanto tengas señal.';
-      }
-
-      const previousConfirmed = safeReadJson(RSVP_CONFIRMED_KEY_PREFIX + activeGuestCode, null);
-      if (previousConfirmed && activeGuest) {
-        renderConfirmedState(previousConfirmed);
       }
 
       function buildFirestoreCommitBody(entry) {
@@ -3641,6 +3716,7 @@
       if (whatsappForm) {
         whatsappForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          if (isRevokedPass) return;
           const now = Date.now();
           if (now - lastSubmitAt < 1200) return;
           lastSubmitAt = now;

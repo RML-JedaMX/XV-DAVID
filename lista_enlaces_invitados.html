@@ -350,8 +350,181 @@
     .actions-cell {
       display: grid;
       grid-template-columns: repeat(2, minmax(118px, max-content));
-      gap: 0.38rem;
+      gap: 0.36rem;
       align-items: center;
+    }
+
+    .manage-row {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.1rem;
+    }
+
+    .manage-row .btn {
+      flex: 1 1 0;
+    }
+
+    .btn-edit-guest {
+      background: rgba(216, 179, 98, 0.12);
+      border-color: rgba(216, 179, 98, 0.36);
+      color: var(--gold-light);
+    }
+
+    .btn-restore-guest {
+      background: rgba(45, 118, 72, 0.28);
+      border-color: rgba(99, 212, 140, 0.55);
+      color: #c7ffd9;
+    }
+
+    tr.is-inactive {
+      opacity: 0.72;
+      background: rgba(181, 55, 38, 0.08);
+    }
+
+    .badge-inactive {
+      background: rgba(181, 55, 38, 0.28);
+      color: #ffd3cb;
+      border: 1px solid rgba(255, 135, 135, 0.45);
+    }
+
+    /* Guest add/edit modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 5, 3, 0.76);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 80;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--gold-light);
+      color: #fff;
+    }
+
+    .type-toggle-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .type-btn {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #140f0c;
+      color: var(--muted);
+      padding: 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .type-btn.active {
+      background: var(--gold);
+      color: #1a110b;
+      border-color: var(--gold-light);
+    }
+
+    .passes-stepper {
+      display: grid;
+      grid-template-columns: 46px 1fr 46px;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .passes-stepper .btn {
+      height: 44px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .passes-stepper input[type="number"] {
+      width: 100%;
+      height: 44px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.4rem;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 179, 98, 0.35);
+      background: #140f0c;
+      color: var(--gold-light);
+      font-family: inherit;
+    }
+
+    .guest-preview-box {
+      background: rgba(216, 179, 98, 0.08);
+      border: 1px dashed rgba(216, 179, 98, 0.42);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .guest-preview-box strong {
+      color: #fff;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 0.6rem;
+    }
+
+    .modal-note {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .confirm-cell {
@@ -470,6 +643,12 @@
         font-size: 16px;
       }
 
+      .url-row .btn-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.45rem;
+      }
+
       .url-row .btn,
       #btn-auth-login {
         width: 100%;
@@ -581,6 +760,17 @@
 
       .guests-table .guest-raw {
         display: none;
+      }
+
+      .guests-table .manage-row {
+        gap: 0.34rem;
+        margin-top: 0.05rem;
+      }
+
+      .guests-table .manage-row .btn {
+        min-height: 29px;
+        padding: 0.22rem 0.4rem;
+        font-size: 0.7rem;
       }
 
       .guests-table .cell-actions {
@@ -750,8 +940,9 @@
             placeholder="https://rml-jedamx.github.io/XV-DAVID/"
           />
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <button type="button" id="btn-download-csv" class="btn btn-gold">Descargar CSV (Excel)</button>
+        <div class="btn-group" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-add-guest" class="btn btn-gold">+ Nuevo invitado</button>
+          <button type="button" id="btn-download-csv" class="btn">Descargar CSV (Excel)</button>
         </div>
       </div>
 
@@ -772,6 +963,7 @@
           <button type="button" class="pill-btn" data-filter="PERSONAL">Personal</button>
           <button type="button" class="pill-btn" data-filter="PENDING">Envío pendiente</button>
           <button type="button" class="pill-btn" data-filter="SENT">Enviados</button>
+          <button type="button" class="pill-btn" data-filter="INACTIVE" id="pill-inactive">Dados de baja</button>
         </div>
       </div>
     </section>
@@ -813,6 +1005,48 @@
     </section>
   </div>
 
+  <div id="guest-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="guest-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="guest-modal-title" class="modal-title">Nuevo invitado</h2>
+        <button type="button" id="guest-modal-close" class="modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <form id="guest-modal-form" novalidate style="display:grid;gap:0.85rem;">
+        <div>
+          <label>Tipo de pase</label>
+          <div class="type-toggle-row" role="group" aria-label="Tipo de pase">
+            <button type="button" class="type-btn active" data-guest-type="FAMILIA">FAMILIA</button>
+            <button type="button" class="type-btn" data-guest-type="PERSONAL">PERSONAL</button>
+          </div>
+        </div>
+        <div>
+          <label for="guest-name-input">Apellidos o nombre (como en el pase)</label>
+          <input type="text" id="guest-name-input" maxlength="120" placeholder="Ej. PEREZ GOMEZ o JUAN PEREZ" required />
+        </div>
+        <div>
+          <label for="guest-passes-input">Número de pases asignados</label>
+          <div class="passes-stepper">
+            <button type="button" id="btn-passes-minus" class="btn" aria-label="Restar un pase">−</button>
+            <input type="number" id="guest-passes-input" min="1" max="50" step="1" value="2" inputmode="numeric" required />
+            <button type="button" id="btn-passes-plus" class="btn" aria-label="Sumar un pase">+</button>
+          </div>
+        </div>
+        <div class="guest-preview-box">
+          Vista previa en el pase:<br />
+          <strong id="guest-preview-name">Invitado</strong> · <span id="guest-preview-passes">2 Personas</span>
+        </div>
+        <p id="guest-modal-note" class="modal-note" hidden>
+          El enlace personalizado se conserva igual para que los mensajes ya enviados por WhatsApp sigan funcionando con los nuevos datos.
+        </p>
+        <p id="guest-form-error" class="auth-error" hidden></p>
+        <div class="modal-actions">
+          <button type="button" id="guest-modal-cancel" class="btn">Cancelar</button>
+          <button type="submit" id="guest-modal-save" class="btn btn-gold">Guardar invitado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="invitados.js"></script>
@@ -832,8 +1066,11 @@
       query,
       orderBy,
       onSnapshot,
+      setDoc,
+      updateDoc,
       deleteDoc,
-      doc
+      doc,
+      serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
     (function () {
@@ -862,7 +1099,56 @@
         '¡Esperamos contar con tu presencia!';
 
       const rawList = Array.isArray(window.INVITADOS_XV) ? window.INVITADOS_XV : [];
-      const guests = rawList.map((g) => window.formatInvitadoXV(g)).filter(Boolean);
+      const baseGuestsByCode = new Map();
+      rawList.forEach((g) => {
+        if (!g || !g.codigo) return;
+        const code = String(g.codigo).trim().toLowerCase();
+        baseGuestsByCode.set(code, {
+          id: Math.max(1, Math.floor(Number(g.id) || 1)),
+          codigo: code,
+          tipo: String(g.tipo || 'PERSONAL').toUpperCase() === 'FAMILIA' ? 'FAMILIA' : 'PERSONAL',
+          nombreOriginal: String(g.nombreOriginal || '').trim(),
+          pases: Math.min(50, Math.max(1, Math.floor(Number(g.pases) || 1))),
+          activo: true
+        });
+      });
+      const remoteGuestsByCode = new Map();
+      let guests = [];
+      let inactiveGuests = [];
+      let allGuestsByCode = new Map();
+      let guestsLoaded = false;
+      let unsubscribeInvitados = null;
+
+      function rebuildGuestList() {
+        const merged = new Map();
+        baseGuestsByCode.forEach((g, code) => {
+          merged.set(code, { ...g, inFirestore: false });
+        });
+        remoteGuestsByCode.forEach((g, code) => {
+          merged.set(code, { ...g, inFirestore: true });
+        });
+        allGuestsByCode = merged;
+        const active = [];
+        const inactive = [];
+        merged.forEach((g) => {
+          const formatted = window.formatInvitadoXV(g);
+          if (!formatted) return;
+          formatted.activo = g.activo !== false;
+          formatted.inFirestore = Boolean(g.inFirestore);
+          if (formatted.activo) active.push(formatted);
+          else inactive.push(formatted);
+        });
+        active.sort((a, b) => a.id - b.id);
+        inactive.sort((a, b) => a.id - b.id);
+        guests = active;
+        inactiveGuests = inactive;
+        const pillInactive = document.getElementById('pill-inactive');
+        if (pillInactive) {
+          pillInactive.textContent = inactive.length > 0 ? `Dados de baja (${inactive.length})` : 'Dados de baja';
+        }
+      }
+
+      rebuildGuestList();
 
       const baseUrlInput = document.getElementById('base-url-input');
       const templateInput = document.getElementById('wa-template-input');
@@ -885,6 +1171,22 @@
       const authHelpHint = document.getElementById('auth-help-hint');
       const genericSection = document.getElementById('generic-confirmations-section');
       const genericTbody = document.getElementById('generic-tbody');
+      const btnAddGuest = document.getElementById('btn-add-guest');
+      const guestModal = document.getElementById('guest-modal');
+      const guestModalTitle = document.getElementById('guest-modal-title');
+      const guestModalForm = document.getElementById('guest-modal-form');
+      const guestModalClose = document.getElementById('guest-modal-close');
+      const guestModalCancel = document.getElementById('guest-modal-cancel');
+      const guestModalSave = document.getElementById('guest-modal-save');
+      const guestModalNote = document.getElementById('guest-modal-note');
+      const guestNameInput = document.getElementById('guest-name-input');
+      const guestPassesInput = document.getElementById('guest-passes-input');
+      const guestPreviewName = document.getElementById('guest-preview-name');
+      const guestPreviewPasses = document.getElementById('guest-preview-passes');
+      const guestFormError = document.getElementById('guest-form-error');
+      const typeBtns = Array.from(document.querySelectorAll('.type-btn[data-guest-type]'));
+      let editingGuest = null;
+      let modalGuestType = 'FAMILIA';
 
       let activeFilter = 'ALL';
       let toastTimer = null;
@@ -1082,9 +1384,117 @@
         });
       }
 
+      function requireOrganizerAuth(actionLabel) {
+        if (!isSignedIn) {
+          showToast(`Ingresa tu PIN arriba para ${actionLabel}`);
+          if (authPasswordInput) authPasswordInput.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function updateGuestPreview() {
+        const rawName = guestNameInput.value.trim() || 'EJEMPLO';
+        const passes = Math.min(50, Math.max(1, Math.floor(Number(guestPassesInput.value) || 1)));
+        const formatted = window.formatInvitadoXV({
+          id: editingGuest ? editingGuest.id : 99,
+          codigo: 'preview',
+          tipo: modalGuestType,
+          nombreOriginal: rawName,
+          pases: passes
+        });
+        guestPreviewName.textContent = formatted ? formatted.titulo : rawName;
+        guestPreviewPasses.textContent = formatted ? formatted.etiquetaPases : (passes === 1 ? '1 Persona' : passes + ' Personas');
+      }
+
+      function setModalType(type) {
+        modalGuestType = type === 'PERSONAL' ? 'PERSONAL' : 'FAMILIA';
+        typeBtns.forEach((b) => b.classList.toggle('active', b.dataset.guestType === modalGuestType));
+        updateGuestPreview();
+      }
+
+      function openGuestModal(guest) {
+        if (!requireOrganizerAuth(guest ? 'editar invitados' : 'agregar invitados')) return;
+        editingGuest = guest || null;
+        guestFormError.hidden = true;
+        guestFormError.textContent = '';
+        if (guest) {
+          guestModalTitle.textContent = `Editar invitado #${guest.id}`;
+          guestNameInput.value = guest.nombreOriginal || '';
+          guestPassesInput.value = String(guest.pases || 1);
+          setModalType(guest.tipo);
+          guestModalNote.hidden = false;
+          guestModalSave.textContent = 'Guardar cambios';
+        } else {
+          guestModalTitle.textContent = 'Agregar nuevo invitado';
+          guestNameInput.value = '';
+          guestPassesInput.value = '2';
+          setModalType('FAMILIA');
+          guestModalNote.hidden = true;
+          guestModalSave.textContent = 'Agregar invitado';
+        }
+        guestModal.hidden = false;
+        setTimeout(() => guestNameInput.focus(), 40);
+      }
+
+      function closeGuestModal() {
+        guestModal.hidden = true;
+        editingGuest = null;
+      }
+
+      function generateUniqueGuestCode(id, rawName) {
+        let base = typeof window.slugifyGuestCode === 'function'
+          ? window.slugifyGuestCode(id, rawName)
+          : `${id}-invitado`;
+        base = base.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 92) || `${id}-invitado`;
+        let candidate = base;
+        let suffix = 2;
+        while (allGuestsByCode.has(candidate) && suffix < 100) {
+          candidate = `${base.slice(0, 88)}-${suffix}`;
+          suffix += 1;
+        }
+        return candidate;
+      }
+
+      async function setGuestActiveState(guest, nextActive) {
+        if (!requireOrganizerAuth(nextActive ? 'restaurar invitados' : 'dar de baja invitados')) return;
+        if (!guestsLoaded) {
+          showToast('Espera un segundo mientras se sincroniza la lista...');
+          return;
+        }
+        const msg = nextActive
+          ? `¿Deseas restaurar a "${guest.titulo}" (${guest.etiquetaPases}) en la lista activa?`
+          : `¿Deseas dar de baja a "${guest.titulo}" (${guest.etiquetaPases})? Su enlace dejará de estar activo y podrás restaurarlo en "Dados de baja".`;
+        if (!confirm(msg)) return;
+        try {
+          const ref = doc(db, 'invitados', guest.codigo);
+          if (remoteGuestsByCode.has(guest.codigo)) {
+            await updateDoc(ref, {
+              activo: nextActive,
+              actualizadoEn: serverTimestamp()
+            });
+          } else {
+            await setDoc(ref, {
+              id: guest.id,
+              codigo: guest.codigo,
+              tipo: guest.tipo,
+              nombreOriginal: guest.nombreOriginal,
+              pases: guest.pases,
+              activo: nextActive,
+              creadoEn: serverTimestamp(),
+              actualizadoEn: serverTimestamp()
+            });
+          }
+          showToast(nextActive ? `Invitado restaurado (${guest.titulo})` : `Invitado dado de baja (${guest.titulo})`);
+        } catch (err) {
+          showToast('Error al actualizar el estado: ' + (err && err.code ? err.code : err.message));
+        }
+      }
+
       function renderTable() {
         const queryText = searchInput.value.trim().toLowerCase();
-        const filtered = guests.filter((g) => {
+        const sourceList = activeFilter === 'INACTIVE' ? inactiveGuests : guests;
+        const filtered = sourceList.filter((g) => {
           const isSent = Boolean(sentMap[g.codigo]);
           const isConfirmed = Boolean(confirmedByCode[g.codigo.toLowerCase()]);
           if (activeFilter === 'FAMILIA' && g.tipo !== 'FAMILIA') return false;
@@ -1104,16 +1514,23 @@
 
         tbody.innerHTML = '';
         emptyState.hidden = filtered.length > 0;
+        if (filtered.length === 0) {
+          emptyState.textContent = activeFilter === 'INACTIVE'
+            ? (isSignedIn ? 'No hay invitados dados de baja.' : 'Inicia sesión con tu PIN para ver invitados dados de baja.')
+            : 'No se encontraron invitados con ese filtro.';
+        }
 
         filtered.forEach((g) => {
           const isSent = Boolean(sentMap[g.codigo]);
           const conf = confirmedByCode[g.codigo.toLowerCase()] || null;
           const isConfirmed = Boolean(conf);
+          const isInactive = g.activo === false;
           const inviteUrl = buildInviteLink(g);
           const waMessage = buildWhatsAppMessage(g);
 
           const tr = document.createElement('tr');
-          if (isConfirmed) tr.classList.add('is-confirmed');
+          if (isInactive) tr.classList.add('is-inactive');
+          else if (isConfirmed) tr.classList.add('is-confirmed');
           else if (isSent) tr.classList.add('is-sent');
 
           const tdId = document.createElement('td');
@@ -1181,7 +1598,36 @@
           btnPreview.rel = 'noopener noreferrer';
           btnPreview.textContent = 'Probar pase';
 
-          actionsWrap.append(btnCopyLink, btnCopyMsg, btnSendInvite, btnPreview);
+          const manageRow = document.createElement('div');
+          manageRow.className = 'manage-row';
+
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn btn-xs btn-edit-guest';
+          btnEdit.textContent = 'Editar';
+          btnEdit.addEventListener('click', () => openGuestModal(g));
+
+          if (isInactive) {
+            const btnRestore = document.createElement('button');
+            btnRestore.type = 'button';
+            btnRestore.className = 'btn btn-xs btn-restore-guest';
+            btnRestore.textContent = 'Restaurar';
+            btnRestore.addEventListener('click', () => setGuestActiveState(g, true));
+            manageRow.append(btnEdit, btnRestore);
+          } else {
+            const btnDeactivate = document.createElement('button');
+            btnDeactivate.type = 'button';
+            btnDeactivate.className = 'btn btn-xs btn-danger-ghost';
+            btnDeactivate.textContent = 'Dar de baja';
+            btnDeactivate.addEventListener('click', () => setGuestActiveState(g, false));
+            manageRow.append(btnEdit, btnDeactivate);
+          }
+
+          if (isInactive) {
+            actionsWrap.append(manageRow);
+          } else {
+            actionsWrap.append(btnCopyLink, btnCopyMsg, btnSendInvite, btnPreview, manageRow);
+          }
           tdActions.appendChild(actionsWrap);
 
           const tdSent = document.createElement('td');
@@ -1206,7 +1652,12 @@
           tdConfirm.className = 'cell-confirm';
           const confWrap = document.createElement('div');
           confWrap.className = 'confirm-cell';
-          if (!isSignedIn) {
+          if (isInactive) {
+            const offBadge = document.createElement('span');
+            offBadge.className = 'badge badge-inactive';
+            offBadge.textContent = 'Dado de baja';
+            confWrap.appendChild(offBadge);
+          } else if (!isSignedIn) {
             const lockedBadge = document.createElement('span');
             lockedBadge.className = 'badge badge-unconfirmed';
             lockedBadge.textContent = 'Inicia sesión';
@@ -1303,8 +1754,51 @@
           unsubscribeConfirmaciones();
           unsubscribeConfirmaciones = null;
         }
+        if (typeof unsubscribeInvitados === 'function') {
+          unsubscribeInvitados();
+          unsubscribeInvitados = null;
+        }
         confirmedByCode = {};
         genericConfirmations = [];
+        remoteGuestsByCode.clear();
+        guestsLoaded = false;
+        rebuildGuestList();
+      }
+
+      function startInvitadosListener() {
+        if (typeof unsubscribeInvitados === 'function') {
+          unsubscribeInvitados();
+          unsubscribeInvitados = null;
+        }
+        unsubscribeInvitados = onSnapshot(
+          collection(db, 'invitados'),
+          (snapshot) => {
+            remoteGuestsByCode.clear();
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              const codigo = String(data.codigo || docSnap.id || '').trim().toLowerCase();
+              if (!codigo) return;
+              remoteGuestsByCode.set(codigo, {
+                id: Math.max(1, Math.floor(Number(data.id) || 1)),
+                codigo,
+                tipo: String(data.tipo || 'PERSONAL').toUpperCase() === 'FAMILIA' ? 'FAMILIA' : 'PERSONAL',
+                nombreOriginal: String(data.nombreOriginal || '').trim(),
+                pases: Math.min(50, Math.max(1, Math.floor(Number(data.pases) || 1))),
+                activo: data.activo !== false
+              });
+            });
+            guestsLoaded = true;
+            rebuildGuestList();
+            renderStats();
+            renderTable();
+          },
+          (err) => {
+            const code = err && err.code ? err.code : '';
+            if (code !== 'permission-denied') {
+              showToast('No se pudo sincronizar cambios de invitados: ' + code);
+            }
+          }
+        );
       }
 
       function startConfirmationsListener() {
@@ -1370,6 +1864,7 @@
           authSignedInBar.hidden = false;
           authHelpHint.hidden = true;
           showAuthError('');
+          startInvitadosListener();
           startConfirmationsListener();
         } else {
           isSignedIn = false;
@@ -1433,6 +1928,113 @@
           filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
           renderTable();
         });
+      });
+
+      btnAddGuest.addEventListener('click', () => openGuestModal(null));
+      guestModalClose.addEventListener('click', closeGuestModal);
+      guestModalCancel.addEventListener('click', closeGuestModal);
+      guestModal.addEventListener('click', (e) => {
+        if (e.target === guestModal) closeGuestModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !guestModal.hidden) closeGuestModal();
+      });
+      typeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setModalType(btn.dataset.guestType));
+      });
+      guestNameInput.addEventListener('input', updateGuestPreview);
+      guestPassesInput.addEventListener('input', updateGuestPreview);
+      document.getElementById('btn-passes-minus').addEventListener('click', () => {
+        const cur = Math.floor(Number(guestPassesInput.value) || 1);
+        guestPassesInput.value = String(Math.max(1, cur - 1));
+        updateGuestPreview();
+      });
+      document.getElementById('btn-passes-plus').addEventListener('click', () => {
+        const cur = Math.floor(Number(guestPassesInput.value) || 1);
+        guestPassesInput.value = String(Math.min(50, cur + 1));
+        updateGuestPreview();
+      });
+
+      guestModalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!requireOrganizerAuth('guardar cambios')) return;
+        const cleanName = guestNameInput.value.trim().replace(/\s+/g, ' ').toUpperCase();
+        const passes = Math.floor(Number(guestPassesInput.value));
+        guestFormError.hidden = true;
+        guestFormError.textContent = '';
+
+        if (!cleanName || cleanName.length > 120) {
+          guestFormError.textContent = 'Escribe un nombre o apellidos válido (máx. 120 caracteres).';
+          guestFormError.hidden = false;
+          guestNameInput.focus();
+          return;
+        }
+        if (!Number.isInteger(passes) || passes < 1 || passes > 50) {
+          guestFormError.textContent = 'El número de pases debe ser un entero entre 1 y 50.';
+          guestFormError.hidden = false;
+          guestPassesInput.focus();
+          return;
+        }
+
+        guestModalSave.disabled = true;
+        guestModalSave.textContent = 'Guardando...';
+        try {
+          if (!guestsLoaded) {
+            guestFormError.textContent = 'Espera un segundo mientras se sincroniza la lista desde Firestore.';
+            guestFormError.hidden = false;
+            return;
+          }
+          if (editingGuest) {
+            const ref = doc(db, 'invitados', editingGuest.codigo);
+            if (remoteGuestsByCode.has(editingGuest.codigo)) {
+              await updateDoc(ref, {
+                id: editingGuest.id,
+                tipo: modalGuestType,
+                nombreOriginal: cleanName,
+                pases: passes,
+                actualizadoEn: serverTimestamp()
+              });
+            } else {
+              await setDoc(ref, {
+                id: editingGuest.id,
+                codigo: editingGuest.codigo,
+                tipo: modalGuestType,
+                nombreOriginal: cleanName,
+                pases: passes,
+                activo: editingGuest.activo !== false,
+                creadoEn: serverTimestamp(),
+                actualizadoEn: serverTimestamp()
+              });
+            }
+            showToast(`Invitado #${editingGuest.id} actualizado (${passes} ${passes === 1 ? 'pase' : 'pases'})`);
+          } else {
+            let maxId = 0;
+            allGuestsByCode.forEach((g) => {
+              if (g.id > maxId) maxId = g.id;
+            });
+            const nextId = maxId + 1;
+            const codigo = generateUniqueGuestCode(nextId, cleanName);
+            await setDoc(doc(db, 'invitados', codigo), {
+              id: nextId,
+              codigo,
+              tipo: modalGuestType,
+              nombreOriginal: cleanName,
+              pases: passes,
+              activo: true,
+              creadoEn: serverTimestamp(),
+              actualizadoEn: serverTimestamp()
+            });
+            showToast(`Invitado #${nextId} agregado (${passes} ${passes === 1 ? 'pase' : 'pases'})`);
+          }
+          closeGuestModal();
+        } catch (err) {
+          const code = err && err.code ? err.code : '';
+          guestFormError.textContent = 'No se pudo guardar (' + (code || err.message) + ').';
+          guestFormError.hidden = false;
+        } finally {
+          guestModalSave.disabled = false;
+          guestModalSave.textContent = editingGuest ? 'Guardar cambios' : 'Agregar invitado';
+        }
       });
 
       renderStats();
